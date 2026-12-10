@@ -78,3 +78,65 @@ for row in itertools.islice(fineweb_sample, 100_000):
     text = row["text"]
     # Run your POS tagger & accumulate lemma+POS frequencies
 ```
+
+## Vocabulary Size
+
+For an open-source writing checker covering a variety of subjects, the sweet spot for a controlled vocabulary is usually **2,500 to 5,000 lemmas (base words)**—depending on how strict you want the checker to be.
+
+Why isn't there a single number? Because there is a huge difference between the vocabulary needed to **read** unedited English and the vocabulary needed to **write** clearly across subjects—and because how you count a "word" changes the total.
+
+---
+
+### 1. First, Clarify What You Are Counting
+Since you are using a Python POS tagger and lemmatizer, keep these three units distinct:
+* **Word family** (e.g., *act, acts, acted, acting, action, active, react* = 1 unit). Used in reading research.
+* **Lemma / Headword** (e.g., *act, acts, acted, acting* = 1 lemma; *action* = separate lemma). Used in most learner word lists.
+* **`(Lemma, POS)` pair** (e.g., `check_VERB` vs. `check_NOUN` = 2 entries).
+
+A list of **3,000 lemmas** typically translates to **~4,000–5,000 `(lemma, POS)` pairs** if words are allowed in multiple grammatical roles, or stays at **3,000** if you restrict each word to a single part of speech.
+
+---
+
+### 2. Real-World Size Benchmarks
+
+#### **850 – 1,500 words: Strict Controlled English (Minimalist)**
+* **Examples:** *Basic English* (850 words), *ASD-STE100 Simplified Technical English* (~900 general words), *VOA Special English* (~1,500 words).
+* **What it feels like:** Unambiguous and very easy for non-native readers, **but** requires either strict grammar rules or an escape hatch for domain nouns (ASD-STE100 lets companies add their own technical nouns). Without domain nouns, writers are forced into awkward phrasing (e.g., *"the metal tube that carries water"* instead of *pipe*).
+* **Verdict:** Too small for a general, multi-subject writing checker unless users can upload custom project glossaries.
+
+#### **2,500 – 3,500 lemmas: The Plain-English Sweet Spot**
+* **Examples:**
+  * *Longman Defining Vocabulary:* ~2,000–2,200 words—proved sufficient to write definitions for *every* word in the English dictionary across all subjects.
+  * *New General Service List (NGSL):* **2,809 lemmas**, covering **~92%** of general everyday English.
+  * *Oxford 3000:* **3,000 headwords**, designed to cover core communication up to an upper-intermediate (CEFR B2) level.
+* **What it feels like:** Natural, readable English. Synonyms are consolidated (e.g., keeping *big* and *large*, flagging *gargantuan* and *colossal*), and pompous or bureaucratic words (*utilize, ameliorate, methodology*) get flagged, while everyday concepts remain intact.
+* **Verdict:** **Best baseline target** if your goal is "Plain English" across general topics.
+
+#### **4,000 – 5,000 lemmas: Broad Multi-Subject Coverage**
+* **Examples:**
+  * *Oxford 5000:* **5,000 headwords** (adds 2,000 B2–C1 words to the Oxford 3000).
+  * *NGSL + Academic/Domain extensions:* ~3,800–4,500 lemmas (reaches **~95%+** coverage in specialized texts).
+* **What it feels like:** Because your corpus covers *many* subjects (DIY, cooking, tech, finance, health, etc.), a 2,500-word list will inevitably flag common concrete nouns like *screwdriver, garlic, mortgage, battery,* or *browser* as "out of vocabulary." Expanding to **4,000–5,000 lemmas** catches those everyday subject-specific nouns while still filtering out the remaining ~95% of rare/complex English vocabulary.
+* **Verdict:** **Best target if you want low false-positives across diverse subjects without requiring custom domain dictionaries.**
+
+#### **8,000 – 9,000+ word families: Too Big for a Controlled Vocabulary**
+* Linguist Paul Nation's research shows you need ~8,000–9,000 word families for **98% coverage** to *read* unedited novels and newspapers without a dictionary.
+* However, for a *writing* checker, 8,000+ word families (which equals 12,000+ lemmas) defeats the purpose of a controlled vocabulary—it will let almost all synonyms and jargon pass right through.
+
+---
+
+### 3. How to Tune the Exact Number Using Your Corpus
+
+Rather than picking a round number arbitrarily, use your downloaded corpus to find the **coverage knee (elbow)** empirically:
+
+1. **Separate a held-out test set** across 10–15 subjects from your corpora (e.g., wikiHow + FineWeb-Edu + Stack Exchange).
+2. **Exclude proper nouns (`PROPN`), numbers (`NUM`), and symbols** when measuring coverage—your checker shouldn't penalize a writer for using someone's name or a measurement.
+3. **Plot cumulative token coverage vs. top $N$ `(lemma, POS)` items** ranked by **document dispersion** (how many subjects/articles the word appears in), not just raw frequency.
+   * Around **2,500–3,000 lemmas**, you will usually see coverage cross **~90–92%** and start flattening out (Zipf's law).
+   * Around **4,500–5,000 lemmas**, each additional 500 words will add well under 1% coverage.
+
+### Practical Design Tip: Use Tiers Instead of a Hard Wall
+For an open-source writing checker, a **two-tier vocabulary** works much better in practice than a single binary cutoff:
+* **Tier 1 (Core ~2,500–3,000 lemmas):** Strictly everyday plain-English words + core action verbs.
+* **Tier 2 (Extended ~1,500–2,000 lemmas):** Common concrete nouns and cross-subject terms (allowed by default in "multi-subject/general" mode, or flagged gently as *"optional / domain-dependent"* in "strict" mode).
+* **Anything outside Tier 1 & 2:** Flagged for simplification or replacement.
