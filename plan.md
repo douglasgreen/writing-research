@@ -138,28 +138,42 @@ written into this plan's appendix (§8) or the commit message.
 
 ### Step 1 — Licence check and pinning
 
-- [ ] Re-verify each core licence at the primary source (FineWeb-Edu
+- [x] Re-verify each core licence at the primary source (FineWeb-Edu
       ODC-By 1.0; Wikimedia CC BY-SA 4.0; Stack Exchange CC BY-SA 4.0) and
       record the URL and date checked in `.build/licences.md`.
-- [ ] Record the Stack Exchange attribution obligations (source-network
+      Done 2026-12-10; see `.build/licences.md` §§1–3. Two recorded
+      judgement calls: FineWeb-Edu output treated as an ODC-By Produced
+      Work (§4.3 notice in `NOTICE`, fallback if the strictest
+      reading is wanted), and Wikimedia sampling must drop non-CC BY-SA
+      records where per-record licence metadata is present.
+- [x] Record the Stack Exchange attribution obligations (source-network
       credit, per-post links/authors). The derived word list itself carries
       no per-post links; check that project-level attribution in `NOTICE`
       (Step 12) satisfies the "discreet text blurb" requirement, and note
       the reasoning in `.build/licences.md`.
-- [ ] Decide the output licence and write it down: code MIT (unchanged);
+      Done (§3.1 of licences.md): requirement 1 (discreet blurb) met at
+      project level in `NOTICE`; requirements 2–4 attach to displayed
+      Q&A content, which the word list does not reproduce. Residual risk
+      and the drop-the-family remedy are recorded there.
+- [x] Decide the output licence and write it down: code MIT (unchanged);
       generated word lists **CC BY-SA 4.0** (the most restrictive input
       licence, matching how the current NGSL-derived list is offered),
       with the FineWeb-Edu ODC-By attribution kept in `NOTICE`.
-- [ ] Pin exact dataset revisions in `.build/manifest.json`. Observed on
+- [x] Pin exact dataset revisions in `.build/manifest.json`. Observed on
       2026-12-10 (re-pin at execution time, do not trust these blindly):
       `HuggingFaceFW/fineweb-edu` sha `87f09149ef4734204d70ed1d046ddc9ca3f2b8f9`;
       `common-pile/wikimedia` sha `781b263a6546515543bec3968ad4743fbc152b72`;
       Internet Archive item `stackexchange` (record the dump date of the
       files actually downloaded).
-- [ ] Confirm the hard rule that will be enforced in `NOTICE`: no
+      Re-pinned 2026-12-10: both Hub SHAs unchanged; Stack Exchange files
+      pinned by name/size/SHA-1 (12 sites, 1,121 MB total, mtimes April
+      2024) for re-verification after download in Step 5.
+- [x] Confirm the hard rule that will be enforced in `NOTICE`: no
       NonCommercial or NoDerivatives source (wikiHow, GUM texts) feeds the
       counts. If any core licence has become NC/ND, stop and pick a
       replacement source before continuing.
+      Confirmed: all three core licences are NC-free and ND-free as
+      checked above; the rule is written in licences.md §0 for Step 12.
 
 **Done when:** `.build/licences.md` and `manifest.json` name every source,
 licence, revision, and the output licence decision.
@@ -176,7 +190,9 @@ choose the stricter reading or drop the source.*
       (for Stack Exchange archives, if `7z` is unavailable), plus whatever
       the pilot in Step 4 proves necessary. Pin exact versions after the
       pilot, not before.
-- [ ] Add `.build/` and `.venv-build/` to `.gitignore`.
+- [x] Add `.build/` and `.venv-build/` to `.gitignore`.
+      Brought forward to Step 1 (2026-12-10), because Step 1 outputs live
+      in `.build/`; the remaining Step 2 items are still open.
 - [ ] Check the machine: Python 3.11+, disk space for ~10 GB of sample +
       model downloads (observed sizes: Wikibooks+Wikivoyage shards 347 MB;
       FineWeb-Edu is streamed, not downloaded; the 12 selected Stack
@@ -640,6 +656,7 @@ suite and checks a sample draft cleanly under both new profiles.
 |---|---|
 | Execution dates | Started 2026-12-10 (Step 0) |
 | Baseline (Step 0, 2026-12-10) | Branch `vocab-rebuild` from `e185a10`; 27 tests OK in venv mode (no skips), 20 OK + 7 skipped under system python3; old counts: union 3,276 rows (3,268 lemmas + 8 phrases, 2,103 `ANY`), voa 1,524, ngsl 2,876, basic 851 |
+| Output licence (Step 1) | Code MIT; generated lists CC BY-SA 4.0 with ODC-By §4.3 FineWeb-Edu notice (detail + residual risks in `.build/licences.md`) |
 | Build tagger model (Step 3) | |
 | Corpus sampled / accepted tokens | |
 | Accepted tokens per family (FineWeb-Edu / Wikimedia / Stack Exchange) | |
