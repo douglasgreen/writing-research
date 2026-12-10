@@ -183,23 +183,33 @@ choose the stricter reading or drop the source.*
 
 ### Step 2 — Build environment and work directory
 
-- [ ] Create a separate build venv: `python3 -m venv .venv-build` (never
+- [x] Create a separate build venv: `python3 -m venv .venv-build` (never
       touch the runtime `.venv` that `scripts/setup.sh` manages).
-- [ ] Add `requirements-build.txt` (new file, committed): `spacy>=3.7,<4`
+      Created 2026-12-10; install verified (imports + blank-pipeline
+      smoke test pass); runtime `.venv` untouched.
+- [x] Add `requirements-build.txt` (new file, committed): `spacy>=3.7,<4`
       (same major as runtime), `datasets`, `huggingface_hub`, `py7zr`
       (for Stack Exchange archives, if `7z` is unavailable), plus whatever
       the pilot in Step 4 proves necessary. Pin exact versions after the
       pilot, not before.
+      Added 2026-12-10 with `py7zr` included (no `7z` binary on this
+      machine). Resolved versions recorded in `.build/manifest.json`
+      (spacy 3.8.21, datasets 5.2.0, huggingface_hub 2.6.0, py7zr 1.1.4);
+      pins still deferred to the Step 4 pilot.
 - [x] Add `.build/` and `.venv-build/` to `.gitignore`.
       Brought forward to Step 1 (2026-12-10), because Step 1 outputs live
       in `.build/`; the remaining Step 2 items are still open.
-- [ ] Check the machine: Python 3.11+, disk space for ~10 GB of sample +
+- [x] Check the machine: Python 3.11+, disk space for ~10 GB of sample +
       model downloads (observed sizes: Wikibooks+Wikivoyage shards 347 MB;
       FineWeb-Edu is streamed, not downloaded; the 12 selected Stack
       Exchange site archives total ≈1.1 GB), CPU cores and RAM recorded in
       `.build/manifest.json`.
-- [ ] Create the `.build/` layout: `sample/`, `counts/`, `reports/`,
+      Checked 2026-12-10: Python 3.13.5, 24 CPU cores, ~15 GiB RAM,
+      ~924 GiB disk free — recorded under `machine` in the manifest.
+- [x] Create the `.build/` layout: `sample/`, `counts/`, `reports/`,
       `benchmark/`.
+      Created during Step 1 (2026-12-10) so Step 1 outputs had a home;
+      verified present, all empty except Step 1 files at `.build/` root.
 
 **Done when:** a fresh clone can recreate the environment from
 `requirements-build.txt` alone, and `git status` shows no corpus files.
@@ -657,6 +667,7 @@ suite and checks a sample draft cleanly under both new profiles.
 | Execution dates | Started 2026-12-10 (Step 0) |
 | Baseline (Step 0, 2026-12-10) | Branch `vocab-rebuild` from `e185a10`; 27 tests OK in venv mode (no skips), 20 OK + 7 skipped under system python3; old counts: union 3,276 rows (3,268 lemmas + 8 phrases, 2,103 `ANY`), voa 1,524, ngsl 2,876, basic 851 |
 | Output licence (Step 1) | Code MIT; generated lists CC BY-SA 4.0 with ODC-By §4.3 FineWeb-Edu notice (detail + residual risks in `.build/licences.md`) |
+| Build environment (Step 2) | `.venv-build` (535 MB) from `requirements-build.txt`; Python 3.13.5, 24 cores, ~15 GiB RAM, ~924 GiB free disk; resolved spacy 3.8.21 / datasets 5.2.0 / hub 2.6.0 / py7zr 1.1.4 |
 | Build tagger model (Step 3) | |
 | Corpus sampled / accepted tokens | |
 | Accepted tokens per family (FineWeb-Edu / Wikimedia / Stack Exchange) | |

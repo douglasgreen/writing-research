@@ -1,0 +1,14 @@
+# Build-time dependencies for regenerating the vocabulary lists
+# (scripts/sample_corpus.py, scripts/tag_counts.py, scripts/rank_lemmas.py).
+# These are NOT runtime dependencies: the checker itself needs only
+# requirements.txt (spaCy + en_core_web_sm). The larger build tagger model
+# is chosen and downloaded in plan Step 3, not pinned here.
+#
+# Versions are ranges for now; plan Step 4 pins exact versions after the
+# pilot proves which APIs the build scripts actually use.
+spacy>=3.7,<4
+datasets
+huggingface_hub
+# py7zr: this machine has no 7z binary, and Step 5 must read the
+# Internet Archive Stack Exchange .7z archives.
+py7zr
