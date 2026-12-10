@@ -1,0 +1,647 @@
+# Plan: replace the vocabulary profiles with a corpus-built 5,000-lemma list
+
+Status: not started. Tick each checkbox (`- [ ]` → `- [x]`) as the step is
+finished. Record dates and measured numbers next to the step where the plan
+asks for them. Do not tick a step until its "Done when" line is true.
+
+## 1. Goal
+
+Replace all current vocabulary sources (`voa`, `ngsl`, `basic`, and the
+merged `union` profile) with one new vocabulary built from downloaded
+English corpora:
+
+- **Tier 1 (core): exactly 3,000 lemmas.**
+- **Tier 2 (extended): exactly 2,000 additional lemmas.**
+- **Total: exactly 5,000 lemmas**, every entry with corpus-derived POS tags
+  (no `ANY` entries, unlike the current list where 2,103 of 3,276 entries
+  have no POS).
+- `data/replacements.tsv` stays as it is. It is still useful, and it is not
+  rebuilt from the corpora (see Step 9 for the one audit it gets).
+- The point of the change: more words, POS tags on every word, modern broad
+  coverage, and a clean, documented licence chain.
+
+Non-goals:
+
+- No multiword phrases in the new list (single tokens only). The checker
+  already supports phrases; `replacements.tsv` covers the common phrases.
+- No proper nouns, numbers, or symbols in the list. The checker warns on
+  proper names separately and already exempts numbers.
+- No ASD-STE100, Oxford, Longman, or other lists whose licence forbids
+  redistribution (see the "Not included" section of `NOTICE`).
+- No raw corpus text is committed to this repository. Only the derived word
+  lists, the build scripts, and the documentation are committed.
+
+## 2. Counting unit (fixed before any counting starts)
+
+- One entry = one **lemma** (lowercase), not one `(lemma, POS)` pair.
+  A lemma used as both noun and verb is still one entry; its POS column
+  lists every POS it genuinely occurs in (current format, e.g.
+  `NOUN|VERB`). Tier 1 + Tier 2 = 5,000 *lemmas*, which will be more than
+  5,000 `(lemma, POS)` pairs.
+- Lemmas come from the tagger's lemmatizer, lowercased, matching what the
+  checker sees at run time with spaCy `en_core_web_sm`.
+- `AUX` counts are folded into `VERB` in the output POS column, because
+  word books list *be/have/do* as verbs and the checker's `pos_matches`
+  already treats an `AUX` token as a verb. Storing `AUX` would wrongly
+  reject the same word used as a main verb.
+
+## 3. Source selection
+
+Licences below were checked against the primary source on 2026-12-10.
+Re-check them in Step 1 before downloading anything; if a licence has
+changed, stop and re-decide that source.
+
+### 3.1 Core sources (these three, and only these, feed the counts)
+
+| Source | Licence (verified) | Role | Sample quota |
+|---|---|---|---|
+| FineWeb-Edu, `sample-10BT` config, streamed from Hugging Face (`HuggingFaceFW/fineweb-edu`) | ODC-By 1.0 | Broad modern descriptive + educational prose, 2013–2024 | 30M tokens |
+| Wikimedia via `common-pile/wikimedia` per-wiki shards: **Wikibooks, Wikivoyage, Wikipedia** (mainspace only, namespace 0) | CC BY-SA 4.0 (official Wikimedia wikis; per-record licence in metadata) | Wikibooks/Wikivoyage = instructions; Wikipedia = description | 10M + 5M + 10M tokens |
+| Stack Exchange data dump (Internet Archive item `stackexchange`), 12 selected sites (see Step 5) | CC BY-SA 4.0 (all user content; attribution required, see Step 1) | Instructional Q&A prose across everyday subjects | 20M tokens, max 2.5M per site |
+
+Total sample: **75M tokens before sentence rejection** (expect roughly
+50–65M accepted tokens after Step 6 filters). Instructional share
+(Wikibooks + Wikivoyage + Stack Exchange) is 35M of 75M, about 47%, which
+is the balance `research.md` recommends: descriptive text alone would
+drown out imperative verbs like *tighten, measure, click*.
+
+Why these three are enough for statistically valid ranks: 75M tokens is
+~25× the size of the largest current source list's evidence base, spread
+over 16 strata (FineWeb-Edu, 3 Wikimedia projects, 12 Stack Exchange
+sites). Step 10 proves stability with a split-half test instead of
+assuming it.
+
+### 3.2 Rejected or reserve sources
+
+| Source | Verdict | Reason |
+|---|---|---|
+| wikiHow dataset (`wikihowAll.csv`) | **Rejected** | Best imperative fit, but wikiHow content is **CC BY-NC-SA 3.0**. The NonCommercial term would contaminate a clean open-source list, which is one of the problems this rebuild must fix. The Hugging Face mirror in `research.md` also returned HTTP 401 (gated) when checked. Wikibooks/Wikivoyage/Stack Exchange cover instructions instead. |
+| GUM (`amir-zeldes/gum`, UD_English-GUM) | **Benchmark only, local use** | Gold POS/lemma annotations, but licences are mixed per genre (annotations CC BY 4.0; texts include CC BY-NC-SA and reddit non-commercial). Download locally in Step 3, never commit it or any list derived from counting it. Aggregate accuracy numbers may be recorded. |
+| Open American National Corpus (OANC) | Reserve | Unrestricted licence and genre-balanced, but only ~15M words, mostly 1990s–2000s, in GrAF/XML with a different (Biber) tagset. Too old and small to move modern ranks; parsing cost is high. Use only as a held-out coverage check (Step 10, optional) or if a contingency in §7 fires. |
+| OERCommons (`common-pile/oercommons`) | Reserve | Only 9,339 documents; licence varies per document (public domain / CC BY / CC BY-SA) so each document needs filtering; worksheets are messy. Too small to change any rank. |
+| FineWeb (non-Edu) | Rejected | Same source as FineWeb-Edu without the education quality filter; broader but noisier. One of the two is enough. |
+| `HuggingFaceFW/finewiki` | Rejected | Duplicate of Wikipedia, parsed differently. `common-pile/wikimedia` already gives Wikipedia *plus* the instructional projects. |
+| `mteb/arena-stackexchange` | Rejected | Top-25 sites only, posts capped at 200 words, no licence in its card. Biased and thin. |
+| `raj2708/stackexchange-all` (Hugging Face mirror) | Fallback only | CC BY-SA 4.0 in its card, but it is a third-party mirror of the official dump. Use only if the Internet Archive dump is unavailable (Step 5), and then use its `instruction`/`response` metadata fields, not the wrapped `text` field. |
+
+## 4. New data model and checker contract
+
+What the finished repository looks like (details in Steps 11–12):
+
+- `data/sources/tier1.tsv` — 3,000 lines, `lemma<TAB>POS`, sorted.
+- `data/sources/tier2.tsv` — 2,000 lines, same format, disjoint from tier 1.
+- `data/vocab.tsv` — regenerated by `scripts/build_vocab.py`, columns
+  `lemma`, `pos`, `in_tier1`, `in_tier2`.
+- Profiles in `scripts/check.py`: **`core`** (tier 1 only, strict),
+  **`general`** (tier 1 + tier 2, the new default), **`none`** (unchanged).
+  The old names `basic`, `voa`, `ngsl`, `union` are removed. This is a
+  breaking config change; an old config fails with the existing
+  "unknown profile" error, which must list the new names.
+- `data/replacements.tsv` — unchanged.
+- Runtime stays as it is: `requirements.txt` still installs spaCy with
+  `en_core_web_sm` only. The bigger build tagger is a build-time tool
+  (Step 2), not a runtime dependency.
+
+## 5. Pipeline overview
+
+```
+sample_corpus.py   stream/download -> .build/sample/*.jsonl.gz (+ manifest.json)
+tag_counts.py      spaCy pipe -> sentence filters -> per-shard (lemma,pos,stratum) counts
+rank_lemmas.py     merge counts -> dispersion ranking -> tier1.tsv / tier2.tsv + reports
+build_vocab.py     merge tier files -> data/vocab.tsv        (existing script, updated)
+check.py           profiles core/general/none                (existing script, updated)
+```
+
+Every stage writes its outputs under `.build/` (git-ignored, never
+committed) and can be re-run per shard, so a failure in hour 6 does not
+lose hours 1–5: each shard writes a done-marker and is skipped on re-run.
+
+---
+
+## 6. Steps
+
+### Step 0 — Baseline and freeze
+
+- [ ] Run the current tests and record the result: `python3 -m unittest discover -s tests`.
+- [ ] Record current counts for the later comparison (Step 14): 3,276 union
+      lemmas (2,103 with POS `ANY`); voa 1,524; ngsl 2,876; basic 851.
+- [ ] Work on a branch (e.g. `vocab-rebuild`). Do not delete the old source
+      files until Step 11; git history is the audit trail.
+
+**Done when:** tests pass on the untouched tree and the counts above are
+written into this plan's appendix (§8) or the commit message.
+
+### Step 1 — Licence check and pinning
+
+- [ ] Re-verify each core licence at the primary source (FineWeb-Edu
+      ODC-By 1.0; Wikimedia CC BY-SA 4.0; Stack Exchange CC BY-SA 4.0) and
+      record the URL and date checked in `.build/licences.md`.
+- [ ] Record the Stack Exchange attribution obligations (source-network
+      credit, per-post links/authors). The derived word list itself carries
+      no per-post links; check that project-level attribution in `NOTICE`
+      (Step 12) satisfies the "discreet text blurb" requirement, and note
+      the reasoning in `.build/licences.md`.
+- [ ] Decide the output licence and write it down: code MIT (unchanged);
+      generated word lists **CC BY-SA 4.0** (the most restrictive input
+      licence, matching how the current NGSL-derived list is offered),
+      with the FineWeb-Edu ODC-By attribution kept in `NOTICE`.
+- [ ] Pin exact dataset revisions in `.build/manifest.json`. Observed on
+      2026-12-10 (re-pin at execution time, do not trust these blindly):
+      `HuggingFaceFW/fineweb-edu` sha `87f09149ef4734204d70ed1d046ddc9ca3f2b8f9`;
+      `common-pile/wikimedia` sha `781b263a6546515543bec3968ad4743fbc152b72`;
+      Internet Archive item `stackexchange` (record the dump date of the
+      files actually downloaded).
+- [ ] Confirm the hard rule that will be enforced in `NOTICE`: no
+      NonCommercial or NoDerivatives source (wikiHow, GUM texts) feeds the
+      counts. If any core licence has become NC/ND, stop and pick a
+      replacement source before continuing.
+
+**Done when:** `.build/licences.md` and `manifest.json` name every source,
+licence, revision, and the output licence decision.
+
+*This is a checklist, not legal advice. If a licence looks ambiguous,
+choose the stricter reading or drop the source.*
+
+### Step 2 — Build environment and work directory
+
+- [ ] Create a separate build venv: `python3 -m venv .venv-build` (never
+      touch the runtime `.venv` that `scripts/setup.sh` manages).
+- [ ] Add `requirements-build.txt` (new file, committed): `spacy>=3.7,<4`
+      (same major as runtime), `datasets`, `huggingface_hub`, `py7zr`
+      (for Stack Exchange archives, if `7z` is unavailable), plus whatever
+      the pilot in Step 4 proves necessary. Pin exact versions after the
+      pilot, not before.
+- [ ] Add `.build/` and `.venv-build/` to `.gitignore`.
+- [ ] Check the machine: Python 3.11+, disk space for ~10 GB of sample +
+      model downloads (observed sizes: Wikibooks+Wikivoyage shards 347 MB;
+      FineWeb-Edu is streamed, not downloaded; the 12 selected Stack
+      Exchange site archives total ≈1.1 GB), CPU cores and RAM recorded in
+      `.build/manifest.json`.
+- [ ] Create the `.build/` layout: `sample/`, `counts/`, `reports/`,
+      `benchmark/`.
+
+**Done when:** a fresh clone can recreate the environment from
+`requirements-build.txt` alone, and `git status` shows no corpus files.
+
+### Step 3 — Tagger benchmark on GUM (high confidence starts here)
+
+The build tagger decides every POS in the final list. The runtime checker
+uses `en_core_web_sm`; the builder may use a larger model. Candidates:
+`en_core_web_sm` (baseline), `en_core_web_lg`, `en_core_web_trf`.
+Published speed differs enormously (spaCy's own benchmarks: `lg` ≈10,000
+words/s CPU, `trf` ≈700 words/s CPU), so accuracy alone cannot decide.
+
+- [ ] Download GUM **locally only** (clone `amir-zeldes/gum` or take
+      UD_English-GUM `.conllu` files into `.build/benchmark/`). Never commit
+      GUM text or counts derived from it.
+- [ ] Write `.build/benchmark/bench_tagger.py`: run each candidate model on
+      the GUM sentences, align spaCy tokens to gold tokens by character
+      offset/lowercase text, and report (a) UPOS accuracy, (b) lemma
+      accuracy, (c) accuracy on the wikiHow/how-to subset, (d) accuracy on
+      sentence-initial verb/noun homographs (*File, Water, Check, Open…*),
+      (e) unaligned-token rate.
+- [ ] Benchmark throughput for each model in build configuration
+      (parser and NER disabled, tagger + lemmatizer + attribute_ruler on),
+      via `nlp.pipe` on a 500k-token pilot text. Record words/sec and
+      projected wall-clock hours for 75M tokens at 1 and 4 processes.
+- [ ] Pick the build model and record the decision table in
+      `.build/benchmark/decision.md`. Decision rule: pick `trf` only if it
+      beats `lg` measurably on (c)/(d) *and* the projected full run fits
+      the time budget in Step 7 (default budget: ≤12 h wall clock);
+      otherwise pick the fastest model within 0.5 accuracy points of the best.
+- [ ] Note the known mismatch risk: words tagged by the build model will
+      be re-tagged by `sm` at check time. Step 10 measures the resulting
+      false `pos_restriction` rate; the POS-share threshold in Step 9 is
+      the mitigation.
+
+**Done when:** `decision.md` names one build model with measured accuracy
+(including the imperative/homograph subset) and measured throughput.
+
+### Step 4 — Pilot: extraction and sentence filters on a small sample
+
+Do not write the full sampler first. Prove extraction and filtering on
+~200–500k tokens per family.
+
+- [ ] **FineWeb-Edu:** stream `sample-10BT` with
+      `load_dataset(..., split="train", streaming=True, revision=<pinned sha>)`,
+      `.shuffle(seed=<SAMPLE_SEED>, buffer_size=10_000)`, count tokens with
+      `len(text.split())` until the pilot quota is met. Record the fields
+      used (`text`, `url`, `date`, `token_count`, `language_score`).
+- [ ] **Wikimedia:** download only the needed shards by filename from
+      `common-pile/wikimedia` (observed: `00000_wikibooks.com.jsonl.gz`,
+      `00001_wikibooks.com.jsonl.gz`, `00000_wikivoyage.com.jsonl.gz`,
+      347 MB total; Wikipedia has 187 shards — stream or download whole
+      shards and stop at quota). Keep only `metadata.namespace == "0"` and
+      titles without `User:`, `Talk:`, `Template:`, `Category:`, `Help:`
+      prefixes. Measure wikitext residue (`[[…]]`, `== headings ==`,
+      `*` bullets, `>` quotes) in the kept text.
+- [ ] **Stack Exchange:** from the Internet Archive item, download the
+      `.7z` for a candidate site list (Step 5 fixes the final 12), extract
+      only `Posts.xml`, and parse with a streaming XML parser. Keep
+      `PostTypeId` 1 (question) and 2 (answer) as separate documents;
+      drop comments. Strip HTML; **remove `<pre><code>` blocks entirely**
+      before stripping (code is not prose and produces fragment
+      "sentences"). Record tokens per site at pilot scale.
+- [ ] Implement the sentence/document rejection rules of Step 6 as a
+      function `acceptable_sentence(tokens) -> (bool, reason)` and run it
+      over the pilot. Report rejection rate **by reason and by source**.
+- [ ] Eyeball 100 accepted and 100 rejected sentences per source; print
+      them into files under `.build/reports/` and fix any
+      systematic mistake (e.g. ingredient lists or table-of-contents lines
+      leaking through).
+- [ ] Re-run the throughput benchmark (Step 3) on real pilot text with the
+      chosen model and filters on. Abort/adjust quotas now if the projected
+      full run exceeds the Step 7 budget — cheaper here than in Step 7.
+
+**Done when:** rejection-by-reason table exists, eyeball samples look
+clean, and projected full-run time is written down.
+
+### Step 5 — Full sampling (75M tokens, reproducible)
+
+Deterministic rules for the whole run; put `SAMPLE_SEED = 20261210` (or the
+execution date) in `manifest.json` and use it everywhere.
+
+- [ ] Write `scripts/sample_corpus.py` implementing this step (streaming,
+      seeded ordering, quotas, held-out split, dedup, JSONL.GZ shards,
+      `manifest.json`) and freeze the Stack Exchange site list (12 strata).
+      Default list from
+      the Internet Archive item: `diy`, `cooking`, `gardening`, `mechanics`,
+      `bicycles`, `money`, `travel`, `workplace`, `parenting`, `crafts`,
+      `interpersonal`, `fitness`. Excluded on purpose: `stackoverflow`
+      (code-dominated; capped-out by the no-code rule anyway) and `english`
+      (meta-linguistic text skews the vocabulary toward words-as-words).
+      If a listed site file is missing (>check the item's file list), swap
+      in `health`, `outdoors`, or `pets` and note it.
+- [ ] Sample to these token quotas (whitespace tokens, before rejection):
+      FineWeb-Edu 30M; Wikibooks 10M; Wikivoyage 5M; Wikipedia 10M;
+      Stack Exchange 20M total, hard cap 2.5M per site.
+      - FineWeb-Edu: stream shuffled (Step 4), stop at quota.
+      - Wikibooks/Wikivoyage: download the 3 shards; order documents by
+        `sha256(doc_id + SAMPLE_SEED)`, take until quota.
+      - Wikipedia: take whole shards in hashed order (or stream filtered
+        mainspace with the same seeded shuffle), stop at quota.
+      - Stack Exchange: per site, take questions+answers in hashed-ID
+        order until the site cap; answers and questions are separate docs.
+- [ ] Split held-out data **before** counting: docs where
+      `sha256(doc_id + SAMPLE_SEED + "heldout") % 50 == 0` (~2%) go to
+      `.build/sample/heldout.jsonl.gz` and are never counted. They are used
+      only in Step 10.
+- [ ] Deduplicate: exact-duplicate normalized texts (lowercased,
+      whitespace-collapsed hash) dropped across all sources; record counts.
+- [ ] Write `.build/sample/manifest.json`: per stratum — source, revision,
+      doc count, sampled tokens, held-out count, seed. Write data as
+      JSONL.GZ shards (one per stratum, ~1M tokens each) with fields
+      `{doc_id, stratum, text}`.
+- [ ] Contingency: if the Internet Archive per-site files are unavailable
+      or gated at execution time, fall back to streaming
+      `raj2708/stackexchange-all` at a pinned revision, filtering on
+      `metadata.community`, using `metadata.instruction` / `metadata.response`
+      as the two documents (not the `text` field, which wraps them in
+      "Question:/Answer:" prefixes). Record the fallback in the manifest.
+      If that also fails, drop the Stack Exchange family, raise Wikibooks
+      and FineWeb-Edu quotas by 10M each, and note the change here.
+
+**Done when:** manifest totals ≈75M sampled tokens (within 2%), every
+stratum is within its cap, and held-out docs are separated.
+
+### Step 6 — Sentence-level quality gates (reject messy sentences)
+
+Rule: **when in doubt, reject the sentence.** A rejected sentence costs a
+little frequency data; an accepted bad sentence teaches the tagger's
+mistakes to the list. Apply at sentence level after spaCy segmentation
+(feed paragraphs, not whole documents, to `nlp.pipe`).
+
+Reject a sentence if any of these hold:
+
+- [ ] Fewer than 4 or more than 40 words (fragments, headings, TOC lines,
+      and run-on table dumps).
+- [ ] No `VERB`/`AUX` token (require a predicate; this alone removes most
+      lists, labels, captions, and navigation text).
+- [ ] More than 15% of tokens are `PROPN`, `NUM`, `SYM`, `PUNCT`, or `X`.
+- [ ] More than 20% of tokens contain a digit, or the text contains any of
+      `http`, `www.`, `<…>` residue, backticks, `{ }`, `[[`, `==`, or a
+      URL/email pattern.
+- [ ] More than 10% of alphabetic tokens are ALL-CAPS (acronym soup,
+      tables), or any token is longer than 30 characters.
+- [ ] One token makes up more than 30% of the sentence (loops/repetition),
+      or the sentence is one repeated n-gram.
+- [ ] Non-ASCII letters exceed 2% of letters (wrong-language residue).
+- [ ] The sentence came from a paragraph that is mostly non-prose
+      (document-level pre-filter: drop docs under 50 words — stubs;
+      drop paragraphs over 4,000 characters by splitting on newlines first).
+
+Token-level exclusions inside accepted sentences:
+
+- [ ] Skip tokens whose POS is `PROPN`, `NUM`, `SYM`, `PUNCT`, `X`, or `SPACE`.
+- [ ] Skip tokens whose surface contains a digit, or is an ALL-CAPS acronym
+      of length ≥2.
+- [ ] Skip lemmas that are not `^[a-z][a-z'-]*$` after lowercasing and
+      stripping a trailing `'s`; skip lemma `-PRON-` and empty lemmas.
+- [ ] Lowercase the lemma (`I` → `i` is expected and correct).
+
+**Done when:** the filter function is unit-tested on hand-written cases
+(fragment, list line, code line, good imperative, good description) and
+the pilot rejection report from Step 4 is regenerated with final reasons.
+
+### Step 7 — Full POS tagging run
+
+- [ ] Write `scripts/tag_counts.py`: reads `.build/sample/*.jsonl.gz`,
+      feeds text paragraph-by-paragraph through `nlp.pipe(batch_size=…, n_process=<tuned in Step 4>)`
+      with the Step 3 model and parser/NER disabled, applies Step 6, and
+      writes per-shard outputs:
+      `counts/<shard>.lemma_pos.tsv.gz` (`stratum, lemma, pos, freq`),
+      `counts/<shard>.lemma_doc.tsv.gz` (`stratum, lemma, doc_freq`), and
+      `counts/<shard>.json` (tokens in, sentences accepted/rejected by
+      reason, wall time).
+- [ ] Make it resumable: a shard with a done-marker (`.done` next to its
+      outputs) is skipped. Safe to kill and restart; re-running only
+      redoes shards whose outputs are missing or whose marker is absent.
+- [ ] Run it. Monitor words/sec against the Step 4 projection; if actual
+      throughput is under 50% of projection, stop and fix batching/process
+      count before burning hours.
+- [ ] If a shard crashes (bad encoding, oversized doc), log the shard and
+      doc_id, skip that document, and continue. Fix causes in batches;
+      never let one document abort a shard.
+
+**Done when:** every sample shard has counts + stats, and the summed
+accepted-token total matches the manifest expectation (Step 5 minus
+Step 6 rejection rates, within a few percent).
+
+### Step 8 — Count QA before ranking
+
+- [ ] Print the top 200 lemmas with frequencies. They should be ordinary
+      English (*the, be, and, of, a, to, …*). Investigate any surprise
+      before proceeding (tagger artifact, source residue).
+- [ ] Print the top 50 lemmas per stratum; check each stratum's top list
+      looks like its genre (recipes in cooking, torque in mechanics).
+- [ ] Check lemma artifacts: lemmas containing `'` or `-` in the top 5,000
+      candidates, one-letter lemmas other than `a`/`i`, lemmas longer than
+      20 characters — list them with counts and decide keep/drop with a
+      written reason each.
+- [ ] Compare against the old list: overlap of old `union` (3,276) with
+      the candidate pool (all lemmas passing Step 9 gates). Report old
+      words that disappear entirely — expect mostly `ANY`-only oddities
+      — and eyeball the top 100 casualties.
+- [ ] Verify stratum balance **after** rejection: no family should have
+      lost more than ~40% of its sampled tokens to filters; if one has,
+      the filters are eating a genre — fix the filter, not the quota.
+
+**Done when:** QA notes are in `.build/reports/qa.md` and every artifact
+class has a keep/drop decision.
+
+### Step 9 — Ranking, POS assignment, and cutting the tiers
+
+Candidate gate (a lemma must pass all, on accepted counts):
+
+- [ ] Total frequency ≥ 200 across the corpus.
+- [ ] Document frequency ≥ 100 documents.
+- [ ] Present in ≥ 4 of the 16 strata **and** ≥ 2 of the 3 source families.
+      (One-family words are domain terms, not core vocabulary.)
+
+Ranking score (dispersion-adjusted frequency):
+
+- [ ] For each lemma, compute Gries' DP over the 16 strata:
+      `DP = 0.5 × Σ |observed_share_i − expected_share_i|`, where
+      expected share is the stratum's share of accepted tokens.
+      Score = `total_frequency × (1 − DP)`. Tie-break: frequency, then
+      lemma A–Z (deterministic output).
+- [ ] In the pilot reports, compare this ranking with raw-frequency
+      ranking: print both boundary samples (ranks 2,950–3,050 and
+      4,950–5,050). Keep the dispersion ranking unless the boundary sample
+      is clearly worse; record the comparison in `.build/reports/`.
+
+POS assignment per selected lemma:
+
+- [ ] Fold `AUX` into `VERB` (see §2).
+- [ ] Include a POS if its count ≥ 50 **and** its share of the lemma's
+      tokens ≥ 10%. Always include the dominant POS. Cap at 4 POS by count.
+- [ ] Goal: **zero `ANY` entries** in the final lists. If a lemma ends up
+      with no POS under these rules (should not happen after the candidate
+      gate), include its dominant POS and log it.
+
+Closed-class audit (protects function words the checker needs):
+
+- [ ] Write a checklist of ~120 closed-class forms (determiners, pronouns
+      and possessive forms such as *your, his, her, their, my, our*,
+      prepositions, auxiliaries/modals, conjunctions) into
+      `.build/reports/closed_class.txt` during this step, from a standard
+      grammar reference — not from the corpora.
+- [ ] Every checklist form must land in tier 1 or tier 2. A missing form
+      is **swapped in** for the lowest-ranked lemma of the tier it belongs
+      to (tier sizes stay exact), and each swap is logged. Typical cause:
+      lemmatizer folding (e.g. *better* → *well*) hiding a form.
+
+`replacements.tsv` audit (content unchanged):
+
+- [ ] List every "say" target in `data/replacements.tsv` that is **not** in
+      the 5,000. For each, decide: leave it (the checker suggestion then
+      names an out-of-vocab word — bad) or swap in under the same
+      exact-size rule as above if the target is a plain everyday word.
+      Log each decision; do not edit `replacements.tsv` itself.
+- [ ] Also list `replacements.tsv` left-hand ("don't say") words that
+      landed inside the 5,000. Report only — the jargon rule still warns
+      on them, and excluding frequent words editorially is out of scope.
+
+Cut the tiers:
+
+- [ ] Write `scripts/rank_lemmas.py`: merges Step 7 counts, applies the
+      gates, ranking, POS rules, and swaps above, and writes
+      `.build/reports/ranking.tsv` (rank, lemma, freq, doc_freq, strata,
+      DP, score, tier) plus the same boundary samples for eyeballing.
+- [ ] Tier 1 = ranks 1–3,000; tier 2 = ranks 3,001–5,000. Verify exact
+      sizes and disjointness in the script (assert, fail loudly).
+- [ ] Human-check the boundary samples (100 lemmas around each cut):
+      tier 1's bottom should still look like general English; tier 2's
+      bottom may look domain-flavoured (*garlic, mortgage, browser* are
+      expected here, per `research.md`).
+
+**Done when:** `ranking.tsv` exists, sizes assert to 3,000/2,000, swaps are
+logged, and boundary samples have been eyeballed.
+
+### Step 10 — Statistical validation (held-out + split-half + runtime check)
+
+All three checks must pass, or the stated contingency fires. Record actual
+numbers in §8.
+
+- [ ] **Split-half stability:** split accepted documents by doc-hash into
+      halves A/B, re-rank each half with the Step 9 pipeline, and measure
+      overlap of the two top-3,000 and top-5,000 lists.
+      Gate: ≥90% overlap at 3,000 and ≥85% at 5,000. If it fails, the
+      corpus is too small for the tail: add FineWeb-Edu tokens in +20M
+      increments (Step 5/7 are resumable by shard) and re-run Steps 7–10.
+- [ ] **Held-out coverage:** run the *runtime* checker configuration
+      (`en_core_web_sm`, profile `general`) over the held-out sample from
+      Step 5. Report token coverage at 1k/2k/3k/4k/5k/6k/8k lemmas
+      (exclude `PROPN`/`NUM` tokens as the checker does) and coverage
+      broken down by family.
+      Gate: tier1+tier2 ≥90% of held-out content tokens, and the
+      4,500→5,000 gain <1.5 points (the knee `research.md` predicts).
+      Also list the 100 most frequent held-out OOV lemmas — they should be
+      proper/domain words, not everyday vocabulary. If an everyday word
+      class is missing (e.g. spoken/interaction words), consider the OANC
+      reserve (§3.2) as a *check*, and only re-open §3.1 with a written
+      reason if coverage fails.
+- [ ] **Runtime POS mismatch:** on the same held-out sample, count
+      in-vocabulary content tokens that the runtime `sm` model tags with a
+      POS the built entry does not allow (i.e. would be false
+      `pos_restriction` errors with the current checker logic).
+      Gate: <1% of in-vocabulary content tokens. If it fails, widen the
+      Step 9 POS rule (share ≥5%, or add any POS that `sm` assigns to that
+      lemma in ≥5% of its held-out occurrences) and re-cut POS columns
+      only — ranks and tiers do not change.
+- [ ] Optional if time permits: same coverage check against the OANC
+      (reserve) to confirm no large everyday-word blind spot (spoken
+      genres are absent from the core sources).
+
+**Done when:** all three gate numbers are in §8 and pass, or the
+contingency re-run is scheduled with the reason written down.
+
+### Step 11 — Generate the tier source files and rebuild `vocab.tsv`
+
+- [ ] Update `scripts/build_vocab.py`: sources become `tier1.tsv` and
+      `tier2.tsv`; output columns become
+      `lemma, pos, in_tier1, in_tier2`. Keep the existing POS merge rule
+      (union of tags; `ANY` only if a source has none — with the new
+      sources it should never survive).
+- [ ] Emit `data/sources/tier1.tsv` and `data/sources/tier2.tsv` from
+      `ranking.tsv` via `rank_lemmas.py --write-sources` (or a small
+      dedicated flag), `lemma<TAB>POS`, sorted, lowercase, LF endings.
+- [ ] Delete `data/sources/voa.tsv`, `data/sources/ngsl.tsv`,
+      `data/sources/basic850.tsv` **on this branch only**.
+- [ ] Run `python3 scripts/build_vocab.py`; verify: 5,000 rows, header
+      correct, exactly 3,000 rows with `in_tier1=1`, exactly 2,000 with
+      `in_tier2=1` and `in_tier1=0`, no `ANY` in the POS column, POS tags
+      drawn only from the UD coarse set the checker understands.
+- [ ] Sanity-grep a few known words: *the* (tier 1), *run* (`NOUN|VERB`
+      expected), *accident* (POS now corpus-derived, not VOA's `NOUN`).
+
+**Done when:** `data/vocab.tsv` regenerates deterministically (run twice,
+byte-identical) and the counts above check out.
+
+### Step 12 — Checker, config, and documentation migration
+
+- [ ] `scripts/check.py`: `PROFILES = ("core", "general", "none")`;
+      `PROFILE_COLUMNS = {"core": "in_tier1"}` with general meaning
+      "either flag set" (rewrite the `parts[2:5]` union test for the new
+      2-flag layout); default profile `general` in `DEFAULT_CONFIG`;
+      unknown-profile error must name the three new profiles.
+- [ ] `writing-skill.toml.example`: profile comment and default updated.
+- [ ] `SKILL.md`: workflow step 1 now says profile `general` (tier 1 +
+      tier 2) by default, `core` for strict mode; drop all mentions of
+      VOA/NGSL/Basic as bundled sources.
+- [ ] `README.md`: rewrite the Vocabulary profiles table (core 3,000 /
+      general 5,000 / none), the POS-data note (every entry now POS-tagged
+      from corpora; `ANY` no longer occurs), the Layout section, and add a
+      short migration note mapping old → new (`union` → `general`,
+      `ngsl`/`voa` → `core` as the closest strict equivalent, `basic` →
+      no equivalent, `none` unchanged).
+- [ ] `NOTICE`: rewrite per-file attribution for the new sources
+      (FineWeb-Edu ODC-By 1.0 credit; Wikimedia and Stack Exchange
+      CC BY-SA 4.0 with the Step 1 attribution blurb; output data licence
+      CC BY-SA 4.0; code remains MIT). Keep the ASD-STE100 "Not included"
+      section. State that the previous VOA/NGSL/Basic lists were replaced
+      and remain available in git history.
+- [ ] `research.md`: leave as-is (it is the research record this plan is
+      based on). Do not edit it to match decisions taken later.
+
+**Done when:** `grep -rn "voa\|ngsl\|basic\|union" README.md SKILL.md
+scripts/check.py writing-skill.toml.example` (case-insensitive) shows only
+intentional historical mentions (migration note, `NOTICE` history line).
+
+### Step 13 — Tests and end-to-end checks
+
+- [ ] Update `tests/test_check.py`: replace `TestVocabData` profile tests
+      with tier invariants — `core` loads exactly 3,000 lemmas, `general`
+      exactly 5,000, tiers disjoint, no `ANY`, all lemmas lowercase and
+      sorted in the file; `test_profile_none_disables_vocab` unchanged;
+      the spaCy-mode POS test rewritten against a corpus-tagged entry
+      (pick one single-POS common noun from the built list and assert it,
+      don't assume old VOA facts like *accident*).
+- [ ] Add a test that an old profile name (`union`) is rejected with exit
+      code 2 and an error naming `general`.
+- [ ] Run `python3 -m unittest discover -s tests` (fallback mode) — all pass.
+- [ ] Run `./scripts/setup.sh` if needed, then the full suite again so
+      spaCy-mode tests run (not skipped).
+- [ ] Manual end-to-end drafts (both profiles, both modes where possible):
+      1. a short instruction paragraph — every word passes `general`;
+         at least one word fails `core` but passes `general`;
+      2. imperative homographs: "File the edge. Water the plant. Check
+         the door." — no `pos_restriction` errors in spaCy mode;
+      3. a deliberate jargon sentence — `utilize` still warns from
+         `replacements.tsv` even if it is in the vocabulary;
+      4. `scripts/check.sh --profile none` still disables vocabulary checks.
+- [ ] Run the checker over this repository's own `README.md` and
+      `SKILL.md` in spaCy mode and record the OOV count before/after
+      (the "after" number is for the Step 14 report, not a pass gate —
+      docs legitimately contain product names).
+
+**Done when:** full test suite passes in both modes and the four manual
+drafts behave as listed.
+
+### Step 14 — Comparison report and acceptance
+
+- [ ] Fill in §8 with final numbers: corpus sizes per stratum (sampled and
+      accepted), build model chosen, validation gates from Step 10,
+      tier sizes, overlap with the old `union` list (kept / dropped /
+      added counts, with 20 example words each way).
+- [ ] List the notable dropped old words (from Step 8) with a one-line
+      reason each (rare, domain-only, artifact). If a dropped word is a
+      common everyday word, that is a bug: swap it in under the Step 9
+      exact-size rule and re-run Steps 11–13.
+- [ ] Confirm `data/replacements.tsv` is byte-unchanged in the diff
+      (`git diff --stat` must not list it).
+- [ ] Confirm no `.build/` files, no raw corpus, and no GUM files are
+      staged (`git status --porcelain` clean apart from intended files).
+
+**Done when:** §8 is complete and a reviewer can see, from the numbers,
+that coverage, stability, and POS checks all passed.
+
+### Step 15 — Commit sequence
+
+Suggested order (each commit's tests pass):
+
+- [ ] Commit 1: build scripts (`sample_corpus.py`, `tag_counts.py`,
+      `rank_lemmas.py`), `requirements-build.txt`, `.gitignore` — no data
+      change yet. (If the scripts grew during Steps 4–9, this is where they
+      land in final form.)
+- [ ] Commit 2: data — `data/sources/tier1.tsv`, `data/sources/tier2.tsv`,
+      regenerated `data/vocab.tsv`, old source files deleted, `NOTICE`.
+- [ ] Commit 3: checker migration — `scripts/check.py`,
+      `scripts/build_vocab.py`, `writing-skill.toml.example`, `SKILL.md`,
+      `README.md`, `tests/test_check.py`.
+- [ ] Commit 4: this plan with all boxes ticked and §8 filled in.
+- [ ] Tag or release-note the profile break (`union` config files in other
+      projects will now error until updated — the error message says why).
+
+**Done when:** a fresh clone + `scripts/setup.sh` passes the full test
+suite and checks a sample draft cleanly under both new profiles.
+
+## 7. Risks and contingencies
+
+| Risk | Early signal | Response |
+|---|---|---|
+| Build tagger (`trf`) too slow on CPU | Step 3/4 projection >12 h | Fall back to `lg` (Step 3 decision rule); do not silently shrink the corpus below 50M tokens without re-recording quotas in Step 5 |
+| FineWeb-Edu streaming is rate-limited or stalls | Step 4 pilot stalls | Download a prefix of `sample-10BT` parquet shards with `hf_hub_download` (14 files, 28.5 GB total observed; take shards in hashed order until quota) |
+| Stack Exchange archives gated/unavailable | Step 5 download fails | `raj2708/stackexchange-all` fallback (Step 5); last resort: drop family, raise other quotas |
+| Wikimedia shards contain heavy wikitext residue | Step 4 residue measure high | Strengthen Step 6 regexes; never accept `[[`/`==` lines |
+| Sentence filters eat a genre | Step 8 stratum balance off | Fix the specific rule; re-run tagging for that stratum only (resumable shards) |
+| Split-half overlap below gate | Step 10 | Add FineWeb-Edu +20M, re-run 7–10 (pipeline is resumable) |
+| Runtime `sm` false POS errors | Step 10 gate | Widen POS inclusion (Step 10), re-cut POS columns only |
+| A licence changed since 2026-12-10 | Step 1 re-check | Stop; replace or drop that source; update §3.1 and `manifest.json` before downloading |
+
+## 8. Results (fill in during execution)
+
+| Item | Value |
+|---|---|
+| Execution dates | |
+| Build tagger model (Step 3) | |
+| Corpus sampled / accepted tokens | |
+| Accepted tokens per family (FineWeb-Edu / Wikimedia / Stack Exchange) | |
+| Rejection rate overall (top reason) | |
+| Split-half overlap: top-3,000 / top-5,000 | |
+| Held-out coverage: tier 1 / tier 1+2 | |
+| Runtime POS mismatch rate | |
+| Tier sizes (must be 3,000 / 2,000) | |
+| Overlap with old `union` list (kept / dropped / added) | |
+| `replacements.tsv` swaps made in Step 9 | |
+| Manual end-to-end checks (Step 13) | |
