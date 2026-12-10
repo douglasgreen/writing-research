@@ -1,0 +1,56 @@
+Attribution and licenses for data bundled in this repository
+================================================================
+
+Code in this repository (scripts, SKILL.md, tests) is MIT licensed; see LICENSE.
+
+Bundled word-list data has its own licenses, per file:
+
+1. New General Service List (NGSL) 1.2 — data/sources/ngsl.tsv
+   - By Browne, C., Culligan, B., and Phillips, J.
+   - Licensed under Creative Commons Attribution-ShareAlike 4.0 International
+     (CC BY-SA 4.0): https://creativecommons.org/licenses/by-sa/4.0/
+   - Source: https://www.newgeneralservicelist.com/new-general-service-list
+     (files NGSL_12_stats.csv and SUP_lemmatized.csv, retrieved 2026-12-09;
+     lemmas lowercased, supplementary days/months/number words included;
+     pronoun word forms such as "your" and "his" added from the teaching
+     file's inflections, since the lemma list folds them into you/he/etc.
+     and lemmatizers do not unfold them back).
+   - The generated data/vocab.tsv is a derivative work combining this list
+     with the lists below, so data/vocab.tsv as a whole is offered under
+     CC BY-SA 4.0 for the NGSL-derived portion. Code remains MIT.
+
+2. VOA Special English Word Book — data/sources/voa.tsv
+   - Voice of America (U.S. federal entity); U.S. public domain.
+   - Credit: "VOA Special English" / Voice of America, per VOA guidance.
+   - Extracted 2026-12-09 from the Simple English Wikipedia list
+     "Wikipedia:VOA Special English Word Book", which mirrors the VOA word
+     book (1,580 entries including the simplest-parts-of-speech list,
+     science terms, expressions, and prefixes; phrasal entries kept as
+     multiword rows, single-word entries counted in words).
+   - VOA marks adjectives, adverbs, and prepositions alike as "ad.";
+     those entries are recorded with POS ANY (no part-of-speech restriction).
+
+3. C. K. Ogden, Basic English (850 words) — data/sources/basic850.tsv
+   - Ogden's 1930 word list is in the U.S. public domain from 2026.
+     In life+70 jurisdictions (e.g. UK/EU, Ogden died 1957) the original
+     books remain in copyright until 2028; bare word lists are generally
+     not copyrightable material. The list here was extracted 2026-12-09
+     from "Wikipedia:BASIC English alphabetical wordlist" on Simple
+     English Wikipedia (851 extracted entries).
+   - No part-of-speech restriction is recorded for this list.
+
+4. Plain-language replacement table — data/replacements.tsv
+   - Adapted from plainlanguage.gov (GSA/plainlanguage.gov on GitHub),
+     CC0 1.0 Universal / U.S. federal public domain.
+   - "Don't say" -> "Say" pairs, bold markup removed, comma-joined
+     variants split ("utilize, utilization" becomes two entries);
+     242 unique entries after dropping non-word artifacts.
+
+Not included
+------------
+ASD-STE100 (Simplified Technical English) is copyrighted by ASD and its
+dictionary must not be redistributed. This project paraphrases STE-style
+mechanical rules (sentence length, active voice, POS restriction) in its
+own words and does not bundle any ASD material. If you hold a license to
+ASD-STE100, build your own local list from your copy and add it via a
+project allowlist (see README.md).

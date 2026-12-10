@@ -1,0 +1,4 @@
+# Runtime dependencies for the plain-writing skill checker.
+# The model itself is downloaded separately by scripts/setup.sh:
+#   python -m spacy download en_core_web_sm
+spacy>=3.7,<4

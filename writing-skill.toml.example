@@ -1,0 +1,55 @@
+# Example configuration for the plain-writing skill.
+#
+# Copy this file to one of:
+#   .writing-skill.toml          (project config, in your repo root; commit it)
+#   writing-skill.toml           (same, alternate name)
+#   ~/.config/writing-skill/config.toml   (personal config, all projects)
+#
+# Or point at a file elsewhere with --config PATH or the
+# WRITING_SKILL_CONFIG environment variable.
+# Precedence: CLI flags > --config/env > project config > personal config > defaults.
+# Allowlist files (technical terms, proper names) are separate plain-text
+# files; see README.md.
+
+# Vocabulary profile: basic (Ogden 850) | voa (VOA Special English)
+#                    ngsl (NGSL 1.2)   | union (any source; default, easiest)
+#                    none (vocabulary check off)
+profile = "union"
+
+[limits]
+# Sentences longer than sentence_error_words are always errors.
+sentence_error_words = 25
+# Sentences with more than sentence_warn_words and up to
+# sentence_error_words words are errors if spaCy judges them procedural
+# (imperative-style: base/present root verb, no subject, not a question),
+# otherwise warnings. See README.md.
+sentence_warn_words = 20
+# Warn (once per distinct word) on words longer than this many syllables.
+word_syllables_warn = 3
+
+[rules]
+# Each rule: "error" | "warn" | "off"
+out_of_vocab = "error"
+pos_restriction = "error"
+sentence_length = "error"
+passive_voice = "warn"
+jargon = "warn"
+acronym_expansion = "warn"
+long_word = "warn"
+filler_words = "warn"
+proper_nouns = "warn"
+readability = "warn"
+
+[readability]
+# Flesch-Kincaid grade-level target for the warning. Report-only in the
+# summary regardless. 8 suits general-public text; 10-12 suits technical text.
+target_grade = 8.0
+
+[vocab]
+# If true, proper nouns (people, organisations, products) are not flagged.
+# If false (default), they warn once each so you can add them to an
+# allowlist instead of re-approving them on every run.
+allow_proper_nouns = false
+# Extra allowlist files, additive with the personal and project ones.
+# Paths are ~-expanded; relative paths are relative to this config file.
+extra_allowlist = []
