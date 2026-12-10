@@ -122,11 +122,16 @@ lose hours 1–5: each shard writes a done-marker and is skipped on re-run.
 
 ### Step 0 — Baseline and freeze
 
-- [ ] Run the current tests and record the result: `python3 -m unittest discover -s tests`.
-- [ ] Record current counts for the later comparison (Step 14): 3,276 union
-      lemmas (2,103 with POS `ANY`); voa 1,524; ngsl 2,876; basic 851.
-- [ ] Work on a branch (e.g. `vocab-rebuild`). Do not delete the old source
+- [x] Run the current tests and record the result: `python3 -m unittest discover -s tests`.
+      Result 2026-12-10: 27 tests OK with the venv interpreter (spaCy mode
+      included, no skips); 20 passed + 7 skipped under system `python3`
+      (spaCy absent there, as designed).
+- [x] Record current counts for the later comparison (Step 14): 3,276 union
+      rows (3,268 single lemmas + 8 phrases; 2,103 rows with POS `ANY`);
+      voa 1,524 source rows; ngsl 2,876; basic 851.
+- [x] Work on a branch (e.g. `vocab-rebuild`). Do not delete the old source
       files until Step 11; git history is the audit trail.
+      Branch `vocab-rebuild` created 2026-12-10 from `e185a10`.
 
 **Done when:** tests pass on the untouched tree and the counts above are
 written into this plan's appendix (§8) or the commit message.
@@ -633,7 +638,8 @@ suite and checks a sample draft cleanly under both new profiles.
 
 | Item | Value |
 |---|---|
-| Execution dates | |
+| Execution dates | Started 2026-12-10 (Step 0) |
+| Baseline (Step 0, 2026-12-10) | Branch `vocab-rebuild` from `e185a10`; 27 tests OK in venv mode (no skips), 20 OK + 7 skipped under system python3; old counts: union 3,276 rows (3,268 lemmas + 8 phrases, 2,103 `ANY`), voa 1,524, ngsl 2,876, basic 851 |
 | Build tagger model (Step 3) | |
 | Corpus sampled / accepted tokens | |
 | Accepted tokens per family (FineWeb-Edu / Wikimedia / Stack Exchange) | |
