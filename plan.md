@@ -474,11 +474,11 @@ mistakes to the list. Apply at sentence level after spaCy segmentation
 
 Reject a sentence if any of these hold:
 
-- [ ] Fewer than 4 or more than 40 words (fragments, headings, TOC lines,
+- [x] Fewer than 4 or more than 40 words (fragments, headings, TOC lines,
       and run-on table dumps).
-- [ ] No `VERB`/`AUX` token (require a predicate; this alone removes most
+- [x] No `VERB`/`AUX` token (require a predicate; this alone removes most
       lists, labels, captions, and navigation text).
-- [ ] More than 30% of *content* tokens are `PROPN`, `NUM`, `SYM`, or `X`
+- [x] More than 30% of *content* tokens are `PROPN`, `NUM`, `SYM`, or `X`
       (`PUNCT` excluded from numerator and denominator).
       **Pilot amendment (Step 4, 2026-12-11):** the original rule here —
       >15% of all tokens including `PUNCT` — rejected ordinary prose en
@@ -487,34 +487,50 @@ Reject a sentence if any of these hold:
       prose up to ~0.40 junk share and dumps above it; 0.30 of non-PUNCT
       tokens gives 71.8% accepted tokens with dumps still rejected.
       Evidence: `.build/reports/step4-pilot.md` §4.
-- [ ] More than 20% of tokens contain a digit, or the text contains any of
+- [x] More than 20% of tokens contain a digit, or the text contains any of
       `http`, `www.`, `<…>` residue, backticks, `{ }`, `[[`, `==`, or a
       URL/email pattern.
-- [ ] More than 10% of alphabetic tokens are ALL-CAPS **and at least two
+- [x] More than 10% of alphabetic tokens are ALL-CAPS **and at least two
       such tokens occur** (acronym soup, tables; a single acronym in a
       short sentence is fine — pilot amendment, Step 4), or any token is
       longer than 30 characters.
-- [ ] One token makes up more than 30% of the sentence (loops/repetition),
+- [x] One token makes up more than 30% of the sentence (loops/repetition),
       or the sentence is one repeated n-gram.
-- [ ] Non-ASCII letters exceed 2% of letters **and number at least 3**
+- [x] Non-ASCII letters exceed 2% of letters **and number at least 3**
       (wrong-language residue; one accented English word such as *purée*
       in a short sentence is not residue — pilot amendment, Step 4).
-- [ ] The sentence came from a paragraph that is mostly non-prose
+- [x] The sentence came from a paragraph that is mostly non-prose
       (document-level pre-filter: drop docs under 50 words — stubs;
       drop paragraphs over 4,000 characters by splitting on newlines first).
 
 Token-level exclusions inside accepted sentences:
 
-- [ ] Skip tokens whose POS is `PROPN`, `NUM`, `SYM`, `PUNCT`, `X`, or `SPACE`.
-- [ ] Skip tokens whose surface contains a digit, or is an ALL-CAPS acronym
+- [x] Skip tokens whose POS is `PROPN`, `NUM`, `SYM`, `PUNCT`, `X`, or `SPACE`.
+- [x] Skip tokens whose surface contains a digit, or is an ALL-CAPS acronym
       of length ≥2.
-- [ ] Skip lemmas that are not `^[a-z][a-z'-]*$` after lowercasing and
+- [x] Skip lemmas that are not `^[a-z][a-z'-]*$` after lowercasing and
       stripping a trailing `'s`; skip lemma `-PRON-` and empty lemmas.
-- [ ] Lowercase the lemma (`I` → `i` is expected and correct).
+- [x] Lowercase the lemma (`I` → `i` is expected and correct).
+
+All bullets above done 2026-12-11: final module `scripts/sentence_filters.py`
+(`acceptable_sentence`, `clean_lemma`, `paragraphs_of`, `DOC_MIN_WORDS`),
+promoted from the Step 4 pilot prototype with logic and thresholds frozen
+(the only change is a corrected post-lowercase `-PRON-` comparison in
+`clean_lemma` — previously dead code, already rejected by the lemma regex,
+so behavior is unchanged). First-reason attribution order is documented in
+the module docstring. Counted word totals include punctuation tokens;
+docs under 50 words are dropped by the tagger as `doc_too_short`.
 
 **Done when:** the filter function is unit-tested on hand-written cases
 (fragment, list line, code line, good imperative, good description) and
 the pilot rejection report from Step 4 is regenerated with final reasons.
+Both true 2026-12-11: `tests/test_sentence_filters.py` (38 tests covering
+every reason, the token-level rules, and paragraph splitting) passes in
+both test modes (65 tests total OK in the venv; 58 passed + 7 spaCy skips
+under system python3). The Step 4 pilot report was regenerated with the
+final module (`run_filters.py` repointed at `scripts/sentence_filters.py`):
+all seven outputs are byte-identical to the Step 4 run (SHA-256 compared;
+50,290 sentences, 37,539 accepted, accepted-token share 0.7177).
 
 ### Step 7 — Full POS tagging run
 
