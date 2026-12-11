@@ -681,78 +681,109 @@ cap-60 run (accepted sentence tokens 66,303,190; kept lemma tokens
 
 Candidate gate (a lemma must pass all, on accepted counts):
 
-- [ ] Total frequency ≥ 200 across the corpus.
-- [ ] Document frequency ≥ 100 documents.
-- [ ] Present in ≥ 4 of the 16 strata **and** ≥ 2 of the 3 source families.
+- [x] Total frequency ≥ 200 across the corpus.
+- [x] Document frequency ≥ 100 documents.
+- [x] Present in ≥ 4 of the 16 strata **and** ≥ 2 of the 3 source families.
       (One-family words are domain terms, not core vocabulary.)
-- [ ] Step 8 artifact exclusions apply before gating (drop one-letter
+      Pool under all gates (in `scripts/rank_lemmas.py`): 9,130 lemmas.
+- [x] Step 8 artifact exclusions apply before gating (drop one-letter
       lemmas except `a`/`i`; drop apostrophe lemmas except `o'clock`;
       drop hyphen lemmas).
+      22 gate-passers excluded (19 one-letter + 3 others); 9,152 → 9,130.
 
 Tier 3 reference gate (relaxed; tiers 1–2 are unaffected):
 
-- [ ] Total frequency ≥ 50 and document frequency ≥ 20 (no strata/family
+- [x] Total frequency ≥ 50 and document frequency ≥ 20 (no strata/family
       minimum — single-domain words are exactly what a hand-added custom
       word might be; strata/family counts are still recorded in
       `ranking.tsv`). Measured on the cap-60 counts: 17,665 lemmas pass
       before removing tiers 1–2 and artifact exclusions, so tier 3
       should land at ~12–13k rows. Tier 3 = these lemmas minus tiers 1–2
       (the pool remainder ranked below 5,000 is included).
+      Done: 17,636 post-exclusion; final tier 3 = **12,639 rows**.
 
 Ranking score (dispersion-adjusted frequency):
 
-- [ ] For each lemma, compute Gries' DP over the 16 strata:
+- [x] For each lemma, compute Gries' DP over the 16 strata:
       `DP = 0.5 × Σ |observed_share_i − expected_share_i|`, where
       expected share is the stratum's share of accepted tokens.
       Score = `total_frequency × (1 − DP)`. Tie-break: frequency, then
       lemma A–Z (deterministic output).
-- [ ] In the pilot reports, compare this ranking with raw-frequency
+      Expected share = accepted-sentence-token share per stratum
+      (shard stats). Sensitivity vs kept-token shares: top-5,000
+      overlap 4,991/5,000 — not load-bearing (step9-summary.json).
+- [x] In the pilot reports, compare this ranking with raw-frequency
       ranking: print both boundary samples (ranks 2,950–3,050 and
       4,950–5,050). Keep the dispersion ranking unless the boundary sample
       is clearly worse; record the comparison in `.build/reports/`.
+      Done: DP kept. Top-5,000 overlap DP/raw 4,780; DP-only words are
+      dispersed general words (mean DP 0.225), raw-only are concentrated
+      domain terms (*crank, cassette, chainring…*, mean DP 0.609).
+      Boundary files + verdict in `.build/reports/step9-report.md`.
 
 POS assignment per selected lemma (tiers 1, 2, **and 3** — the same rules
 apply to the tier 3 tail, so hand-added words get the same POS quality):
 
-- [ ] Fold `AUX` into `VERB` (see §2).
-- [ ] Include a POS if its count ≥ 50 **and** its share of the lemma's
+- [x] Fold `AUX` into `VERB` (see §2).
+- [x] Include a POS if its count ≥ 50 **and** its share of the lemma's
       tokens ≥ 10%. Always include the dominant POS. Cap at 4 POS by count.
-- [ ] Goal: **zero `ANY` entries** in the final lists. If a lemma ends up
+      Output POS strings alphabetical; folded closed-class forms get
+      curated POS from their target lemma (logged, e.g. *better*
+      `ADJ|ADV|VERB` from *well*, not its residual VERB lemma counts).
+- [x] Goal: **zero `ANY` entries** in the final lists. If a lemma ends up
       with no POS under these rules (should not happen after the candidate
       gate), include its dominant POS and log it.
+      Zero `ANY` verified in all 17,639 ranking rows; 371 lemmas
+      (mostly tier-3 tail) POS from the dominant-only fallback, noted
+      `pos:dominant-only`. *run* → `NOUN|VERB`, *be* → `VERB`.
 
 Closed-class audit (protects function words the checker needs):
 
-- [ ] Write a checklist of ~120 closed-class forms (determiners, pronouns
+- [x] Write a checklist of ~120 closed-class forms (determiners, pronouns
       and possessive forms such as *your, his, her, their, my, our*,
       prepositions, auxiliaries/modals, conjunctions) into
       `.build/reports/closed_class.txt` during this step, from a standard
       grammar reference — not from the corpora.
-- [ ] Every checklist form must land in tier 1 or tier 2. A missing form
+      Done: 142 forms (incl. indefinite pronouns and the folded
+      comparatives *better/best/worse/worst*), grouped in the file.
+- [x] Every checklist form must land in tier 1 or tier 2. A missing form
       is **swapped in** for the lowest-ranked lemma of the tier it belongs
       to (tier sizes stay exact), and each swap is logged. Typical cause:
       lemmatizer folding (e.g. *better* → *well*) hiding a form.
+      Done: 133 in tier 1 + 9 in tier 2 after 11 swaps (tier 1: *me,
+      yourselves, him, them, better, best, worse, worst*; tier 2:
+      *hers, ours, theirs*); all logged in `step9-swaps.tsv`.
 
 `replacements.tsv` audit (content unchanged):
 
-- [ ] List every "say" target in `data/replacements.tsv` that is **not** in
+- [x] List every "say" target in `data/replacements.tsv` that is **not** in
       the 5,000. For each, decide: leave it (the checker suggestion then
       names an out-of-vocab word — bad) or swap in under the same
       exact-size rule as above if the target is a plain everyday word.
       Log each decision; do not edit `replacements.tsv` itself.
-- [ ] Also list `replacements.tsv` left-hand ("don't say") words that
+      Done (`step9-replacements-audit.tsv`, 250 targets): 183 in-vocab,
+      18 covered by an in-vocab lemma, 44 left (phrases/`(omit)`/
+      *didn't*), 4 swapped into tier 2 (*compel, hasten, promptly,
+      workable*). File unchanged.
+- [x] Also list `replacements.tsv` left-hand ("don't say") words that
       landed inside the 5,000. Report only — the jargon rule still warns
       on them, and excluding frequent words editorially is out of scope.
+      Done: 112 single-token LHS words in the final 5,000 (audit file
+      `lhs` rows; report only).
 
 Cut the tiers:
 
-- [ ] Write `scripts/rank_lemmas.py`: merges Step 7 counts, applies the
+- [x] Write `scripts/rank_lemmas.py`: merges Step 7 counts, applies the
       gates, ranking, POS rules, and swaps above, and writes
       `.build/reports/ranking.tsv` (rank, lemma, freq, doc_freq, strata,
       DP, score, tier) plus the same boundary samples for eyeballing.
-- [ ] Tier 1 = ranks 1–3,000; tier 2 = ranks 3,001–5,000. Verify exact
+      Done: script + `ranking.tsv` (17,639 rows; extra `families`, `pos`,
+      `note` columns), boundary/swaps/audit/summary reports; `--write-sources`
+      flag emits tier1/tier2 for Step 11.
+- [x] Tier 1 = ranks 1–3,000; tier 2 = ranks 3,001–5,000. Verify exact
       sizes and disjointness in the script (assert, fail loudly).
-- [ ] Tier 3 = every lemma passing the tier 3 gate that is not in tier 1
+      Asserted before and after swaps; independently recounted 3,000/2,000.
+- [x] Tier 3 = every lemma passing the tier 3 gate that is not in tier 1
       or tier 2 (including the pool remainder ranked 5,001+ and lemmas
       swapped out by the closed-class/`replacements.tsv` audits), ranked
       by the same DP score for the report. Emit `data/sources/tier3.tsv`
@@ -761,14 +792,26 @@ Cut the tiers:
       count in §8. `ranking.tsv` gains `tier=3` rows for these lemmas
       (pool remainder keeps its pool rank; tier-3-only lemmas are ranked
       among themselves after it).
-- [ ] Human-check the boundary samples (100 lemmas around each cut):
+      Done: `tier3.tsv` emitted, 12,639 rows, disjoint (asserted +
+      independently verified); count in §8.
+- [x] Human-check the boundary samples (100 lemmas around each cut):
       tier 1's bottom should still look like general English; tier 2's
       bottom may look domain-flavoured (*garlic, mortgage, browser* are
       expected here, per `research.md`).
+      Done: tier-1 bottom general English (few technical words);
+      tier-2 bottom domain-flavoured as predicted — *garlic* (4,332),
+      *mortgage* (3,816), *browser* (3,380) all in tier 2.
 
 **Done when:** `ranking.tsv` exists, sizes assert to 3,000/2,000, swaps are
 logged, boundary samples have been eyeballed, and `tier3.tsv` is emitted
 disjoint with its count recorded in §8.
+All true 2026-12-11: `ranking.tsv` (17,639 rows) + `tier3.tsv` (12,639,
+disjoint) emitted by `scripts/rank_lemmas.py` (deterministic across
+reruns); 15 swaps logged in `step9-swaps.tsv`; boundaries eyeballed,
+dispersion ranking kept (comparison in `.build/reports/step9-report.md`).
+Watch item for Step 10: *water* is `NOUN`-only (VERB share 4.9% < 10%
+rule) — the Step 10 POS-widening contingency covers it if the runtime
+gate fires.
 
 ### Step 10 — Statistical validation (held-out + split-half + runtime check)
 
@@ -968,11 +1011,12 @@ suite and checks a sample draft cleanly under both new profiles.
 | Accepted tokens per family (FineWeb-Edu / Wikimedia / Stack Exchange) | Accepted sentence tokens (cap-60): FineWeb 81.5% of fed, Wikimedia 62.9% (Wikipedia 52.7%, wikibooks 69.3%, wikivoyage 69.8%), Stack Exchange 91.6%. Kept lemma tokens: 22,848,781 / 14,167,282 / 17,293,432 |
 | Rejection rate overall (top reason) | 4,147,499 sentences: ok 3,063,640 (73.9%); top rejections no_verb 370,104, junk_pos_share 367,932, too_short 225,099, too_long 62,482 (cap-60 run; full table in `.build/reports/step8-aggregate-cap60.json`) |
 | Step 8 QA (2026-12-11) | Top-200/top-50-per-stratum clean and genre-true. Artifacts: drop 19 one-letter lemmas (≠a/i), apostrophe class except *o'clock*, hyphen class (all fragments); >20-char keep eligible. Old union overlap: 3,148/3,268 lemmas in the 9,152 pool (120 lost: 27 form-folded zero-freq + 93 freq<200 near-misses). Balance fix: sentence cap 40→60, all shards retagged; family losses FineWeb 18.5% / Wikimedia 37.2% / SE 8.4%. Detail: `.build/reports/qa.md` |
+| Step 9 ranking (2026-12-11) | `scripts/rank_lemmas.py` on cap-60 counts: pool 9,130 → tier1 3,000 / tier2 2,000 / tier3 12,639. DP (accepted-token basis) kept over raw freq (top-5k overlap 4,780; DP-only mean DP 0.225 vs raw-only 0.609 — raw boundary is concentrated domain terms). POS: AUX→VERB, ≥50 & ≥10%, dominant always, cap 4, zero `ANY`. 142-form closed-class checklist all in tiers (11 swaps); replacements audit 250 targets (4 swaps). Detail: `.build/reports/step9-report.md` |
 | Split-half overlap: top-3,000 / top-5,000 | |
 | Held-out coverage: tier 1 / tier 1+2 | |
 | Runtime POS mismatch rate | |
-| Tier sizes (must be 3,000 / 2,000) | |
-| Tier 3 reference tail (freq ≥50, docfreq ≥20, disjoint from tiers 1–2) | |
+| Tier sizes (must be 3,000 / 2,000) | Exactly 3,000 / 2,000 after 15 swaps (11 closed-class + 4 replacements), asserted in `rank_lemmas.py` and independently recounted from `ranking.tsv`; disjoint; zero `ANY` |
+| Tier 3 reference tail (freq ≥50, docfreq ≥20, disjoint from tiers 1–2) | 12,639 rows in `data/sources/tier3.tsv` (17,636 gate − 4,997 gate-passers in final tiers 1–2; includes pool remainder + 15 swapped-out lemmas) |
 | Overlap with old `union` list (kept / dropped / added) | |
-| `replacements.tsv` swaps made in Step 9 | |
+| `replacements.tsv` swaps made in Step 9 | 4 swapped into tier 2: *compel, hasten, promptly, workable* (displacing *latitude, legislative, loading, automation* to tier 3); 18 targets covered by in-vocab lemmas, 44 left with reasons. Plus 11 closed-class swaps (see Step 9). Full log: `.build/reports/step9-swaps.tsv` |
 | Manual end-to-end checks (Step 13) | |
