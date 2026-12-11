@@ -373,7 +373,7 @@ Step 2 deferral.
 Deterministic rules for the whole run; put `SAMPLE_SEED = 20261210` (or the
 execution date) in `manifest.json` and use it everywhere.
 
-- [ ] Write `scripts/sample_corpus.py` implementing this step (streaming,
+- [x] Write `scripts/sample_corpus.py` implementing this step (streaming,
       seeded ordering, quotas, held-out split, dedup, JSONL.GZ shards,
       `manifest.json`) and freeze the Stack Exchange site list (12 strata).
       Default list from
@@ -384,7 +384,18 @@ execution date) in `manifest.json` and use it everywhere.
       (meta-linguistic text skews the vocabulary toward words-as-words).
       If a listed site file is missing (>check the item's file list), swap
       in `health`, `outdoors`, or `pets` and note it.
-- [ ] Sample to these token quotas (whitespace tokens, before rejection):
+      Done 2026-12-11. Site list frozen as the default 12 — every listed
+      site file was present on the Internet Archive item; no swaps needed.
+      All 12 `.7z` archives downloaded and verified against `manifest.json`
+      size + SHA-1. **Licence decision (Step 4 flag resolved):** Stack
+      Exchange sampling keeps only `ContentLicense == "CC BY-SA 4.0"` posts
+      (strictest reading, matching the output licence). Recon
+      (`.build/reports/step5-se-feasibility.json`): 4.0-only pool 70.4M
+      tokens; per-site pools range 763k (crafts) to 18.7M (diy). Sampler is
+      resumable per stratum (done markers under `.build/sample/.done/`);
+      a forced single-stratum rerun reproduced byte-identical shards
+      (verified on wikivoyage, including shard SHA-256s).
+- [x] Sample to these token quotas (whitespace tokens, before rejection):
       FineWeb-Edu 30M; Wikibooks 10M; Wikivoyage 5M; Wikipedia 10M;
       Stack Exchange 20M total, hard cap 2.5M per site.
       - FineWeb-Edu: stream shuffled (Step 4), stop at quota.
@@ -394,17 +405,50 @@ execution date) in `manifest.json` and use it everywhere.
         mainspace with the same seeded shuffle), stop at quota.
       - Stack Exchange: per site, take questions+answers in hashed-ID
         order until the site cap; answers and questions are separate docs.
-- [ ] Split held-out data **before** counting: docs where
+      Done. Sampled = 75,026,077 tokens (FineWeb-Edu 30,022,063;
+      Wikibooks 10,001,018; Wikivoyage 5,000,629; Wikipedia 10,000,642;
+      Stack Exchange 20,001,725 across the 12 sites, each ≤ quota + one
+      doc, all far under the 2.5M cap). Selection formulas are literal
+      concatenations: order `sha256(doc_id + seed)`, held-out
+      `sha256(doc_id + seed + "heldout")`. Wikipedia shards were taken in
+      `sha256(filename + seed)` order — `00111_…` first (filtered pool
+      only 62,240 tokens; shards are very heterogeneous), then `00104_…`
+      (pool 13,356,316) — then doc-hash order within that pool. Stack
+      Exchange per-site quotas are allocated proportionally to capped
+      4.0-only availability (1,897,233 for the eight capped sites down to
+      579,062 for crafts), summing to exactly 20M in `allocation.json`;
+      no shortfall transfer to FineWeb-Edu was needed (quota stayed 30M).
+- [x] Split held-out data **before** counting: docs where
       `sha256(doc_id + SAMPLE_SEED + "heldout") % 50 == 0` (~2%) go to
       `.build/sample/heldout.jsonl.gz` and are never counted. They are used
       only in Step 10.
-- [ ] Deduplicate: exact-duplicate normalized texts (lowercased,
+      Done at selection time: 4,145 docs / 1,523,249 tokens (2.03% of
+      sampled) in `.build/sample/heldout.jsonl.gz`, disjoint from the
+      counted shards (verified per-doc with the formula). Counted corpus
+      is therefore 200,698 docs / 73,502,828 tokens. Held-out docs count
+      toward the sampled quotas above.
+- [x] Deduplicate: exact-duplicate normalized texts (lowercased,
       whitespace-collapsed hash) dropped across all sources; record counts.
-- [ ] Write `.build/sample/manifest.json`: per stratum — source, revision,
+      Done (global, in fixed stratum processing order, duplicates do not
+      count toward quota): only **8 docs** dropped corpus-wide
+      (se_gardening 3, se_mechanics 1, se_fitness 1, fineweb_edu 3).
+      Independent verification: all 204,843 written docs have unique
+      normalized-text hashes.
+- [x] Write `.build/sample/manifest.json`: per stratum — source, revision,
       doc count, sampled tokens, held-out count, seed. Write data as
       JSONL.GZ shards (one per stratum, ~1M tokens each) with fields
       `{doc_id, stratum, text}`.
-- [ ] Contingency: if the Internet Archive per-site files are unavailable
+      Done: 79 counted shards (~1M tokens each, deterministic gzip
+      `mtime=0`) plus per-stratum held-out parts assembled into
+      `.build/sample/heldout.jsonl.gz`. Manifest carries per-stratum
+      source/revision/seed/quota/doc counts/sampled+counted+held-out
+      tokens, filter and dedup counters, shard SHA-256s, and totals.
+      Independent recomputation from the written shards
+      (`.build/pilot/verify_sample.py`, results in
+      `.build/reports/step5-verify.json`): zero problems — every doc/token
+      count, shard checksum, doc_id uniqueness, dedup uniqueness, and
+      held-out classification matches.
+- [x] Contingency: if the Internet Archive per-site files are unavailable
       or gated at execution time, fall back to streaming
       `raj2708/stackexchange-all` at a pinned revision, filtering on
       `metadata.community`, using `metadata.instruction` / `metadata.response`
@@ -412,9 +456,14 @@ execution date) in `manifest.json` and use it everywhere.
       "Question:/Answer:" prefixes). Record the fallback in the manifest.
       If that also fails, drop the Stack Exchange family, raise Wikibooks
       and FineWeb-Edu quotas by 10M each, and note the change here.
+      Not invoked: all 12 Internet Archive files were available and
+      verified; the official dump (not the HF mirror) was used throughout.
 
 **Done when:** manifest totals ≈75M sampled tokens (within 2%), every
 stratum is within its cap, and held-out docs are separated.
+All true 2026-12-11: sampled 75,026,077 (+0.03% of 75M), every stratum
+within cap, held-out separated and verified disjoint. Run time ~2 min for
+extraction after a ~1 min planning scan (downloads excluded).
 
 ### Step 6 — Sentence-level quality gates (reject messy sentences)
 
@@ -763,6 +812,7 @@ suite and checks a sample draft cleanly under both new profiles.
 | Build environment (Step 2) | `.venv-build` (535 MB) from `requirements-build.txt`; Python 3.13.5, 24 cores, ~15 GiB RAM, ~924 GiB free disk; resolved spacy 3.8.21 / datasets 5.2.0 / hub 2.6.0 / py7zr 1.1.4 |
 | Build tagger model (Step 3) | `en_core_web_lg` — GUM overall UPOS sm/lg/trf 93.31/93.63/94.42%, homographs 81.57/80.93/88.98%; throughput lg 52,440 wps @4p (0.40 h/75M), trf 654 wps @1p (31.87 h, 4p deadlocked >12 h, killed). Intel Arc XPU not attempted (CUDA torch build, XPU unavailable); revisit trigger in `.build/benchmark/decision.md` |
 | Step 4 pilot (2026-12-11) | 906,764 sampled whitespace tokens (FineWeb 302,213; Wikimedia 304,060; Stack Exchange 300,491); extraction proven for all three families (SE SHA-1s verified; Wikimedia licence-string format found). Sentence filters: literal plan junk rule accepted 37.4% of tokens → amended rule (>30% PROPN/NUM/SYM/X of non-PUNCT tokens) accepts **71.8%** (top rejections: too_long, no_verb, junk_pos_share). Real-text throughput with filters: 8p 73,567 wps → 0.28 h/75M projected (12 h budget; no quota change). Detail: `.build/reports/step4-pilot.md` |
+| Step 5 sampling (2026-12-11) | Sampled **75,026,077** whitespace tokens (counted 73,502,828 in 200,698 docs; held-out 1,523,249 in 4,145 docs): FineWeb 30,022,063; Wikibooks 10,001,018; Wikivoyage 5,000,629; Wikipedia 10,000,642 (shards `00111`+`00104` in hashed order); Stack Exchange 20,001,725 over 12 sites, **CC BY-SA 4.0 posts only** (70.4M-token pool), quotas ∝ capped availability (≤1.90M/site, cap 2.5M). Dedup dropped 8 docs corpus-wide. Independent shard-level verification: 0 problems. Sampler: `scripts/sample_corpus.py`; manifest: `.build/sample/manifest.json` |
 | Corpus sampled / accepted tokens | |
 | Accepted tokens per family (FineWeb-Edu / Wikimedia / Stack Exchange) | |
 | Rejection rate overall (top reason) | |
