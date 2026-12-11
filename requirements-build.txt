@@ -1,16 +1,18 @@
 # Build-time dependencies for regenerating the vocabulary lists
 # (scripts/sample_corpus.py, scripts/tag_counts.py, scripts/rank_lemmas.py).
 # These are NOT runtime dependencies: the checker itself needs only
-# requirements.txt (spaCy + en_core_web_sm). The larger build tagger model
-# is chosen and downloaded in plan Step 3, not pinned here.
+# requirements.txt (spaCy + en_core_web_sm). The build tagger model is
+# en_core_web_lg (chosen in plan Step 3), installed separately with:
+#   .venv-build/bin/python -m spacy download en_core_web_lg
 #
-# Versions are ranges for now; plan Step 4 pins exact versions after the
-# pilot proves which APIs the build scripts actually use.
-spacy>=3.7,<4
-datasets
-huggingface_hub
+# Exact pins resolved by the Step 4 pilot (2026-12-11), which exercised
+# every API below: datasets streaming shuffle, huggingface_hub
+# metadata/download, spaCy pipe + sentencizer, py7zr archive reading.
+spacy==3.8.21
+datasets==5.2.0
+huggingface_hub==2.6.0
 # py7zr: pure-Python .7z reader for the Internet Archive Stack Exchange
 # archives (Step 5). A system 7z binary (/usr/bin/7z 25.01 on the build
 # machine) is the primary tool; py7zr is kept as a portable fallback so
 # a fresh clone does not depend on a system package.
-py7zr
+py7zr==1.1.4

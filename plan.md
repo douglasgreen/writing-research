@@ -196,6 +196,9 @@ choose the stricter reading or drop the source.*
       machine). Resolved versions recorded in `.build/manifest.json`
       (spacy 3.8.21, datasets 5.2.0, huggingface_hub 2.6.0, py7zr 1.1.4);
       pins still deferred to the Step 4 pilot.
+      Pinned 2026-12-11 in Step 4 (exact `==` versions now in
+      `requirements-build.txt`; system `7z` was in fact installed later
+      that day, see manifest).
 - [x] Add `.build/` and `.venv-build/` to `.gitignore`.
       Brought forward to Step 1 (2026-12-10), because Step 1 outputs live
       in `.build/`; the remaining Step 2 items are still open.
@@ -277,12 +280,19 @@ words/s CPU, `trf` ≈700 words/s CPU), so accuracy alone cannot decide.
 Do not write the full sampler first. Prove extraction and filtering on
 ~200–500k tokens per family.
 
-- [ ] **FineWeb-Edu:** stream `sample-10BT` with
+- [x] **FineWeb-Edu:** stream `sample-10BT` with
       `load_dataset(..., split="train", streaming=True, revision=<pinned sha>)`,
       `.shuffle(seed=<SAMPLE_SEED>, buffer_size=10_000)`, count tokens with
       `len(text.split())` until the pilot quota is met. Record the fields
       used (`text`, `url`, `date`, `token_count`, `language_score`).
-- [ ] **Wikimedia:** download only the needed shards by filename from
+      Done 2026-12-11: 388 docs, 302,213 whitespace tokens in ~20 s,
+      reproducible. Schema correction: `sample-10BT` has **no `date`
+      field**; actual fields are `dump, file_path, id, int_score, language,
+      language_score, score, text, token_count, url` — fields used are
+      `text, url, id, dump, token_count, language_score`. The
+      `token_count` field (sum 402,180) is a tokenizer count, not
+      whitespace; quotas count `len(text.split())` as planned.
+- [x] **Wikimedia:** download only the needed shards by filename from
       `common-pile/wikimedia` (observed: `00000_wikibooks.com.jsonl.gz`,
       `00001_wikibooks.com.jsonl.gz`, `00000_wikivoyage.com.jsonl.gz`,
       347 MB total; Wikipedia has 187 shards — stream or download whole
@@ -290,26 +300,73 @@ Do not write the full sampler first. Prove extraction and filtering on
       titles without `User:`, `Talk:`, `Template:`, `Category:`, `Help:`
       prefixes. Measure wikitext residue (`[[…]]`, `== headings ==`,
       `*` bullets, `>` quotes) in the kept text.
-- [ ] **Stack Exchange:** from the Internet Archive item, download the
+      Done: downloaded both wikibooks shards, wikivoyage shard 0, and
+      wikipedia shard 0 at the pinned revision. Pilot quotas met in
+      sequential file order (wikibooks 120,039 tokens / 166 docs kept of
+      289 scanned; wikivoyage 63,559 / 56; wikipedia 120,462 / 24 of 27) —
+      first-in-shard bias noted for Step 5. Residue in kept text is
+      mostly `*` list lines (wikibooks 2,811; wikivoyage 1,199; wikipedia
+      723), with `[[` rare (50 / 0 / 2 occurrences), `==` headings ~absent
+      (1 / 0 / 0), `>` quotes ~absent (2 / 0 / 0): the text is already
+      plain-text converted. Licence trap found: per-record value is
+      `Creative Commons - Attribution Share-Alike - …/by-sa/4.0/`, so
+      Step 5 must match that (or `/by-sa/`), not the literal `CC BY-SA`
+      (every scanned record carries that one value; wikivoyage shard 0 is
+      only 24% namespace 0 — 32,617 of 134,008 records — plan scan depth
+      accordingly).
+- [x] **Stack Exchange:** from the Internet Archive item, download the
       `.7z` for a candidate site list (Step 5 fixes the final 12), extract
       only `Posts.xml`, and parse with a streaming XML parser. Keep
       `PostTypeId` 1 (question) and 2 (answer) as separate documents;
       drop comments. Strip HTML; **remove `<pre><code>` blocks entirely**
       before stripping (code is not prose and produces fragment
       "sentences"). Record tokens per site at pilot scale.
-- [ ] Implement the sentence/document rejection rules of Step 6 as a
+      Done: piloted `cooking`, `diy`, `crafts` (all in the final 12);
+      SHA-1s match `manifest.json`. ~100k whitespace tokens/site
+      (cooking 296 q + 910 a; diy 300 q + 749 a; crafts 237 q + 357 a);
+      other post types dropped (636 / 663 / 376 rows per full file);
+      `<pre>` blocks removed in kept docs: 2 / 5 / 1. Question `Title` is
+      prepended as the first paragraph. **Flag for Step 5:** per-post
+      `ContentLicense` is mixed (cooking mostly 3.0/2.5; diy/crafts
+      majority 4.0) — Step 5 must explicitly decide a 4.0-only filter vs
+      accepting older BY-SA versions (full counts in the pilot report).
+- [x] Implement the sentence/document rejection rules of Step 6 as a
       function `acceptable_sentence(tokens) -> (bool, reason)` and run it
       over the pilot. Report rejection rate **by reason and by source**.
-- [ ] Eyeball 100 accepted and 100 rejected sentences per source; print
+      Done: prototype in `.build/pilot/sentence_filters.py`; table in
+      `.build/reports/step4-rejection-by-reason.tsv`. One systematic
+      mistake found and fixed (see Step 6 amendments below): the literal
+      plan junk rule accepted only 37.4% of sentence tokens; the amended
+      rule accepts 71.8% (37,539 of 50,290 sentences). Top rejections now:
+      too_long 3,461; no_verb 3,349; junk_pos_share 3,066; too_short 2,288.
+- [x] Eyeball 100 accepted and 100 rejected sentences per source; print
       them into files under `.build/reports/` and fix any
       systematic mistake (e.g. ingredient lists or table-of-contents lines
       leaking through).
-- [ ] Re-run the throughput benchmark (Step 3) on real pilot text with the
+      Done: `.build/reports/step4-eyeball-{fineweb,wikimedia,stackexchange}-{accepted,rejected}.txt`
+      (regenerated after the filter fix and re-read). Accepted = ordinary
+      prose, no ingredient-list leakage; minor leaks are unpunctuated
+      headings glued to the next sentence and rare wikibooks list lines
+      (Step 7 may split bullet-heavy paragraphs line-wise). Rejected =
+      lists, math dumps, URLs, headings, nav/table rows; remaining false
+      rejects are bounded plan costs (>40-word prose, mistagged
+      imperatives, region-code glossary lines).
+- [x] Re-run the throughput benchmark (Step 3) on real pilot text with the
       chosen model and filters on. Abort/adjust quotas now if the projected
       full run exceeds the Step 7 budget — cheaper here than in Step 7.
+      Done 2026-12-11 (879,515 whitespace / 1,041,997 spaCy tokens,
+      `en_core_web_lg` + sentencizer, filters on, identical results at
+      every process count): 1p 23,298 wps (0.89 h projected), 4p 58,625 wps
+      (0.36 h), 8p 73,567 wps (0.28 h) for 75M tokens. **No quota change;**
+      Step 7 uses `n_process=8` (fallback 4), `batch_size=1000` paragraphs.
+      Full detail: `.build/reports/step4-pilot.md`.
 
 **Done when:** rejection-by-reason table exists, eyeball samples look
 clean, and projected full-run time is written down.
+All true 2026-12-11; see `.build/reports/step4-pilot.md`. Exact build
+versions also pinned now (`requirements-build.txt`: spacy==3.8.21,
+datasets==5.2.0, huggingface_hub==2.6.0, py7zr==1.1.4), resolving the
+Step 2 deferral.
 
 ### Step 5 — Full sampling (75M tokens, reproducible)
 
@@ -372,15 +429,27 @@ Reject a sentence if any of these hold:
       and run-on table dumps).
 - [ ] No `VERB`/`AUX` token (require a predicate; this alone removes most
       lists, labels, captions, and navigation text).
-- [ ] More than 15% of tokens are `PROPN`, `NUM`, `SYM`, `PUNCT`, or `X`.
+- [ ] More than 30% of *content* tokens are `PROPN`, `NUM`, `SYM`, or `X`
+      (`PUNCT` excluded from numerator and denominator).
+      **Pilot amendment (Step 4, 2026-12-11):** the original rule here —
+      >15% of all tokens including `PUNCT` — rejected ordinary prose en
+      masse (punctuation alone is 15–20% of a short sentence; accepted
+      token share was 37.4%). Pilot distribution/eyeball bands showed
+      prose up to ~0.40 junk share and dumps above it; 0.30 of non-PUNCT
+      tokens gives 71.8% accepted tokens with dumps still rejected.
+      Evidence: `.build/reports/step4-pilot.md` §4.
 - [ ] More than 20% of tokens contain a digit, or the text contains any of
       `http`, `www.`, `<…>` residue, backticks, `{ }`, `[[`, `==`, or a
       URL/email pattern.
-- [ ] More than 10% of alphabetic tokens are ALL-CAPS (acronym soup,
-      tables), or any token is longer than 30 characters.
+- [ ] More than 10% of alphabetic tokens are ALL-CAPS **and at least two
+      such tokens occur** (acronym soup, tables; a single acronym in a
+      short sentence is fine — pilot amendment, Step 4), or any token is
+      longer than 30 characters.
 - [ ] One token makes up more than 30% of the sentence (loops/repetition),
       or the sentence is one repeated n-gram.
-- [ ] Non-ASCII letters exceed 2% of letters (wrong-language residue).
+- [ ] Non-ASCII letters exceed 2% of letters **and number at least 3**
+      (wrong-language residue; one accented English word such as *purée*
+      in a short sentence is not residue — pilot amendment, Step 4).
 - [ ] The sentence came from a paragraph that is mostly non-prose
       (document-level pre-filter: drop docs under 50 words — stubs;
       drop paragraphs over 4,000 characters by splitting on newlines first).
@@ -693,6 +762,7 @@ suite and checks a sample draft cleanly under both new profiles.
 | Output licence (Step 1) | Code MIT; generated lists CC BY-SA 4.0 with ODC-By §4.3 FineWeb-Edu notice (detail + residual risks in `.build/licences.md`) |
 | Build environment (Step 2) | `.venv-build` (535 MB) from `requirements-build.txt`; Python 3.13.5, 24 cores, ~15 GiB RAM, ~924 GiB free disk; resolved spacy 3.8.21 / datasets 5.2.0 / hub 2.6.0 / py7zr 1.1.4 |
 | Build tagger model (Step 3) | `en_core_web_lg` — GUM overall UPOS sm/lg/trf 93.31/93.63/94.42%, homographs 81.57/80.93/88.98%; throughput lg 52,440 wps @4p (0.40 h/75M), trf 654 wps @1p (31.87 h, 4p deadlocked >12 h, killed). Intel Arc XPU not attempted (CUDA torch build, XPU unavailable); revisit trigger in `.build/benchmark/decision.md` |
+| Step 4 pilot (2026-12-11) | 906,764 sampled whitespace tokens (FineWeb 302,213; Wikimedia 304,060; Stack Exchange 300,491); extraction proven for all three families (SE SHA-1s verified; Wikimedia licence-string format found). Sentence filters: literal plan junk rule accepted 37.4% of tokens → amended rule (>30% PROPN/NUM/SYM/X of non-PUNCT tokens) accepts **71.8%** (top rejections: too_long, no_verb, junk_pos_share). Real-text throughput with filters: 8p 73,567 wps → 0.28 h/75M projected (12 h budget; no quota change). Detail: `.build/reports/step4-pilot.md` |
 | Corpus sampled / accepted tokens | |
 | Accepted tokens per family (FineWeb-Edu / Wikimedia / Stack Exchange) | |
 | Rejection rate overall (top reason) | |
