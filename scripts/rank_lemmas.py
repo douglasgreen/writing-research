@@ -413,6 +413,11 @@ def build_ranking(merged, replacements_path):
     replacement_swapped = []
     for word in sorted(REPLACEMENT_SWAP_WORDS):
         assert merged["lemma_freq"].get(word, 0) > 0, word
+        if final_tier.get(word) in (1, 2):
+            # Already in on this counts set (possible in Step 10 halves).
+            replacement_swapped.append(word)
+            add_note(word, "replacements:natural-in")
+            continue
         if word not in pos_of:
             pos_str, dom_only = assign_pos(merged["pos_counts"][word])
             pos_of[word] = pos_str

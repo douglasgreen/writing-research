@@ -818,13 +818,18 @@ gate fires.
 All three checks must pass, or the stated contingency fires. Record actual
 numbers in §8.
 
-- [ ] **Split-half stability:** split accepted documents by doc-hash into
+- [x] **Split-half stability:** split accepted documents by doc-hash into
       halves A/B, re-rank each half with the Step 9 pipeline, and measure
       overlap of the two top-3,000 and top-5,000 lists.
       Gate: ≥90% overlap at 3,000 and ≥85% at 5,000. If it fails, the
       corpus is too small for the tail: add FineWeb-Edu tokens in +20M
       increments (Step 5/7 are resumable by shard) and re-run Steps 7–10.
-- [ ] **Held-out coverage:** run the *runtime* checker configuration
+      Done 2026-12-11: halves tagged via `tag_counts.py --split-halves`
+      (doc-hash seed 20261210; partition exact, 30.7 min). Pipeline
+      overlap **97.10% @3,000** (2,913/3,000) and **96.04% @5,000**
+      (4,802/5,000) — both gates pass, no contingency. Pure-DP overlap
+      97.13%/96.20%. Detail: `.build/reports/step10-report.md`.
+- [x] **Held-out coverage:** run the *runtime* checker configuration
       (`en_core_web_sm`, profile `general`) over the held-out sample from
       Step 5. Report token coverage at 1k/2k/3k/4k/5k/6k/8k lemmas
       (exclude `PROPN`/`NUM` tokens as the checker does) and coverage
@@ -836,7 +841,15 @@ numbers in §8.
       class is missing (e.g. spoken/interaction words), consider the OANC
       reserve (§3.2) as a *check*, and only re-open §3.1 with a written
       reason if coverage fails.
-- [ ] **Runtime POS mismatch:** on the same held-out sample, count
+      Done 2026-12-11 (`scripts/validate_step10.py heldout`, checker
+      eligibility/matching mirrored in code): **93.04%** at tier1+tier2
+      (FineWeb 92.43% / Wikimedia 92.03% / SE 94.98%); curve 77.63%
+      @1k → 89.40% @3k → 95.43% @8k; 4,500→5,000 gain **0.62 pts** —
+      both gates pass. Top-100 OOV are clitic/HTML residue,
+      abbreviations, one-letter fragments, domain/proper nouns; no
+      everyday class missing, §3.1 not re-opened. Tables in
+      `.build/reports/step10-heldout.tsv`, OOV in `step10-oov-top100.tsv`.
+- [x] **Runtime POS mismatch:** on the same held-out sample, count
       in-vocabulary content tokens that the runtime `sm` model tags with a
       POS the built entry does not allow (i.e. would be false
       `pos_restriction` errors with the current checker logic).
@@ -844,12 +857,24 @@ numbers in §8.
       Step 9 POS rule (share ≥5%, or add any POS that `sm` assigns to that
       lemma in ≥5% of its held-out occurrences) and re-cut POS columns
       only — ranks and tiers do not change.
+      Done: 11,091 / 1,231,098 = **0.9009% < 1% pass** (checker logic
+      incl. FUNCTION_POS exemption; 0.9713% even without the exemption).
+      No widening triggered. Top contributors *align, at, up/on/of/out,
+      water* (89 VERB tokens). Margin slim (~0.09 pts) — recorded in
+      `step10-report.md` for Step 13's homograph draft.
 - [ ] Optional if time permits: same coverage check against the OANC
       (reserve) to confirm no large everyday-word blind spot (spoken
       genres are absent from the core sources).
+      Optional — not run (2026-12-11): held-out coverage by family is
+      balanced (92.0–95.0%) with no everyday word class in the OOV
+      top-100, so there is no blind-spot signal for an OANC check to
+      explain; deferred unless Step 14 review asks for it.
 
 **Done when:** all three gate numbers are in §8 and pass, or the
 contingency re-run is scheduled with the reason written down.
+All three gates pass 2026-12-11 (split-half 97.10%/96.04%, held-out
+93.04% + 0.62pt knee, POS mismatch 0.9009%); no contingency fires.
+Numbers in §8; detail in `.build/reports/step10-report.md`.
 
 ### Step 11 — Generate the tier source files and rebuild `vocab.tsv`
 
@@ -1012,9 +1037,9 @@ suite and checks a sample draft cleanly under both new profiles.
 | Rejection rate overall (top reason) | 4,147,499 sentences: ok 3,063,640 (73.9%); top rejections no_verb 370,104, junk_pos_share 367,932, too_short 225,099, too_long 62,482 (cap-60 run; full table in `.build/reports/step8-aggregate-cap60.json`) |
 | Step 8 QA (2026-12-11) | Top-200/top-50-per-stratum clean and genre-true. Artifacts: drop 19 one-letter lemmas (≠a/i), apostrophe class except *o'clock*, hyphen class (all fragments); >20-char keep eligible. Old union overlap: 3,148/3,268 lemmas in the 9,152 pool (120 lost: 27 form-folded zero-freq + 93 freq<200 near-misses). Balance fix: sentence cap 40→60, all shards retagged; family losses FineWeb 18.5% / Wikimedia 37.2% / SE 8.4%. Detail: `.build/reports/qa.md` |
 | Step 9 ranking (2026-12-11) | `scripts/rank_lemmas.py` on cap-60 counts: pool 9,130 → tier1 3,000 / tier2 2,000 / tier3 12,639. DP (accepted-token basis) kept over raw freq (top-5k overlap 4,780; DP-only mean DP 0.225 vs raw-only 0.609 — raw boundary is concentrated domain terms). POS: AUX→VERB, ≥50 & ≥10%, dominant always, cap 4, zero `ANY`. 142-form closed-class checklist all in tiers (11 swaps); replacements audit 250 targets (4 swaps). Detail: `.build/reports/step9-report.md` |
-| Split-half overlap: top-3,000 / top-5,000 | |
-| Held-out coverage: tier 1 / tier 1+2 | |
-| Runtime POS mismatch rate | |
+| Split-half overlap: top-3,000 / top-5,000 | Pipeline: 97.10% / 96.04% (gates ≥90%/≥85% — pass); pure DP 97.13%/96.20%. Half pools 6,465/6,397 |
+| Held-out coverage: tier 1 / tier 1+2 | Tier 1 89.38%; tier 1+2 **93.04%** (gate ≥90% — pass; FineWeb 92.43% / Wikimedia 92.03% / SE 94.98%); 4,500→5,000 gain 0.62 pts (gate <1.5 — pass) |
+| Runtime POS mismatch rate | 0.9009% of in-vocab held-out tokens (11,091/1,231,098; gate <1% — pass, slim margin; 0.9713% without FUNCTION_POS exemption) |
 | Tier sizes (must be 3,000 / 2,000) | Exactly 3,000 / 2,000 after 15 swaps (11 closed-class + 4 replacements), asserted in `rank_lemmas.py` and independently recounted from `ranking.tsv`; disjoint; zero `ANY` |
 | Tier 3 reference tail (freq ≥50, docfreq ≥20, disjoint from tiers 1–2) | 12,639 rows in `data/sources/tier3.tsv` (17,636 gate − 4,997 gate-passers in final tiers 1–2; includes pool remainder + 15 swapped-out lemmas) |
 | Overlap with old `union` list (kept / dropped / added) | |
