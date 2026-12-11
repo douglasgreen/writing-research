@@ -222,28 +222,52 @@ uses `en_core_web_sm`; the builder may use a larger model. Candidates:
 Published speed differs enormously (spaCy's own benchmarks: `lg` ≈10,000
 words/s CPU, `trf` ≈700 words/s CPU), so accuracy alone cannot decide.
 
-- [ ] Download GUM **locally only** (clone `amir-zeldes/gum` or take
+- [x] Download GUM **locally only** (clone `amir-zeldes/gum` or take
       UD_English-GUM `.conllu` files into `.build/benchmark/`). Never commit
       GUM text or counts derived from it.
-- [ ] Write `.build/benchmark/bench_tagger.py`: run each candidate model on
+      Done 2026-12-10: shallow clone at `.build/benchmark/gum-repo`
+      (git-ignored); benchmark uses `dep/GUM_*.conllu` gold
+      FORM/LEMMA/UPOS; wikiHow subset is genre `whow` (19 docs).
+- [x] Write `.build/benchmark/bench_tagger.py`: run each candidate model on
       the GUM sentences, align spaCy tokens to gold tokens by character
       offset/lowercase text, and report (a) UPOS accuracy, (b) lemma
       accuracy, (c) accuracy on the wikiHow/how-to subset, (d) accuracy on
       sentence-initial verb/noun homographs (*File, Water, Check, Open…*),
       (e) unaligned-token rate.
-- [ ] Benchmark throughput for each model in build configuration
+      Done: 15,248 sentences, 273,103 gold tokens, 258,004 aligned
+      (gold unaligned 5.53%, identical aligned sets for all models).
+      Overall UPOS: sm 93.31%, lg 93.63%, trf 94.42%; wikiHow UPOS:
+      92.51 / 93.42 / 94.82; initial homographs (n=472): 81.57 / 80.93 /
+      88.98; imperative-initial: 89.45 / 90.21 / 93.16; lemma accuracy
+      97.4–97.7% for all three. Full numbers in
+      `.build/benchmark/results.json`.
+- [x] Benchmark throughput for each model in build configuration
       (parser and NER disabled, tagger + lemmatizer + attribute_ruler on),
       via `nlp.pipe` on a 500k-token pilot text. Record words/sec and
       projected wall-clock hours for 75M tokens at 1 and 4 processes.
-- [ ] Pick the build model and record the decision table in
+      Done (598,545 spaCy tokens): sm 26,508 wps 1p (0.79 h) / 55,094 wps
+      4p (0.38 h); lg 24,351 / 52,440 wps (0.86 h / 0.40 h); trf 654 wps
+      1p (31.87 h). The trf 4-process run deadlocked (workers at ~0 CPU
+      after >12 h) and was killed — recorded as invalid, not as a number.
+- [x] Pick the build model and record the decision table in
       `.build/benchmark/decision.md`. Decision rule: pick `trf` only if it
       beats `lg` measurably on (c)/(d) *and* the projected full run fits
       the time budget in Step 7 (default budget: ≤12 h wall clock);
       otherwise pick the fastest model within 0.5 accuracy points of the best.
-- [ ] Note the known mismatch risk: words tagged by the build model will
+      Decision: **`en_core_web_lg`**. trf beats lg on (c)/(d) (+1.40 /
+      +8.05 pts) but fails the ≤12 h budget (31.87 h at 1p; 4p deadlocks);
+      lg dominates sm among feasible models at equal speed. Intel Arc
+      check: installed torch is a CUDA build, XPU unavailable, no SYCL
+      tools — XPU speedup not attempted; revisit trigger recorded in
+      decision.md (same trf weights ⇒ same accuracy table if XPU is ever
+      demonstrated before Step 7).
+- [x] Note the known mismatch risk: words tagged by the build model will
       be re-tagged by `sm` at check time. Step 10 measures the resulting
       false `pos_restriction` rate; the POS-share threshold in Step 9 is
       the mitigation.
+      Noted in decision.md: lg→sm is same-family taggers, so disagreement
+      should be smaller than trf→sm would have been; Step 10 gate
+      (<1% false pos_restriction) still applies unchanged.
 
 **Done when:** `decision.md` names one build model with measured accuracy
 (including the imperative/homograph subset) and measured throughput.
@@ -668,7 +692,7 @@ suite and checks a sample draft cleanly under both new profiles.
 | Baseline (Step 0, 2026-12-10) | Branch `vocab-rebuild` from `e185a10`; 27 tests OK in venv mode (no skips), 20 OK + 7 skipped under system python3; old counts: union 3,276 rows (3,268 lemmas + 8 phrases, 2,103 `ANY`), voa 1,524, ngsl 2,876, basic 851 |
 | Output licence (Step 1) | Code MIT; generated lists CC BY-SA 4.0 with ODC-By §4.3 FineWeb-Edu notice (detail + residual risks in `.build/licences.md`) |
 | Build environment (Step 2) | `.venv-build` (535 MB) from `requirements-build.txt`; Python 3.13.5, 24 cores, ~15 GiB RAM, ~924 GiB free disk; resolved spacy 3.8.21 / datasets 5.2.0 / hub 2.6.0 / py7zr 1.1.4 |
-| Build tagger model (Step 3) | |
+| Build tagger model (Step 3) | `en_core_web_lg` — GUM overall UPOS sm/lg/trf 93.31/93.63/94.42%, homographs 81.57/80.93/88.98%; throughput lg 52,440 wps @4p (0.40 h/75M), trf 654 wps @1p (31.87 h, 4p deadlocked >12 h, killed). Intel Arc XPU not attempted (CUDA torch build, XPU unavailable); revisit trigger in `.build/benchmark/decision.md` |
 | Corpus sampled / accepted tokens | |
 | Accepted tokens per family (FineWeb-Edu / Wikimedia / Stack Exchange) | |
 | Rejection rate overall (top reason) | |

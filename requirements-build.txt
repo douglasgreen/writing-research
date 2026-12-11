@@ -9,6 +9,8 @@
 spacy>=3.7,<4
 datasets
 huggingface_hub
-# py7zr: this machine has no 7z binary, and Step 5 must read the
-# Internet Archive Stack Exchange .7z archives.
+# py7zr: pure-Python .7z reader for the Internet Archive Stack Exchange
+# archives (Step 5). A system 7z binary (/usr/bin/7z 25.01 on the build
+# machine) is the primary tool; py7zr is kept as a portable fallback so
+# a fresh clone does not depend on a system package.
 py7zr
