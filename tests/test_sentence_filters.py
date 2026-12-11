@@ -76,10 +76,23 @@ class TestAcceptableSentence(unittest.TestCase):
                             ("for", "ADP"), ("details", "NOUN"),
                             (".", "PUNCT")), "residue_markup_or_url")
 
+    def _distinct(self, n):
+        # n distinct alphabetic tokens (no digits, no repeats)
+        return [Tok("tok" + chr(97 + (i // 26) % 26) + chr(97 + i % 26), "NOUN", "")
+                for i in range(n)]
+
     def test_too_long(self):
-        toks = [Tok("Run", "VERB", "")] + \
-               [Tok(f"word{i}", "NOUN", "") for i in range(40)]
-        self.assertReason(toks, "too_long")  # 41 tokens
+        toks = [Tok("Run", "VERB", "")] + self._distinct(60)
+        self.assertReason(toks, "too_long")  # 61 tokens
+
+    def test_sixty_words_ok(self):
+        # Step 8 amendment: cap is 60; a 60-token sentence passes.
+        toks = [Tok("Run", "VERB", "")] + self._distinct(59)
+        self.assertReason(toks, "ok")  # exactly 60 tokens
+
+    def test_fortyfive_words_ok(self):
+        toks = [Tok("Run", "VERB", "")] + self._distinct(44)
+        self.assertReason(toks, "ok")  # 45 tokens (rejected when cap was 40)
 
     def test_junk_pos_share_names(self):
         self.assertReason(S(("Alabama", "PROPN"), ("Huntsville", "PROPN"),

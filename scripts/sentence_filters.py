@@ -31,13 +31,23 @@ from numerator and denominator (the plan's literal 15%-including-PUNCT
 form accepted only 37.4% of pilot tokens); punctuation is 15-20% of a
 normal short sentence. Caps and non-ASCII rules need minimum counts
 (2 tokens / 3 letters) so single legitimate tokens do not trip them.
+
+Step 8 amendment (2026-12-11): MAX_WORDS is 60, not the plan's 40.
+The Step 8 stratum-balance check found the 40-word cap rejecting
+genuine 41-60-word expository prose across all families (measured on
+120-doc head samples per stratum: fineweb_edu 71.3% -> 82.5%
+accepted tokens, wikipedia 44.6% -> 52.8%, wikibooks 61.7% -> 72.3%,
+se_cooking 79.9% -> 93.0%), and the Wikimedia family as a whole lost
+46.9% of fed sentence tokens (>40% watch item). Readmitted sentences
+eyeball as ordinary prose; merged list/math blocks over 60 tokens are
+still rejected. Evidence: .build/reports/qa.md (Step 8).
 """
 
 import re
 from collections import Counter
 
 MIN_WORDS = 4
-MAX_WORDS = 40
+MAX_WORDS = 60  # Step 8 amendment (was 40 in the plan); see docstring
 MAX_JUNK_POS_SHARE = 0.30       # PROPN/NUM/SYM/X share of non-PUNCT tokens
 MAX_DIGIT_SHARE = 0.20          # tokens containing a digit
 MAX_CAPS_SHARE = 0.10           # ALL-CAPS share of alphabetic tokens

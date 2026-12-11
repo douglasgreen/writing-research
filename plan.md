@@ -476,6 +476,13 @@ Reject a sentence if any of these hold:
 
 - [x] Fewer than 4 or more than 40 words (fragments, headings, TOC lines,
       and run-on table dumps).
+      **Step 8 amendment (2026-12-11): the cap is 60 words, not 40.**
+      The 40-word cap rejected genuine 41–60-word expository prose in
+      every family (measured +8–14 pts accepted tokens per stratum at
+      cap 60, eyeball-clean) and pushed the Wikimedia family past the
+      Step 8 ~40%-loss watch item (46.9% lost at cap 40 → 37.2% at
+      cap 60 after retagging all shards). Merged list/math blocks over
+      60 tokens are still rejected. Detail: `.build/reports/qa.md` §5.
 - [x] No `VERB`/`AUX` token (require a predicate; this alone removes most
       lists, labels, captions, and navigation text).
 - [x] More than 30% of *content* tokens are `PROPN`, `NUM`, `SYM`, or `X`
@@ -594,28 +601,70 @@ out paragraph fragmentation. Every other stratum is within ~4 points of
 its pilot rate. Step 8's stratum-balance check must still formally assess
 the Wikimedia family loss (accepted share 53.1% of fed sentence tokens)
 against its ~40% watch item.
+**Superseded in part by Step 8 (2026-12-11):** the Step 8 balance check
+traced the loss to the 40-word sentence cap and raised it to 60
+(see Step 6 amendment), then retagged all 77 shards. Cap-60 totals
+replace the numbers above from Step 8 onward: accepted sentence
+tokens 66,303,190 (77.8% of fed), kept lemma tokens 54,309,495,
+Wikimedia family loss 37.2% (within the watch item). Step 7's run
+mechanics, throughput notes, and error handling are unchanged.
 
 ### Step 8 — Count QA before ranking
 
-- [ ] Print the top 200 lemmas with frequencies. They should be ordinary
+- [x] Print the top 200 lemmas with frequencies. They should be ordinary
       English (*the, be, and, of, a, to, …*). Investigate any surprise
       before proceeding (tagger artifact, source residue).
-- [ ] Print the top 50 lemmas per stratum; check each stratum's top list
+      Done: ranks 1–200 are ordinary English (qa.md §1; table in
+      `qa-top200.tsv`); no residue tokens. *be* AUX dominance and *run*
+      VERB≫NOUN composition are as expected for Step 9's POS rules.
+- [x] Print the top 50 lemmas per stratum; check each stratum's top list
       looks like its genre (recipes in cooking, torque in mechanics).
-- [ ] Check lemma artifacts: lemmas containing `'` or `-` in the top 5,000
+      Done: genre words appear in every stratum's top 50 (qa.md §2;
+      `qa-top50-per-stratum.tsv`) — *plant/soil* gardening, *car/engine/
+      battery/oil* mechanics, *bike/brake/wheel/chain* bicycles,
+      *cook/add/recipe* cooking, *wire/switch/wall* diy, *paint/paper*
+      crafts, *pay/tax/account/stock* money, *visa/flight/passport*
+      travel, *muscle/exercise/training* fitness, *child* parenting.
+- [x] Check lemma artifacts: lemmas containing `'` or `-` in the top 5,000
       candidates, one-letter lemmas other than `a`/`i`, lemmas longer than
       20 characters — list them with counts and decide keep/drop with a
       written reason each.
-- [ ] Compare against the old list: overlap of old `union` (3,276) with
+      Done (qa.md §3, per-lemma table in `qa-artifacts.tsv`): one-letter
+      lemmas other than `a`/`i` — **drop** (19 in top 5,000; letter
+      names/variables/grades and *'m/'s/'n* fragments, each listed with
+      freq/docfreq/POS and reason); apostrophe lemmas — **drop** as a
+      class except *o'clock* stays eligible (contraction leftovers;
+      none in top 5,000); hyphen lemmas — **drop** as a class (all are
+      trailing-hyphen fragments, max freq 107, none in top 5,000);
+      >20-char lemmas — **keep eligible** (none in top 5,000; max freq
+      12, genuine long words). Step 9 implements these exclusions.
+- [x] Compare against the old list: overlap of old `union` (3,276) with
       the candidate pool (all lemmas passing Step 9 gates). Report old
       words that disappear entirely — expect mostly `ANY`-only oddities
       — and eyeball the top 100 casualties.
-- [ ] Verify stratum balance **after** rejection: no family should have
+      Done (qa.md §4): pool = 9,152 lemmas; old lemmas kept 3,148/3,268
+      (96.3%), lost 120. The 27 zero-frequency losses are all
+      lemmatisation-form effects (8 PROPN months, 16 plurals folded to
+      present singular lemmas, *him→he*, 2 NUM number-words); the other
+      93 are freq<200 near-misses (top: *parachute* 198) — ordinary tail
+      words, no corpus blind spot. Top 100 casualties eyeballed in
+      `qa-old-casualties.tsv`.
+- [x] Verify stratum balance **after** rejection: no family should have
       lost more than ~40% of its sampled tokens to filters; if one has,
       the filters are eating a genre — fix the filter, not the quota.
+      Done — one family had: Wikimedia lost 46.9% at cap 40. Fixed the
+      filter (sentence cap 40 → 60; line-split feeding was measured and
+      rejected at ~+1 pt), retagged all 77 shards, and re-measured:
+      family losses now FineWeb 18.5%, **Wikimedia 37.2%**, Stack
+      Exchange 8.4% — all within ~40%. Quotas untouched. (qa.md §5.)
 
 **Done when:** QA notes are in `.build/reports/qa.md` and every artifact
 class has a keep/drop decision.
+Both true 2026-12-11. Decisions carried into Step 9: drop one-letter
+lemmas except `a`/`i`; drop apostrophe lemmas except `o'clock`; drop
+hyphen lemmas; no length exclusion. Counts in `.build/counts/` are the
+cap-60 run (accepted sentence tokens 66,303,190; kept lemma tokens
+54,309,495).
 
 ### Step 9 — Ranking, POS assignment, and cutting the tiers
 
@@ -868,10 +917,11 @@ suite and checks a sample draft cleanly under both new profiles.
 | Build tagger model (Step 3) | `en_core_web_lg` — GUM overall UPOS sm/lg/trf 93.31/93.63/94.42%, homographs 81.57/80.93/88.98%; throughput lg 52,440 wps @4p (0.40 h/75M), trf 654 wps @1p (31.87 h, 4p deadlocked >12 h, killed). Intel Arc XPU not attempted (CUDA torch build, XPU unavailable); revisit trigger in `.build/benchmark/decision.md` |
 | Step 4 pilot (2026-12-11) | 906,764 sampled whitespace tokens (FineWeb 302,213; Wikimedia 304,060; Stack Exchange 300,491); extraction proven for all three families (SE SHA-1s verified; Wikimedia licence-string format found). Sentence filters: literal plan junk rule accepted 37.4% of tokens → amended rule (>30% PROPN/NUM/SYM/X of non-PUNCT tokens) accepts **71.8%** (top rejections: too_long, no_verb, junk_pos_share). Real-text throughput with filters: 8p 73,567 wps → 0.28 h/75M projected (12 h budget; no quota change). Detail: `.build/reports/step4-pilot.md` |
 | Step 5 sampling (2026-12-11) | Sampled **75,026,077** whitespace tokens (counted 73,502,828 in 200,698 docs; held-out 1,523,249 in 4,145 docs): FineWeb 30,022,063; Wikibooks 10,001,018; Wikivoyage 5,000,629; Wikipedia 10,000,642 (shards `00111`+`00104` in hashed order); Stack Exchange 20,001,725 over 12 sites, **CC BY-SA 4.0 posts only** (70.4M-token pool), quotas ∝ capped availability (≤1.90M/site, cap 2.5M). Dedup dropped 8 docs corpus-wide. Independent shard-level verification: 0 problems. Sampler: `scripts/sample_corpus.py`; manifest: `.build/sample/manifest.json` |
-| Step 7 tagging (2026-12-11) | `scripts/tag_counts.py` (`en_core_web_lg` + sentencizer, 8p): 77/77 shards counted in 29.5 min at 47,648 spacy wps (65% of Step 4 projection; per-shard min 53%). 86,031,688 spaCy tokens in → 56,387,660 accepted sentence tokens (66.2% of fed), 46,347,413 kept lemma tokens. Errors: 0 bad lines/docs failed; 1 oversize paragraph skipped+logged. Accepted vs pilot-rate expectation −7.2%, driven by Wikipedia (pilot shard-00000 featured articles vs stub/list-heavy pool shards) — see Step 7 note; other strata within ~4 pts |
-| Corpus sampled / accepted tokens | Sampled 75,026,077 ws tokens (Step 5); counted corpus 73,502,828. Step 7 tagging: 86,031,688 spaCy tokens fed, 56,387,660 accepted sentence tokens, 46,347,413 kept lemma tokens (Step 7, 2026-12-11) |
-| Accepted tokens per family (FineWeb-Edu / Wikimedia / Stack Exchange) | Accepted sentence tokens: FineWeb 23,708,977 (69.1% of fed); Wikimedia 15,300,834 (53.1% — Wikipedia 43.2%, see Step 7 note); Stack Exchange 17,377,849 (78.7%). Kept lemma tokens: 19,464,294 / 12,019,331 / 14,863,788 |
-| Rejection rate overall (top reason) | 4,147,499 sentences: ok 2,854,725 (68.8%); top rejections no_verb 366,074, too_long 306,864, junk_pos_share 340,636 (by tokens too_long and junk_pos_share dominate; full table in `.build/reports/step7-aggregate.json`) |
+| Step 7 tagging (2026-12-11) | `scripts/tag_counts.py` (`en_core_web_lg` + sentencizer, 8p): 77/77 shards counted in 29.5 min at 47,648 spacy wps (65% of Step 4 projection; per-shard min 53%). 86,031,688 spaCy tokens in → 56,387,660 accepted sentence tokens (66.2% of fed), 46,347,413 kept lemma tokens. Errors: 0 bad lines/docs failed; 1 oversize paragraph skipped+logged. Accepted vs pilot-rate expectation −7.2%, driven by Wikipedia (pilot shard-00000 featured articles vs stub/list-heavy pool shards) — see Step 7 note; other strata within ~4 pts. **Step 8 rerun at cap 60:** accepted 66,303,190 tokens (77.8% of fed), Wikimedia loss 37.2% — see Step 8 note |
+| Corpus sampled / accepted tokens | Sampled 75,026,077 ws tokens (Step 5); counted corpus 73,502,828. Tagging (Step 7, rerun cap-60 in Step 8): 86,031,688 spaCy tokens fed, 66,303,190 accepted sentence tokens, 54,309,495 kept lemma tokens |
+| Accepted tokens per family (FineWeb-Edu / Wikimedia / Stack Exchange) | Accepted sentence tokens (cap-60): FineWeb 81.5% of fed, Wikimedia 62.9% (Wikipedia 52.7%, wikibooks 69.3%, wikivoyage 69.8%), Stack Exchange 91.6%. Kept lemma tokens: 22,848,781 / 14,167,282 / 17,293,432 |
+| Rejection rate overall (top reason) | 4,147,499 sentences: ok 3,063,640 (73.9%); top rejections no_verb 370,104, junk_pos_share 367,932, too_short 225,099, too_long 62,482 (cap-60 run; full table in `.build/reports/step8-aggregate-cap60.json`) |
+| Step 8 QA (2026-12-11) | Top-200/top-50-per-stratum clean and genre-true. Artifacts: drop 19 one-letter lemmas (≠a/i), apostrophe class except *o'clock*, hyphen class (all fragments); >20-char keep eligible. Old union overlap: 3,148/3,268 lemmas in the 9,152 pool (120 lost: 27 form-folded zero-freq + 93 freq<200 near-misses). Balance fix: sentence cap 40→60, all shards retagged; family losses FineWeb 18.5% / Wikimedia 37.2% / SE 8.4%. Detail: `.build/reports/qa.md` |
 | Split-half overlap: top-3,000 / top-5,000 | |
 | Held-out coverage: tier 1 / tier 1+2 | |
 | Runtime POS mismatch rate | |
