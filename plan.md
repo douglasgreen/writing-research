@@ -534,7 +534,7 @@ all seven outputs are byte-identical to the Step 4 run (SHA-256 compared;
 
 ### Step 7 — Full POS tagging run
 
-- [ ] Write `scripts/tag_counts.py`: reads `.build/sample/*.jsonl.gz`,
+- [x] Write `scripts/tag_counts.py`: reads `.build/sample/*.jsonl.gz`,
       feeds text paragraph-by-paragraph through `nlp.pipe(batch_size=…, n_process=<tuned in Step 4>)`
       with the Step 3 model and parser/NER disabled, applies Step 6, and
       writes per-shard outputs:
@@ -542,19 +542,58 @@ all seven outputs are byte-identical to the Step 4 run (SHA-256 compared;
       `counts/<shard>.lemma_doc.tsv.gz` (`stratum, lemma, doc_freq`), and
       `counts/<shard>.json` (tokens in, sentences accepted/rejected by
       reason, wall time).
-- [ ] Make it resumable: a shard with a done-marker (`.done` next to its
+      Done 2026-12-11. Reads the 77 counted shards only (held-out file
+      excluded by name), never the held-out data. `en_core_web_lg` with
+      parser/NER disabled and sentencizer added, `batch_size=1000`,
+      `n_process=8`. POS in counts is raw (AUX folded in Step 9). Per-token
+      `clean_lemma` results are memoised per shard (behavior-identical;
+      a forced rerun of se_crafts-000 reproduced byte-identical outputs).
+      Stats JSON also records docs<50w drops, oversize-paragraph skips,
+      kept lemma tokens, and the error log.
+- [x] Make it resumable: a shard with a done-marker (`.done` next to its
       outputs) is skipped. Safe to kill and restart; re-running only
       redoes shards whose outputs are missing or whose marker is absent.
-- [ ] Run it. Monitor words/sec against the Step 4 projection; if actual
+      Done: outputs are written to `*.tmp` and renamed, marker last, so a
+      partial shard never looks complete; verified skip-on-rerun and
+      `--shard/--force` redo on single shards before the full run.
+- [x] Run it. Monitor words/sec against the Step 4 projection; if actual
       throughput is under 50% of projection, stop and fix batching/process
       count before burning hours.
-- [ ] If a shard crashes (bad encoding, oversized doc), log the shard and
+      Done: full run 29.5 min, 86,031,688 spaCy tokens at **47,648 wps
+      overall (65% of the 73,567 wps Step 4 projection)**; per-shard range
+      38,884–52,949 wps (every shard ≥53% of projection, no warnings).
+      The gap vs the pilot rate is the per-token lemma counting the pilot
+      loop did not do. No shard triggered the <50% stop rule.
+- [x] If a shard crashes (bad encoding, oversized doc), log the shard and
       doc_id, skip that document, and continue. Fix causes in batches;
       never let one document abort a shard.
+      Done: pipe chunks fall back to per-paragraph tagging on error;
+      bad lines/oversize paragraphs/sentence errors are logged into the
+      shard stats and skipped (verified on a synthetic corrupt shard
+      before the run). In the real run: 0 bad lines, 0 failed docs,
+      0 sentence errors, exactly 1 oversize paragraph (113,657 chars)
+      skipped and logged — no shard aborted. Step 8 should confirm no
+      error class was silently swallowed (the sole logged skip is above).
 
 **Done when:** every sample shard has counts + stats, and the summed
 accepted-token total matches the manifest expectation (Step 5 minus
 Step 6 rejection rates, within a few percent).
+All 77 shards have counts + stats + markers; shard `tokens_in` sums exactly
+to the manifest counted total (73,502,828 tokens / 200,698 docs), and every
+`lemma_pos` file's freq sum re-verifies against its stats JSON.
+Accepted sentence tokens total **56,387,660** (kept lemma tokens
+46,347,413). Against a pilot-rate expectation (60,733,424) that is −7.2%,
+driven almost entirely by Wikipedia: 43.2% accepted vs the pilot's 61.0%.
+Root cause measured, not a tagging bug: the pilot's Wikipedia docs were
+shard 00000's long featured articles (avg line 307 chars, 66 blank
+lines/doc), while the full-run pool (shards 00111+00104) is stub/list-heavy
+(avg line 123 chars, median 37, 7.4 blank lines/doc); Wikipedia rejections
+are too_long (26.4% of tokens) + junk_pos_share (24.2%) — merged list
+lines and name/number-heavy lines — with too_short at only 0.8%, ruling
+out paragraph fragmentation. Every other stratum is within ~4 points of
+its pilot rate. Step 8's stratum-balance check must still formally assess
+the Wikimedia family loss (accepted share 53.1% of fed sentence tokens)
+against its ~40% watch item.
 
 ### Step 8 — Count QA before ranking
 
@@ -829,9 +868,10 @@ suite and checks a sample draft cleanly under both new profiles.
 | Build tagger model (Step 3) | `en_core_web_lg` — GUM overall UPOS sm/lg/trf 93.31/93.63/94.42%, homographs 81.57/80.93/88.98%; throughput lg 52,440 wps @4p (0.40 h/75M), trf 654 wps @1p (31.87 h, 4p deadlocked >12 h, killed). Intel Arc XPU not attempted (CUDA torch build, XPU unavailable); revisit trigger in `.build/benchmark/decision.md` |
 | Step 4 pilot (2026-12-11) | 906,764 sampled whitespace tokens (FineWeb 302,213; Wikimedia 304,060; Stack Exchange 300,491); extraction proven for all three families (SE SHA-1s verified; Wikimedia licence-string format found). Sentence filters: literal plan junk rule accepted 37.4% of tokens → amended rule (>30% PROPN/NUM/SYM/X of non-PUNCT tokens) accepts **71.8%** (top rejections: too_long, no_verb, junk_pos_share). Real-text throughput with filters: 8p 73,567 wps → 0.28 h/75M projected (12 h budget; no quota change). Detail: `.build/reports/step4-pilot.md` |
 | Step 5 sampling (2026-12-11) | Sampled **75,026,077** whitespace tokens (counted 73,502,828 in 200,698 docs; held-out 1,523,249 in 4,145 docs): FineWeb 30,022,063; Wikibooks 10,001,018; Wikivoyage 5,000,629; Wikipedia 10,000,642 (shards `00111`+`00104` in hashed order); Stack Exchange 20,001,725 over 12 sites, **CC BY-SA 4.0 posts only** (70.4M-token pool), quotas ∝ capped availability (≤1.90M/site, cap 2.5M). Dedup dropped 8 docs corpus-wide. Independent shard-level verification: 0 problems. Sampler: `scripts/sample_corpus.py`; manifest: `.build/sample/manifest.json` |
-| Corpus sampled / accepted tokens | |
-| Accepted tokens per family (FineWeb-Edu / Wikimedia / Stack Exchange) | |
-| Rejection rate overall (top reason) | |
+| Step 7 tagging (2026-12-11) | `scripts/tag_counts.py` (`en_core_web_lg` + sentencizer, 8p): 77/77 shards counted in 29.5 min at 47,648 spacy wps (65% of Step 4 projection; per-shard min 53%). 86,031,688 spaCy tokens in → 56,387,660 accepted sentence tokens (66.2% of fed), 46,347,413 kept lemma tokens. Errors: 0 bad lines/docs failed; 1 oversize paragraph skipped+logged. Accepted vs pilot-rate expectation −7.2%, driven by Wikipedia (pilot shard-00000 featured articles vs stub/list-heavy pool shards) — see Step 7 note; other strata within ~4 pts |
+| Corpus sampled / accepted tokens | Sampled 75,026,077 ws tokens (Step 5); counted corpus 73,502,828. Step 7 tagging: 86,031,688 spaCy tokens fed, 56,387,660 accepted sentence tokens, 46,347,413 kept lemma tokens (Step 7, 2026-12-11) |
+| Accepted tokens per family (FineWeb-Edu / Wikimedia / Stack Exchange) | Accepted sentence tokens: FineWeb 23,708,977 (69.1% of fed); Wikimedia 15,300,834 (53.1% — Wikipedia 43.2%, see Step 7 note); Stack Exchange 17,377,849 (78.7%). Kept lemma tokens: 19,464,294 / 12,019,331 / 14,863,788 |
+| Rejection rate overall (top reason) | 4,147,499 sentences: ok 2,854,725 (68.8%); top rejections no_verb 366,074, too_long 306,864, junk_pos_share 340,636 (by tokens too_long and junk_pos_share dominate; full table in `.build/reports/step7-aggregate.json`) |
 | Split-half overlap: top-3,000 / top-5,000 | |
 | Held-out coverage: tier 1 / tier 1+2 | |
 | Runtime POS mismatch rate | |
