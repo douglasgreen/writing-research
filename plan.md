@@ -928,16 +928,25 @@ intermediate state, not a Step 11 gate.
 
 ### Step 12 — Checker, config, and documentation migration
 
-- [ ] `scripts/check.py`: `PROFILES = ("core", "general", "none")`;
+- [x] `scripts/check.py`: `PROFILES = ("core", "general", "none")`;
       `PROFILE_COLUMNS = {"core": "in_tier1"}` with general meaning
       "either flag set" (rewrite the `parts[2:5]` union test for the new
       2-flag layout); default profile `general` in `DEFAULT_CONFIG`;
       unknown-profile error must name the three new profiles.
-- [ ] `writing-skill.toml.example`: profile comment and default updated.
-- [ ] `SKILL.md`: workflow step 1 now says profile `general` (tier 1 +
+      Done 2026-12-12: `load_vocab` uses `parts[2:4] == ["0", "0"]` for
+      `general` and requires ≥4 columns; config with `profile =
+      "union"` exits 2 naming `('core', 'general', 'none')` (CLI
+      `--profile union` likewise rejected by argparse). The stale
+      VOA example in the `FUNCTION_POS` comment was made generic.
+- [x] `writing-skill.toml.example`: profile comment and default updated.
+      Done: comment lists core/general/none; `profile = "general"`.
+- [x] `SKILL.md`: workflow step 1 now says profile `general` (tier 1 +
       tier 2) by default, `core` for strict mode; drop all mentions of
       VOA/NGSL/Basic as bundled sources.
-- [ ] `README.md`: rewrite the Vocabulary profiles table (core 3,000 /
+      Done: step 1 rewritten accordingly (no old source names); the
+      frontmatter licence line also drops the stale "/ public domain"
+      for the generated lists (CC BY-SA 4.0, per NOTICE).
+- [x] `README.md`: rewrite the Vocabulary profiles table (core 3,000 /
       general 5,000 / none), the POS-data note (every entry now POS-tagged
       from corpora; `ANY` no longer occurs), the Layout section, and add a
       short migration note mapping old → new (`union` → `general`,
@@ -945,19 +954,41 @@ intermediate state, not a Step 11 gate.
       no equivalent, `none` unchanged). Also document `tier3.tsv` in the
       Layout section as a reference-only tail (not a profile, not merged
       into `vocab.tsv`) for hand-adding custom words with POS data.
-- [ ] `NOTICE`: rewrite per-file attribution for the new sources
+      Done: intro, usage example, JSON example, `pos_restriction`
+      example (corpus facts: *test* NOUN|VERB, *accident* NOUN-only),
+      POS-data note, profiles table, migration note, and Layout
+      (tier3: 12,639 lemmas, reference-only, unmerged) all updated.
+- [x] `NOTICE`: rewrite per-file attribution for the new sources
       (FineWeb-Edu ODC-By 1.0 credit; Wikimedia and Stack Exchange
       CC BY-SA 4.0 with the Step 1 attribution blurb; output data licence
       CC BY-SA 4.0; code remains MIT). Keep the ASD-STE100 "Not included"
       section. State that the previous VOA/NGSL/Basic lists were replaced
       and remain available in git history. List `tier3.tsv` under the
       same generated-list licence (it is derived from the same counts).
-- [ ] `research.md`: leave as-is (it is the research record this plan is
+      Done: FineWeb-Edu §4.3 Produced-Work notice (dataset + licence
+      links, CommonCrawl note, no text redistributed); Wikimedia
+      mainspace/CC BY-SA-only credit; Stack Exchange discreet-blurb
+      attribution with the Step 1 reasoning for requirements 2–4
+      (no Q&A text/authors displayed); tier3 under CC BY-SA 4.0;
+      replacements (CC0) section kept; History paragraph for the old
+      lists; "Not included" keeps ASD-STE100 verbatim and adds the
+      Step 1 no-NC/ND hard rule (wikiHow excluded, GUM benchmark-only).
+- [x] `research.md`: leave as-is (it is the research record this plan is
       based on). Do not edit it to match decisions taken later.
+      Done: untouched (SHA-256 `9fdb1f7b…` unchanged, empty diff).
 
 **Done when:** `grep -rn "voa\|ngsl\|basic\|union" README.md SKILL.md
 scripts/check.py writing-skill.toml.example` (case-insensitive) shows only
 intentional historical mentions (migration note, `NOTICE` history line).
+All true 2026-12-12: the grep shows only the README migration note
+plus the substring "basic" inside *basically* (filler-word name, not a
+profile) in README/`check.py`; a word-boundary grep shows only the
+migration note, and NOTICE's only old-source mentions are its History
+paragraph. Smoke checks: `load_vocab` core=3,000 / general=5,000 /
+none=0; tier-2-only *garlic* passes `general` and `none` but fails
+`core`; old `union` config exits 2 naming the new profiles. Suite:
+only the two old-profile `TestVocabData` tests error (Step 13
+rewrites them) — 83 tests, 2 errors in both fallback and spaCy modes.
 
 ### Step 13 — Tests and end-to-end checks
 
@@ -1067,6 +1098,7 @@ suite and checks a sample draft cleanly under both new profiles.
 | Tier sizes (must be 3,000 / 2,000) | Exactly 3,000 / 2,000 after 15 swaps (11 closed-class + 4 replacements), asserted in `rank_lemmas.py` and independently recounted from `ranking.tsv`; disjoint; zero `ANY` |
 | Tier 3 reference tail (freq ≥50, docfreq ≥20, disjoint from tiers 1–2) | 12,639 rows in `data/sources/tier3.tsv` (17,636 gate − 4,997 gate-passers in final tiers 1–2; includes pool remainder + 15 swapped-out lemmas) |
 | Step 11 vocab rebuild (2026-12-12) | `rank_lemmas.py --write-sources` emitted `tier1.tsv` 3,000 / `tier2.tsv` 2,000 (sorted, lowercase, LF; cross-checked against `ranking.tsv`); old `voa`/`ngsl`/`basic850` deleted on this branch. `build_vocab.py` merges tier1+tier2 only (tier3 present, disjoint, SHA-256 `365be152…` unchanged, not merged); `vocab.tsv` 5,000 rows, header `lemma<TAB>pos<TAB>in_tier1<TAB>in_tier2`, 3,000/2,000 flags, zero `ANY`, POS tags ADJ/ADP/ADV/CCONJ/DET/INTJ/NOUN/PART/PRON/SCONJ/VERB only; deterministic across reruns (SHA-256 `81b28226…`). Sanity: *the* DET tier1, *run* `NOUN|VERB` tier1, *accident* NOUN tier1 (corpus-derived) |
+| Step 12 migration (2026-12-12) | Checker profiles now `core` (3,000) / `general` (5,000, default) / `none`; `PROFILE_COLUMNS = {"core": "in_tier1"}`, general = either flag (`parts[2:4]`), ≥4-column rows; old `union` config exits 2 naming the new profiles. `writing-skill.toml.example`, `SKILL.md`, `README.md` (profiles table, POS note, migration note, Layout incl. tier3 reference tail) migrated; `NOTICE` rewritten (FineWeb-Edu ODC-By §4.3 notice, Wikimedia + Stack Exchange CC BY-SA 4.0 with Step 1 blurb, generated lists incl. tier3 CC BY-SA 4.0, code MIT, ASD-STE100 + no-NC/ND "Not included" kept, old lists in git history). `research.md` untouched (SHA-256 `9fdb1f7b…`). Done-when grep: only README migration note (+ *basically* substring false positives; NOTICE History line). Smoke: core 3,000 / general 5,000 / none 0; *garlic* (tier 2) passes general, fails core. Suite 83 tests: only 2 old-profile `TestVocabData` errors remain for Step 13 |
 | Overlap with old `union` list (kept / dropped / added) | |
 | `replacements.tsv` swaps made in Step 9 | 4 swapped into tier 2: *compel, hasten, promptly, workable* (displacing *latitude, legislative, loading, automation* to tier 3); 18 targets covered by in-vocab lemmas, 44 left with reasons. Plus 11 closed-class swaps (see Step 9). Full log: `.build/reports/step9-swaps.tsv` |
 | Manual end-to-end checks (Step 13) | |

@@ -11,10 +11,10 @@
 # Allowlist files (technical terms, proper names) are separate plain-text
 # files; see README.md.
 
-# Vocabulary profile: basic (Ogden 850) | voa (VOA Special English)
-#                    ngsl (NGSL 1.2)   | union (any source; default, easiest)
+# Vocabulary profile: core (tier 1 only, 3,000 lemmas; strict)
+#                    general (tier 1 + tier 2, 5,000 lemmas; default)
 #                    none (vocabulary check off)
-profile = "union"
+profile = "general"
 
 [limits]
 # Sentences longer than sentence_error_words are always errors.

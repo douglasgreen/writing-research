@@ -3,7 +3,7 @@ name: plain-writing
 description: Write in plain, controlled English and check the draft with a deterministic checker. Use when the user asks to write clearly, in plain language or Simple English, for a general audience, or to check/edit text for readability, jargon, passive voice, or overly long sentences.
 when_to_use: "Write this in plain English", "make this easier to read", "check my draft", "simple words", "avoid jargon", writing documentation, guides, or public-facing text where clarity matters more than style.
 allowed-tools: Read Write Edit Bash(*check.sh*)
-license: MIT (code); word-list data is CC BY-SA 4.0 / public domain — see NOTICE
+license: MIT (code); word-list data is CC BY-SA 4.0 — see NOTICE
 compatibility: Python 3.11+; spaCy with en_core_web_sm for full checks (scripts/setup.sh, one time). Works in reduced stdlib mode without it.
 ---
 
@@ -16,8 +16,10 @@ until the checker passes.
 ## Workflow
 
 1. **Identify the audience and profile.** Use the project's
-   `.writing-skill.toml` if present, else the defaults (profile `union`:
-   any word from VOA Special English, NGSL 1.2, or Basic English).
+   `.writing-skill.toml` if present, else the defaults (profile
+   `general`: tier 1 + tier 2, the 5,000-lemma corpus-built
+   vocabulary). Use `core` (tier 1 only, 3,000 lemmas) for strict
+   mode.
    If the text is instructions, keep each sentence to one action.
 
 2. **Draft in the controlled style from the start:**

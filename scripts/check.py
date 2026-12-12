@@ -36,8 +36,8 @@ VOCAB_PATH = SKILL_DIR / "data" / "vocab.tsv"
 REPLACEMENTS_PATH = SKILL_DIR / "data" / "replacements.tsv"
 
 SEVERITIES = ("error", "warn", "off")
-PROFILES = ("basic", "voa", "ngsl", "union", "none")
-PROFILE_COLUMNS = {"basic": "in_basic", "voa": "in_voa", "ngsl": "in_ngsl"}
+PROFILES = ("core", "general", "none")
+PROFILE_COLUMNS = {"core": "in_tier1"}
 # Dependency labels that mark a passive clause (both legacy and UD-style
 # spellings occur across spaCy model versions).
 PASSIVE_DEPS = {"nsubjpass", "auxpass", "nsubj:pass", "aux:pass"}
@@ -73,7 +73,7 @@ IRREGULAR_LEMMAS = {
 }
 
 DEFAULT_CONFIG = {
-    "profile": "union",
+    "profile": "general",
     "limits": {
         "sentence_error_words": 25,
         "sentence_warn_words": 20,
@@ -199,16 +199,17 @@ def load_vocab(profile):
         return vocab, phrases
     header = lines[0].split("\t")
     column = None
-    if profile != "union":
+    if profile != "general":
         column = header.index(PROFILE_COLUMNS[profile])
     for line in lines[1:]:
         parts = line.split("\t")
-        if len(parts) < 5:
+        if len(parts) < 4:
             continue
         lemma, pos = parts[0], parts[1]
         if column is not None and parts[column] != "1":
             continue
-        if profile == "union" and parts[2:5] == ["0", "0", "0"]:
+        # general = either tier flag set (in_tier1 or in_tier2).
+        if profile == "general" and parts[2:4] == ["0", "0"]:
             continue
         if " " in lemma:
             phrases.add(lemma)
@@ -608,9 +609,9 @@ def phrase_covered_indexes(tokens, phrases):
 
 
 # Function-word tags are exempt from POS restriction: word books and
-# spaCy disagree on their coarse tags (VOA calls "the" a pronoun and
-# "by" a conjunction; spaCy calls infinitive "to" a PART where a word
-# book says preposition). Restriction polices content-word conversion
+# spaCy disagree on their coarse tags (e.g. "the" as pronoun vs DET,
+# "by" as conjunction vs ADP; spaCy calls infinitive "to" a PART where
+# a word book says preposition). Restriction polices content-word conversion
 # (noun used as verb and similar), which is the STE behaviour that matters.
 FUNCTION_POS = {"DET", "ADP", "PRON", "CCONJ", "SCONJ", "PART", "INTJ"}
 
