@@ -878,29 +878,53 @@ Numbers in §8; detail in `.build/reports/step10-report.md`.
 
 ### Step 11 — Generate the tier source files and rebuild `vocab.tsv`
 
-- [ ] Update `scripts/build_vocab.py`: sources become `tier1.tsv` and
+- [x] Update `scripts/build_vocab.py`: sources become `tier1.tsv` and
       `tier2.tsv`; output columns become
       `lemma, pos, in_tier1, in_tier2`. Keep the existing POS merge rule
       (union of tags; `ANY` only if a source has none — with the new
       sources it should never survive). `tier3.tsv` sits in the same
       directory but is **not** a source: the script's explicit source
       list must not include it and there is no `in_tier3` column.
-- [ ] Emit `data/sources/tier1.tsv` and `data/sources/tier2.tsv` from
+      Done 2026-12-12: `SOURCES` is `tier1`/`tier2` only (docstring
+      states tier 3 is reference-only and unmerged), header is
+      `lemma<TAB>pos<TAB>in_tier1<TAB>in_tier2`, `merge_pos` unchanged.
+- [x] Emit `data/sources/tier1.tsv` and `data/sources/tier2.tsv` from
       `ranking.tsv` via `rank_lemmas.py --write-sources` (or a small
       dedicated flag), `lemma<TAB>POS`, sorted, lowercase, LF endings.
       (`tier3.tsv` is emitted the same way in Step 9; this step only
       verifies it is present, disjoint, and untouched by the merge.)
-- [ ] Delete `data/sources/voa.tsv`, `data/sources/ngsl.tsv`,
+      Done: 3,000 / 2,000 rows (SHA-256 `274d18b8…` / `22f98ca6…`),
+      independently cross-checked lemma-for-lemma against the tier 1/2
+      rows of `ranking.tsv`. `tier3.tsv` present (12,639 rows),
+      disjoint from both tiers, byte-unchanged (SHA-256 `365be152…`
+      before and after both the ranker rerun and the merge).
+- [x] Delete `data/sources/voa.tsv`, `data/sources/ngsl.tsv`,
       `data/sources/basic850.tsv` **on this branch only**.
-- [ ] Run `python3 scripts/build_vocab.py`; verify: 5,000 rows, header
+      Done 2026-12-12 on `vocab-rebuild` (old files remain in git
+      history, per Step 0).
+- [x] Run `python3 scripts/build_vocab.py`; verify: 5,000 rows, header
       correct, exactly 3,000 rows with `in_tier1=1`, exactly 2,000 with
       `in_tier2=1` and `in_tier1=0`, no `ANY` in the POS column, POS tags
       drawn only from the UD coarse set the checker understands.
-- [ ] Sanity-grep a few known words: *the* (tier 1), *run* (`NOUN|VERB`
+      Done: 5,000 rows; 3,000 `in_tier1=1`, 2,000 `in_tier2=1` (all with
+      `in_tier1=0`), 0 rows in both/neither; zero `ANY` (and no `AUX` —
+      folded to `VERB` in Step 9). POS tags present: ADJ 1,105;
+      ADP 58; ADV 372; CCONJ 9; DET 24; INTJ 6; NOUN 3,137; PART 2;
+      PRON 50; SCONJ 25; VERB 1,323 — all in the checker's UD set.
+      Vocab lemma set equals exactly tier1 ∪ tier2 (tier 3 ignored).
+- [x] Sanity-grep a few known words: *the* (tier 1), *run* (`NOUN|VERB`
       expected), *accident* (POS now corpus-derived, not VOA's `NOUN`).
+      Done: `the DET 1 0`, `run NOUN|VERB 1 0`, `accident NOUN 1 0`
+      (corpus-derived; coincidentally still NOUN-only, now from the
+      Step 9 counts rather than VOA's entry).
 
 **Done when:** `data/vocab.tsv` regenerates deterministically (run twice,
 byte-identical) and the counts above check out.
+All true 2026-12-12: two consecutive `build_vocab.py` runs byte-identical
+(SHA-256 `81b28226…`, 5,000 rows). Note the checker still reads the old
+5-column format/profiles until Step 12 (tests updated in Step 13), so
+the suite fails on old-profile expectations until then — expected
+intermediate state, not a Step 11 gate.
 
 ### Step 12 — Checker, config, and documentation migration
 
@@ -1042,6 +1066,7 @@ suite and checks a sample draft cleanly under both new profiles.
 | Runtime POS mismatch rate | 0.9009% of in-vocab held-out tokens (11,091/1,231,098; gate <1% — pass, slim margin; 0.9713% without FUNCTION_POS exemption) |
 | Tier sizes (must be 3,000 / 2,000) | Exactly 3,000 / 2,000 after 15 swaps (11 closed-class + 4 replacements), asserted in `rank_lemmas.py` and independently recounted from `ranking.tsv`; disjoint; zero `ANY` |
 | Tier 3 reference tail (freq ≥50, docfreq ≥20, disjoint from tiers 1–2) | 12,639 rows in `data/sources/tier3.tsv` (17,636 gate − 4,997 gate-passers in final tiers 1–2; includes pool remainder + 15 swapped-out lemmas) |
+| Step 11 vocab rebuild (2026-12-12) | `rank_lemmas.py --write-sources` emitted `tier1.tsv` 3,000 / `tier2.tsv` 2,000 (sorted, lowercase, LF; cross-checked against `ranking.tsv`); old `voa`/`ngsl`/`basic850` deleted on this branch. `build_vocab.py` merges tier1+tier2 only (tier3 present, disjoint, SHA-256 `365be152…` unchanged, not merged); `vocab.tsv` 5,000 rows, header `lemma<TAB>pos<TAB>in_tier1<TAB>in_tier2`, 3,000/2,000 flags, zero `ANY`, POS tags ADJ/ADP/ADV/CCONJ/DET/INTJ/NOUN/PART/PRON/SCONJ/VERB only; deterministic across reruns (SHA-256 `81b28226…`). Sanity: *the* DET tier1, *run* `NOUN|VERB` tier1, *accident* NOUN tier1 (corpus-derived) |
 | Overlap with old `union` list (kept / dropped / added) | |
 | `replacements.tsv` swaps made in Step 9 | 4 swapped into tier 2: *compel, hasten, promptly, workable* (displacing *latitude, legislative, loading, automation* to tier 3); 18 targets covered by in-vocab lemmas, 44 left with reasons. Plus 11 closed-class swaps (see Step 9). Full log: `.build/reports/step9-swaps.tsv` |
 | Manual end-to-end checks (Step 13) | |

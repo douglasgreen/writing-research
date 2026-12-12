@@ -1,21 +1,24 @@
 #!/usr/bin/env python3
-"""Merge data/sources/*.tsv into the canonical data/vocab.tsv.
+"""Merge the tier source files into the canonical data/vocab.tsv.
 
 Each source file is one \"lemma<TAB>POS\" entry per line, where POS is a
 coarse spaCy-style tag (NOUN, VERB, ...), several tags joined by \"|\", or
-ANY when the source does not restrict part of speech. Multiword phrases
-are allowed as lemmas.
+ANY when the source does not restrict part of speech.
 
 Source files:
-    voa.tsv       VOA Special English Word Book (U.S. public domain)
-    ngsl.tsv      New General Service List 1.2 (CC BY-SA 4.0; see NOTICE)
-    basic850.tsv  Ogden's Basic English word list
+    tier1.tsv     corpus-built core tier (3,000 lemmas)
+    tier2.tsv     corpus-built extended tier (2,000 lemmas)
 
-Output columns: lemma, pos, in_voa, in_ngsl, in_basic
+data/sources/tier3.tsv sits in the same directory but is deliberately
+not a source: it is a reference-only tail for hand-adding custom words
+(see NOTICE), so it is not listed here and has no output column.
+
+Output columns: lemma, pos, in_tier1, in_tier2
 POS merge rule: ANY means "this source gives no part-of-speech
 information", not "allowed everywhere". The merged POS is the union of
 the tags known from any source; it stays ANY only when no source
-restricts the word at all.
+restricts the word at all. With the corpus-built tiers every entry is
+POS-tagged, so ANY should never survive into the output.
 """
 
 import sys
@@ -26,9 +29,8 @@ SOURCE_DIR = SKILL_DIR / "data" / "sources"
 OUTPUT = SKILL_DIR / "data" / "vocab.tsv"
 
 SOURCES = {
-    "voa": "voa.tsv",
-    "ngsl": "ngsl.tsv",
-    "basic": "basic850.tsv",
+    "tier1": "tier1.tsv",
+    "tier2": "tier2.tsv",
 }
 
 
@@ -70,15 +72,14 @@ def main():
             merged[lemma] = merge_pos(merged.get(lemma), pos)
             membership.setdefault(lemma, set()).add(source)
     with open(OUTPUT, "w", encoding="utf-8", newline="\n") as fh:
-        fh.write("lemma\tpos\tin_voa\tin_ngsl\tin_basic\n")
+        fh.write("lemma\tpos\tin_tier1\tin_tier2\n")
         for lemma in sorted(merged):
             flags = membership.get(lemma, set())
             fh.write("\t".join([
                 lemma,
                 merged[lemma],
-                "1" if "voa" in flags else "0",
-                "1" if "ngsl" in flags else "0",
-                "1" if "basic" in flags else "0",
+                "1" if "tier1" in flags else "0",
+                "1" if "tier2" in flags else "0",
             ]) + "\n")
     print(f"wrote {OUTPUT} ({len(merged)} lemmas)")
 

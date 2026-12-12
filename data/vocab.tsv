@@ -1,3277 +1,5001 @@
-lemma	pos	in_voa	in_ngsl	in_basic
-a	ANY	1	1	1
-abandon	ANY	0	1	0
-ability	ANY	0	1	0
-able	VERB	1	1	1
-abortion	ANY	0	1	0
-about	ANY	1	1	1
-above	ANY	1	1	0
-abroad	ANY	0	1	0
-absence	ANY	0	1	0
-absolute	ANY	0	1	0
-absolutely	ANY	0	1	0
-abstract	ANY	0	1	0
-abuse	ANY	0	1	0
-academic	ANY	0	1	0
-accept	VERB	1	1	0
-acceptable	ANY	0	1	0
-access	ANY	0	1	0
-accident	NOUN	1	1	0
-accommodation	ANY	0	1	0
-accompany	ANY	0	1	0
-accomplish	ANY	0	1	0
-accord	ANY	0	1	0
-account	ANY	0	1	1
-accurate	ANY	0	1	0
-accuse	VERB	1	1	0
-achieve	ANY	0	1	0
-achievement	ANY	0	1	0
-acid	ANY	0	0	1
-acknowledge	ANY	0	1	0
-acquire	ANY	0	1	0
-acquisition	ANY	0	1	0
-across	ANY	1	1	1
-act	VERB	1	1	1
-action	ANY	0	1	0
-active	ANY	0	1	0
-activist	NOUN	1	0	0
-activity	ANY	0	1	0
-actor	NOUN	1	1	0
-actual	ANY	0	1	0
-actually	ANY	0	1	0
-ad	ANY	0	1	0
-adapt	ANY	0	1	0
-add	VERB	1	1	0
-addition	ANY	0	1	1
-additional	ANY	0	1	0
-address	ANY	0	1	0
-adequate	ANY	0	1	0
-adjust	ANY	0	1	0
-adjustment	ANY	0	1	1
-administration	NOUN	1	1	0
-admire	ANY	0	1	0
-admit	VERB	1	1	0
-adopt	ANY	0	1	0
-adult	NOUN	1	1	0
-advance	ANY	0	1	0
-advantage	ANY	0	1	0
-adventure	ANY	0	1	0
-advertise	ANY	0	1	0
-advertisement	ANY	0	1	1
-advice	ANY	0	1	0
-advise	VERB	1	1	0
-adviser	ANY	0	1	0
-advocate	ANY	0	1	0
-affair	ANY	0	1	0
-affect	VERB	1	1	0
-afford	ANY	0	1	0
-afraid	ANY	1	1	0
-after	ANY	1	1	1
-afternoon	ANY	0	1	0
-again	ANY	1	1	1
-against	ANY	1	1	1
-age	NOUN	1	1	0
-agency	NOUN	1	1	0
-agenda	ANY	0	1	0
-agent	ANY	0	1	0
-aggression	NOUN	1	0	0
-aggressive	ANY	0	1	0
-ago	ANY	1	1	0
-agree	VERB	1	1	0
-agreement	ANY	0	1	1
-agricultural	ANY	0	1	0
-agriculture	NOUN	1	0	0
-ahead	ANY	0	1	0
-aid	NOUN|VERB	1	1	0
-aim	NOUN|VERB	1	1	0
-air	NOUN	1	1	1
-air force	NOUN	1	0	0
-aircraft	ANY	0	1	0
-airline	ANY	0	1	0
-airplane	NOUN	1	0	0
-airport	NOUN	1	0	0
-alarm	ANY	0	1	0
-album	NOUN	1	1	0
-alcohol	NOUN	1	1	0
-alive	ANY	1	1	0
-all	ANY	1	1	1
-allege	ANY	0	1	0
-allow	ANY	0	1	0
-ally	NOUN	1	1	0
-almost	ANY	1	1	1
-alone	ANY	1	1	0
-along	ANY	1	1	0
-alongside	ANY	0	1	0
-already	ANY	1	1	0
-alright	ANY	0	1	0
-also	ANY	1	1	0
-alter	ANY	0	1	0
-alternative	ANY	0	1	0
-although	CCONJ	1	1	0
-altogether	ANY	0	1	0
-always	ANY	1	1	0
-amaze	ANY	0	1	0
-ambassador	NOUN	1	0	0
-amend	VERB	1	0	0
-amendment	ANY	0	1	0
-ammunition	NOUN	1	0	0
-among	ANY	1	1	1
-amount	NOUN	1	1	1
-amusement	ANY	0	0	1
-an	ANY	1	0	0
-analysis	ANY	0	1	0
-analyst	ANY	0	1	0
-analyze	ANY	0	1	0
-anarchy	NOUN	1	0	0
-ancestor	NOUN	1	0	0
-ancient	ANY	1	1	0
-and	CCONJ	1	1	1
-anger	NOUN	1	1	0
-angle	ANY	0	1	1
-angry	ANY	0	1	1
-animal	NOUN	1	1	1
-anniversary	NOUN	1	0	0
-announce	VERB	1	1	0
-announcement	ANY	0	1	0
-annual	ANY	0	1	0
-another	ANY	1	1	0
-answer	NOUN|VERB	1	1	1
-ant	ANY	0	0	1
-anticipate	ANY	0	1	0
-anxiety	ANY	0	1	0
-anxious	ANY	0	1	0
-any	ANY	1	1	1
-anybody	ANY	0	1	0
-anymore	ANY	0	1	0
-anyone	ANY	0	1	0
-anything	ANY	0	1	0
-anyway	ANY	0	1	0
-anywhere	ANY	0	1	0
-apart	ANY	0	1	0
-apartment	ANY	0	1	0
-apologize	VERB	1	1	0
-apparatus	ANY	0	0	1
-apparent	ANY	0	1	0
-apparently	ANY	0	1	0
-appeal	VERB	1	1	0
-appear	VERB	1	1	0
-appearance	ANY	0	1	0
-apple	ANY	0	0	1
-application	ANY	0	1	0
-apply	ANY	0	1	0
-appoint	VERB	1	1	0
-appointment	ANY	0	1	0
-appreciate	ANY	0	1	0
-approach	ANY	0	1	0
-appropriate	ANY	0	1	0
-approval	ANY	0	1	1
-approve	VERB	1	1	0
-approximately	ANY	0	1	0
-april	ANY	0	1	0
-arch	ANY	0	0	1
-archeology	NOUN	1	0	0
-architecture	ANY	0	1	0
-area	NOUN	1	1	0
-argue	VERB	1	1	0
-argument	ANY	0	1	1
-arise	ANY	0	1	0
-arm	ANY	0	1	1
-arms	NOUN	1	0	0
-army	NOUN	1	1	1
-around	ANY	1	1	0
-arrange	ANY	0	1	0
-arrangement	ANY	0	1	0
-arrest	VERB	1	1	0
-arrival	ANY	0	1	0
-arrive	VERB	1	1	0
-art	NOUN	1	1	1
-article	ANY	0	1	0
-artillery	NOUN	1	0	0
-artist	ANY	0	1	0
-as	CCONJ	1	1	1
-ash	NOUN	1	0	0
-ashamed	ANY	0	1	0
-aside	ANY	0	1	0
-ask	VERB	1	1	0
-assess	ANY	0	1	0
-assessment	ANY	0	1	0
-asset	ANY	0	1	0
-assign	ANY	0	1	0
-assist	VERB	1	1	0
-assistance	ANY	0	1	0
-assistant	ANY	0	1	0
-associate	ANY	0	1	0
-association	ANY	0	1	0
-assume	ANY	0	1	0
-assumption	ANY	0	1	0
-assure	ANY	0	1	0
-astronaut	NOUN	1	0	0
-astronomy	NOUN	1	0	0
-asylum	NOUN	1	0	0
-at	ADP	1	1	1
-athlete	ANY	0	1	0
-atmosphere	NOUN	1	1	0
-atom	ANY	1	0	0
-attach	VERB	1	1	0
-attachment	ANY	0	1	0
-attack	NOUN|VERB	1	1	1
-attempt	VERB	1	1	1
-attend	VERB	1	1	0
-attendance	ANY	0	1	0
-attention	ANY	0	1	1
-attitude	ANY	0	1	0
-attract	ANY	0	1	0
-attraction	ANY	0	1	1
-attractive	ANY	0	1	0
-attribute	ANY	0	1	0
-audience	ANY	0	1	0
-august	ANY	0	1	0
-aunt	ANY	0	1	0
-author	ANY	0	1	0
-authority	ANY	0	0	1
-automatic	ANY	0	0	1
-automatically	ANY	0	1	0
-automobile	NOUN	1	0	0
-autumn	NOUN	1	1	0
-available	ANY	0	1	0
-average	ANY	1	1	0
-avoid	VERB	1	1	0
-awake	ANY	1	0	1
-award	NOUN	1	1	0
-aware	ANY	0	1	0
-awareness	ANY	0	1	0
-away	ANY	1	1	0
-awful	ANY	0	1	0
-baby	NOUN	1	1	1
-back	ANY	1	1	1
-background	ANY	0	1	0
-bacteria	ANY	1	0	0
-bad	ANY	1	1	1
-badly	ANY	0	1	0
-bag	ANY	0	1	1
-balance	VERB	1	1	1
-ball	NOUN	1	1	1
-balloon	NOUN	1	0	0
-ballot	NOUN	1	0	0
-ban	NOUN|VERB	1	1	0
-band	ANY	0	1	1
-bank	NOUN	1	1	0
-bar	VERB	1	1	0
-barely	ANY	0	1	0
-barrier	NOUN	1	1	0
-base	NOUN|VERB	1	1	1
-basic	ANY	0	1	0
-basically	ANY	0	1	0
-basin	ANY	0	0	1
-basis	ANY	0	1	0
-basket	ANY	0	0	1
-bath	ANY	0	1	1
-battle	NOUN	1	1	0
-be	VERB	1	1	1
-beach	ANY	0	1	0
-bear	ANY	0	1	0
-beat	VERB	1	1	0
-beautiful	ANY	0	1	1
-beauty	NOUN	1	1	0
-because	ADP	1	1	1
-become	VERB	1	1	0
-bed	NOUN	1	1	1
-bedroom	ANY	0	1	0
-bee	ANY	0	0	1
-beer	ANY	0	1	0
-before	ADP	1	1	1
-begin	VERB	1	1	0
-behave	ANY	0	1	0
-behavior	ANY	0	1	1
-behind	ANY	1	1	0
-belief	ANY	0	1	1
-believe	VERB	1	1	0
-bell	NOUN	1	1	1
-belong	VERB	1	1	0
-below	ANY	1	1	0
-belt	ANY	0	1	0
-bend	ANY	0	1	0
-beneath	ANY	0	1	0
-benefit	ANY	0	1	0
-bent	ANY	0	0	1
-berry	ANY	0	0	1
-beside	ANY	0	1	0
-besides	ANY	0	1	0
-best	ANY	1	0	0
-bet	ANY	0	1	0
-betray	VERB	1	0	0
-better	ANY	1	0	0
-between	ANY	1	1	1
-beyond	ANY	0	1	0
-bias	ANY	0	1	0
-bid	ANY	0	1	0
-big	ANY	1	1	0
-bike	ANY	0	1	0
-bill	NOUN	1	1	0
-billion	ANY	0	1	0
-bin	ANY	0	1	0
-bind	ANY	0	1	0
-biological	ANY	0	1	0
-biology	NOUN	1	0	0
-bird	NOUN	1	1	1
-birth	ANY	0	1	1
-bit	ANY	0	1	1
-bite	VERB	1	1	1
-bitter	ANY	0	0	1
-black	ANY	1	1	1
-blade	ANY	0	0	1
-blame	VERB	1	1	0
-blanket	NOUN	1	0	0
-bleed	VERB	1	0	0
-bless	ANY	0	1	0
-blind	ANY	1	1	0
-block	VERB	1	1	0
-blog	ANY	0	1	0
-blood	NOUN	1	1	1
-bloody	ANY	0	1	0
-blow	VERB	1	1	1
-blue	ANY	1	1	1
-board	ANY	0	1	1
-boat	NOUN	1	1	1
-body	NOUN	1	1	1
-boil	VERB	1	0	0
-boiling	ANY	0	0	1
-bomb	NOUN|VERB	1	1	0
-bond	ANY	0	1	0
-bone	NOUN	1	1	1
-book	NOUN	1	1	1
-boom	ANY	0	1	0
-boost	ANY	0	1	0
-boot	ANY	0	1	1
-border	NOUN	1	1	0
-bore	ANY	0	1	0
-born	VERB	1	0	0
-borrow	VERB	1	1	0
-boss	ANY	0	1	0
-both	ANY	1	1	0
-bother	ANY	0	1	0
-bottle	NOUN	1	1	1
-bottom	ANY	1	1	0
-boundary	ANY	0	1	0
-bowl	ANY	0	1	0
-box	NOUN	1	1	1
-boy	NOUN	1	1	1
-boycott	VERB	1	0	0
-brain	NOUN	1	1	1
-brake	ANY	0	0	1
-branch	ANY	0	1	1
-brand	ANY	0	1	0
-brass	ANY	0	0	1
-brave	ANY	1	0	0
-bread	NOUN	1	1	1
-break	VERB	1	1	0
-breakfast	ANY	0	1	0
-breast	ANY	0	1	0
-breath	ANY	0	1	1
-breathe	VERB	1	1	0
-breed	ANY	0	1	0
-brick	ANY	0	0	1
-bridge	NOUN	1	1	1
-brief	ANY	1	1	0
-briefly	ANY	0	1	0
-bright	ANY	1	1	1
-brilliant	ANY	0	1	0
-bring	VERB	1	1	0
-broad	ANY	0	1	0
-broadcast	NOUN|VERB	1	1	0
-broken	ANY	0	0	1
-brother	NOUN	1	1	1
-brown	ANY	1	1	1
-brush	ANY	0	1	1
-bucket	ANY	0	0	1
-budget	NOUN	1	1	0
-build	VERB	1	1	0
-building	NOUN	1	0	1
-bulb	ANY	0	0	1
-bullet	NOUN	1	0	0
-bunch	ANY	0	1	0
-burden	ANY	0	1	0
-burn	VERB	1	1	1
-burst	VERB	1	1	1
-bury	VERB	1	1	0
-bus	NOUN	1	1	0
-business	NOUN	1	1	1
-busy	ANY	1	1	0
-but	CCONJ	1	1	1
-butter	ANY	0	0	1
-button	ANY	0	1	1
-buy	VERB	1	1	0
-buyer	ANY	0	1	0
-by	CCONJ	1	1	1
-cabinet	NOUN	1	0	0
-cable	ANY	0	1	0
-cake	ANY	0	1	1
-calculate	ANY	0	1	0
-call	VERB	1	1	0
-calm	ANY	1	1	0
-camera	NOUN	1	1	1
-camp	NOUN	1	1	0
-campaign	NOUN	1	1	0
-can	NOUN|VERB	1	1	0
-cancel	VERB	1	1	0
-cancer	NOUN	1	1	0
-candidate	NOUN	1	1	0
-canvas	ANY	0	0	1
-cap	ANY	0	1	0
-capability	ANY	0	1	0
-capable	ANY	0	1	0
-capacity	ANY	0	1	0
-capital	NOUN	1	1	0
-capitalism	NOUN	1	0	0
-capture	VERB	1	1	0
-car	NOUN	1	1	0
-carbon	ANY	0	1	0
-card	ANY	0	1	1
-care	VERB	1	1	1
-career	ANY	0	1	0
-careful	ANY	1	1	0
-carefully	ANY	0	1	0
-carpet	ANY	0	1	0
-carriage	ANY	0	0	1
-carry	VERB	1	1	0
-carry out	ANY	1	0	0
-cart	ANY	0	0	1
-case	NOUN	1	1	0
-cash	ANY	0	1	0
-cast	ANY	0	1	0
-castle	ANY	0	1	0
-cat	NOUN	1	1	1
-catalog	ANY	0	1	0
-catch	VERB	1	1	0
-category	ANY	0	1	0
-cause	NOUN|VERB	1	1	1
-ceasefire	NOUN	1	0	0
-celebrate	VERB	1	1	0
-celebration	ANY	0	1	0
-cell	ANY	1	1	0
-cent	ANY	0	1	0
-center	NOUN	1	1	0
-central	ANY	0	1	0
-century	NOUN	1	1	0
-ceremony	NOUN	1	1	0
-certain	ANY	0	1	1
-certainly	ANY	0	1	0
-chain	ANY	0	1	1
-chair	ANY	0	1	0
-chairman	NOUN	1	1	0
-chalk	ANY	0	0	1
-challenge	ANY	0	1	0
-chamber	ANY	0	1	0
-champion	NOUN	1	1	0
-championship	ANY	0	1	0
-chance	NOUN	1	1	1
-change	VERB	1	1	1
-channel	ANY	0	1	0
-chapter	ANY	0	1	0
-character	ANY	0	1	0
-characteristic	ANY	0	1	0
-characterize	ANY	0	1	0
-charge	NOUN|VERB	1	1	0
-charity	ANY	0	1	0
-charm	ANY	0	1	0
-chart	ANY	0	1	0
-chase	VERB	1	1	0
-chat	ANY	0	1	0
-cheap	ANY	0	1	1
-cheat	VERB	1	0	0
-check	ANY	0	1	0
-cheek	ANY	0	1	0
-cheer	VERB	1	0	0
-cheese	ANY	0	1	1
-chemical	ANY	0	1	1
-chemicals	NOUN	1	0	0
-chemistry	NOUN	1	0	0
-chest	ANY	0	1	1
-chicken	ANY	0	1	0
-chief	ANY	1	1	1
-child	NOUN	1	1	0
-childhood	ANY	0	1	0
-children	NOUN	1	0	0
-chin	ANY	0	0	1
-chip	ANY	0	1	0
-chocolate	ANY	0	1	0
-choice	ANY	0	1	0
-choose	VERB	1	1	0
-chromosome	ANY	1	0	0
-church	ANY	0	1	1
-cigarette	ANY	0	1	0
-circle	NOUN	1	1	1
-circumstance	ANY	0	1	0
-cite	ANY	0	1	0
-citizen	NOUN	1	1	0
-city	NOUN	1	1	0
-civil	ANY	0	1	0
-civil rights	NOUN	1	0	0
-civilian	ANY	1	1	0
-claim	VERB	1	1	0
-clash	NOUN|VERB	1	0	0
-class	ANY	0	1	0
-classic	ANY	0	1	0
-classical	ANY	0	1	0
-clause	ANY	0	1	0
-clean	ANY	1	1	1
-clear	ANY	1	1	1
-clearly	ANY	0	1	0
-clergy	NOUN	1	0	0
-click	ANY	0	1	0
-climate	NOUN	1	1	0
-climb	VERB	1	1	0
-clinical	ANY	0	1	0
-clock	NOUN	1	1	1
-close	ANY	1	1	0
-closely	ANY	0	1	0
-cloth	NOUN	1	0	1
-clothes	NOUN	1	1	0
-clothing	ANY	0	1	0
-cloud	NOUN	1	1	1
-club	ANY	0	1	0
-cluster	ANY	0	1	0
-coach	ANY	0	1	0
-coal	NOUN	1	1	1
-coalition	NOUN	1	0	0
-coast	NOUN	1	1	0
-coat	ANY	0	1	1
-code	ANY	0	1	0
-coffee	NOUN	1	1	0
-coin	ANY	0	1	0
-cold	ANY	1	1	1
-collapse	ANY	0	1	0
-collar	ANY	0	0	1
-colleague	ANY	0	1	0
-collect	VERB	1	1	0
-collection	ANY	0	1	0
-college	NOUN	1	1	0
-colony	NOUN	1	0	0
-color	NOUN	1	1	1
-column	ANY	0	1	0
-comb	ANY	0	0	1
-combination	ANY	0	1	0
-combine	VERB	1	1	0
-come	VERB	1	1	1
-comedy	ANY	0	1	0
-comfort	ANY	0	1	1
-comfortable	ANY	0	1	0
-command	VERB	1	1	0
-comment	VERB	1	1	0
-commercial	ANY	0	1	0
-commission	ANY	0	1	0
-commit	ANY	0	1	0
-commitment	ANY	0	1	0
-committee	NOUN	1	1	1
-common	ANY	1	1	1
-communicate	VERB	1	1	0
-communication	ANY	0	1	0
-community	NOUN	1	1	0
-company	NOUN	1	1	1
-compare	VERB	1	1	0
-comparison	ANY	0	1	1
-compensation	ANY	0	1	0
-compete	VERB	1	1	0
-competition	ANY	0	1	1
-competitive	ANY	0	1	0
-competitor	ANY	0	1	0
-complain	ANY	0	1	0
-complaint	ANY	0	1	0
-complete	ANY	1	1	1
-completely	ANY	0	1	0
-complex	ANY	1	1	1
-complexity	ANY	0	1	0
-complicate	ANY	0	1	0
-component	ANY	0	1	0
-compose	ANY	0	1	0
-composition	ANY	0	1	0
-compound	ANY	1	1	0
-comprehensive	ANY	0	1	0
-comprise	ANY	0	1	0
-compromise	NOUN	1	1	0
-compute	ANY	0	1	0
-computer	NOUN	1	1	0
-concentrate	ANY	0	1	0
-concentration	ANY	0	1	0
-concept	ANY	0	1	0
-concern	NOUN|VERB	1	1	0
-concert	ANY	0	1	0
-conclude	ANY	0	1	0
-conclusion	ANY	0	1	0
-concrete	ANY	0	1	0
-condemn	VERB	1	0	0
-condition	NOUN	1	1	1
-conduct	ANY	0	1	0
-conference	NOUN	1	1	0
-confidence	ANY	0	1	0
-confident	ANY	0	1	0
-confirm	VERB	1	1	0
-conflict	NOUN	1	1	0
-confuse	ANY	0	1	0
-confusion	ANY	0	1	0
-congratulate	VERB	1	0	0
-congress	NOUN	1	0	0
-conjunction	ANY	1	0	0
-connect	VERB	1	1	0
-connection	ANY	0	1	1
-conscious	ANY	0	0	1
-consequence	ANY	0	1	0
-consequently	ANY	0	1	0
-conservative	NOUN	1	1	0
-consider	VERB	1	1	0
-considerable	ANY	0	1	0
-consideration	ANY	0	1	0
-consist	ANY	0	1	0
-consistent	ANY	0	1	0
-constant	ANY	0	1	0
-constantly	ANY	0	1	0
-constitute	ANY	0	1	0
-constitution	NOUN	1	0	0
-constraint	ANY	0	1	0
-construct	ANY	0	1	0
-construction	ANY	0	1	0
-consult	ANY	0	1	0
-consultant	ANY	0	1	0
-consume	ANY	0	1	0
-consumer	ANY	0	1	0
-contact	ANY	0	1	0
-contain	VERB	1	1	0
-container	NOUN	1	0	0
-contemporary	ANY	0	1	0
-content	ANY	0	1	0
-contest	ANY	0	1	0
-context	ANY	0	1	0
-continent	NOUN	1	0	0
-continue	VERB	1	1	0
-continuous	ANY	0	1	0
-contract	ANY	0	1	0
-contrast	ANY	0	1	0
-contribute	ANY	0	1	0
-contribution	ANY	0	1	0
-control	VERB	1	1	1
-controversial	ANY	0	1	0
-convention	NOUN	1	1	0
-conventional	ANY	0	1	0
-conversation	ANY	0	1	0
-convert	ANY	0	1	0
-convince	ANY	0	1	0
-cook	VERB	1	1	1
-cool	ANY	1	1	0
-cooperate	VERB	1	0	0
-cooperation	ANY	0	1	0
-cope	ANY	0	1	0
-copper	ANY	0	0	1
-copy	NOUN|VERB	1	1	1
-cord	ANY	0	0	1
-core	ANY	0	1	0
-corn	NOUN	1	0	0
-corner	ANY	0	1	0
-corporate	ANY	0	1	0
-corporation	ANY	0	1	0
-correct	ANY	1	1	0
-correspond	ANY	0	1	0
-cost	NOUN|VERB	1	1	0
-cotton	NOUN	1	0	1
-cough	ANY	0	1	1
-could	ANY	0	1	0
-council	ANY	0	1	0
-counsel	ANY	0	1	0
-count	VERB	1	1	0
-counter	ANY	0	1	0
-country	NOUN	1	1	1
-county	ANY	0	1	0
-couple	ANY	0	1	0
-course	ANY	0	1	0
-court	NOUN	1	1	0
-cousin	ANY	0	1	0
-cover	NOUN|VERB	1	1	1
-coverage	ANY	0	1	0
-cow	NOUN	1	1	1
-crack	ANY	0	1	1
-craft	ANY	0	1	0
-crash	VERB	1	1	0
-crazy	ANY	0	1	0
-cream	ANY	0	1	0
-create	VERB	1	1	0
-creation	ANY	0	1	0
-creative	ANY	0	1	0
-creature	NOUN	1	1	0
-credit	NOUN	1	1	1
-crew	NOUN	1	1	0
-crime	NOUN	1	1	1
-criminal	NOUN	1	1	0
-crisis	NOUN	1	1	0
-criteria	ANY	0	1	0
-critic	ANY	0	1	0
-critical	ANY	0	1	0
-criticism	ANY	0	1	0
-criticize	VERB	1	1	0
-crop	ANY	0	1	0
-crops	NOUN	1	0	0
-cross	VERB	1	1	0
-crowd	NOUN	1	1	0
-crucial	ANY	0	1	0
-cruel	ANY	0	0	1
-crush	VERB	1	0	1
-cry	VERB	1	1	1
-cultural	ANY	0	1	0
-culture	NOUN	1	1	0
-cup	ANY	0	1	1
-cure	NOUN|VERB	1	0	0
-curfew	NOUN	1	0	0
-curious	ANY	0	1	0
-currency	ANY	0	1	0
-current	ANY	1	1	1
-currently	ANY	0	1	0
-curtain	ANY	0	1	1
-curve	ANY	0	1	1
-cushion	ANY	0	0	1
-custom	NOUN	1	1	0
-customer	ANY	0	1	0
-customs	NOUN	1	0	0
-cut	VERB	1	1	1
-cycle	ANY	0	1	0
-dad	ANY	0	1	0
-daily	ANY	0	1	0
-dam	NOUN	1	0	0
-damage	NOUN|VERB	1	1	1
-damn	ANY	0	1	0
-dance	NOUN|VERB	1	1	0
-danger	NOUN	1	1	1
-dangerous	ANY	0	1	0
-dare	ANY	0	1	0
-dark	ANY	1	1	1
-darkness	ANY	0	1	0
-data	ANY	0	1	0
-database	ANY	0	1	0
-date	NOUN	1	1	0
-daughter	NOUN	1	1	1
-day	NOUN	1	1	1
-dead	ANY	1	1	1
-deaf	ANY	1	0	0
-deal	VERB	1	1	0
-dealer	ANY	0	1	0
-dear	ANY	0	1	1
-death	ANY	0	1	1
-debate	NOUN|VERB	1	1	0
-debt	NOUN	1	1	1
-decade	ANY	0	1	0
-december	ANY	0	1	0
-decide	VERB	1	1	0
-decision	ANY	0	1	1
-declare	VERB	1	1	0
-decline	ANY	0	1	0
-decrease	VERB	1	1	0
-dedicate	ANY	0	1	0
-deep	ANY	1	1	1
-deeply	ANY	0	1	0
-defeat	NOUN|VERB	1	1	0
-defend	VERB	1	1	0
-defense	ANY	0	1	0
-deficit	NOUN	1	1	0
-define	VERB	1	1	0
-definitely	ANY	0	1	0
-definition	ANY	0	1	0
-degree	NOUN	1	1	1
-delay	VERB	1	1	0
-delegate	NOUN	1	0	0
-delicate	ANY	0	0	1
-delight	ANY	0	1	0
-deliver	ANY	0	1	0
-delivery	ANY	0	1	0
-demand	VERB	1	1	0
-democracy	NOUN	1	1	0
-democratic	ANY	0	1	0
-demonstrate	VERB	1	1	0
-demonstration	ANY	0	1	0
-denounce	VERB	1	0	0
-dense	ANY	1	0	0
-density	ANY	0	1	0
-deny	VERB	1	1	0
-department	ANY	0	1	0
-depend	VERB	1	1	0
-dependent	ANY	0	1	1
-deplore	VERB	1	0	0
-deploy	VERB	1	0	0
-deposit	ANY	0	1	0
-depress	ANY	0	1	0
-depression	NOUN	1	1	0
-depth	ANY	0	1	0
-derive	ANY	0	1	0
-describe	VERB	1	1	0
-description	ANY	0	1	0
-desert	NOUN	1	1	0
-deserve	ANY	0	1	0
-design	VERB	1	1	1
-designer	ANY	0	1	0
-desire	VERB	1	1	1
-desk	ANY	0	1	0
-despite	ANY	0	1	0
-destroy	VERB	1	1	0
-destruction	ANY	0	1	1
-detail	NOUN	1	1	1
-detect	ANY	0	1	0
-determination	ANY	0	1	0
-determine	ANY	0	1	0
-develop	VERB	1	1	0
-development	ANY	0	1	1
-device	NOUN	1	1	0
-devote	ANY	0	1	0
-dialog	ANY	0	1	0
-dictator	NOUN	1	0	0
-die	VERB	1	1	0
-diet	NOUN	1	1	0
-differ	ANY	0	1	0
-difference	ANY	0	1	0
-different	ANY	1	1	1
-differently	ANY	0	1	0
-difficult	ANY	1	1	0
-difficulty	ANY	0	1	0
-dig	VERB	1	1	0
-digestion	ANY	0	0	1
-digital	ANY	0	1	0
-dimension	ANY	0	1	0
-dinner	NOUN	1	1	0
-diplomat	NOUN	1	0	0
-direct	ANY	1	1	0
-direction	NOUN	1	1	1
-directly	ANY	0	1	0
-director	ANY	0	1	0
-dirt	NOUN	1	0	0
-dirty	ANY	0	1	1
-disagree	ANY	0	1	0
-disappear	VERB	1	1	0
-disappoint	ANY	0	1	0
-disarm	VERB	1	0	0
-disaster	ANY	0	1	0
-discipline	ANY	0	1	0
-discount	ANY	0	1	0
-discover	VERB	1	1	0
-discovery	ANY	0	1	1
-discuss	VERB	1	1	0
-discussion	ANY	0	1	1
-disease	NOUN	1	1	1
-disgust	ANY	0	0	1
-dish	ANY	0	1	0
-disk	ANY	0	1	0
-dismiss	VERB	1	1	0
-disorder	ANY	0	1	0
-display	ANY	0	1	0
-dispute	NOUN|VERB	1	1	0
-dissident	NOUN	1	0	0
-distance	NOUN	1	1	1
-distant	ANY	0	1	0
-distinct	ANY	0	1	0
-distinction	ANY	0	1	0
-distinguish	ANY	0	1	0
-distribute	ANY	0	1	0
-distribution	ANY	0	0	1
-district	ANY	0	1	0
-disturb	ANY	0	1	0
-dive	VERB	1	0	0
-diversity	ANY	0	1	0
-divide	VERB	1	1	0
-division	ANY	0	1	1
-divorce	ANY	0	1	0
-do	VERB	1	1	1
-doctor	NOUN	1	1	0
-document	NOUN	1	1	0
-dog	NOUN	1	1	1
-dollar	NOUN	1	1	0
-domestic	ANY	0	1	0
-dominate	ANY	0	1	0
-door	NOUN	1	1	1
-double	ANY	0	1	0
-doubt	ANY	0	1	1
-down	ANY	1	1	1
-dozen	ANY	0	1	0
-draft	ANY	0	1	0
-drag	ANY	0	1	0
-drain	ANY	0	0	1
-drama	ANY	0	1	0
-dramatic	ANY	0	1	0
-dramatically	ANY	0	1	0
-draw	ANY	0	1	0
-drawer	ANY	0	0	1
-dream	NOUN|VERB	1	1	0
-dress	ANY	0	1	1
-drink	VERB	1	1	1
-drive	VERB	1	1	0
-driver	ANY	0	1	0
-driving	ANY	0	0	1
-drop	VERB	1	1	1
-drown	VERB	1	0	0
-drug	NOUN	1	1	0
-dry	ANY	1	1	1
-due	ANY	0	1	0
-during	ANY	1	1	0
-dust	NOUN	1	1	1
-duty	NOUN	1	1	0
-each	ANY	1	1	0
-ear	ANY	0	1	1
-early	ANY	1	1	1
-earn	VERB	1	1	0
-earth	NOUN	1	1	1
-earthquake	NOUN	1	0	0
-ease	VERB	1	1	0
-easily	ANY	0	1	0
-east	NOUN	1	1	1
-eastern	ANY	0	1	0
-easy	ANY	1	1	0
-eat	VERB	1	1	0
-ecology	NOUN	1	0	0
-economic	ANY	0	1	0
-economy	NOUN	1	1	0
-edge	NOUN	1	1	1
-edit	ANY	0	1	0
-edition	ANY	0	1	0
-editor	ANY	0	1	0
-educate	ANY	0	1	0
-education	NOUN	1	1	1
-educational	ANY	0	1	0
-effect	NOUN	1	1	1
-effective	ANY	0	1	0
-effectively	ANY	0	1	0
-efficiency	ANY	0	1	0
-efficient	ANY	0	1	0
-effort	NOUN	1	1	0
-egg	NOUN	1	1	1
-eight	ANY	0	1	0
-eighteen	ANY	0	1	0
-eighty	ANY	0	1	0
-either	ANY	1	1	0
-elastic	ANY	0	0	1
-elderly	ANY	0	1	0
-elect	VERB	1	1	0
-election	ANY	0	1	0
-electric	ANY	0	1	1
-electricity	NOUN	1	1	0
-electron	ANY	1	0	0
-electronic	ANY	0	1	0
-element	ANY	1	1	0
-eleven	ANY	0	1	0
-eliminate	ANY	0	1	0
-else	ANY	0	1	0
-elsewhere	ANY	0	1	0
-email	ANY	0	1	0
-embarrass	ANY	0	1	0
-embassy	NOUN	1	0	0
-embrace	ANY	0	1	0
-emerge	ANY	0	1	0
-emergency	NOUN	1	1	0
-emotion	NOUN	1	1	0
-emotional	ANY	0	1	0
-emphasis	ANY	0	1	0
-emphasize	ANY	0	1	0
-empire	ANY	0	1	0
-employ	VERB	1	1	0
-employee	ANY	0	1	0
-employer	ANY	0	1	0
-employment	ANY	0	1	0
-empty	ANY	1	1	0
-enable	ANY	0	1	0
-encounter	ANY	0	1	0
-encourage	ANY	0	1	0
-end	NOUN|VERB	1	1	1
-enemy	NOUN	1	1	0
-energy	NOUN	1	1	0
-enforce	VERB	1	0	0
-engage	ANY	0	1	0
-engine	NOUN	1	1	1
-engineer	NOUN	1	1	0
-enhance	ANY	0	1	0
-enjoy	VERB	1	1	0
-enormous	ANY	0	1	0
-enough	ANY	1	1	1
-ensure	ANY	0	1	0
-enter	VERB	1	1	0
-enterprise	ANY	0	1	0
-entertain	ANY	0	1	0
-entertainment	ANY	0	1	0
-entire	ANY	0	1	0
-entirely	ANY	0	1	0
-entitle	ANY	0	1	0
-entrance	ANY	0	1	0
-entry	ANY	0	1	0
-envelope	ANY	0	1	0
-environment	NOUN	1	1	0
-environmental	ANY	0	1	0
-enzyme	ANY	1	0	0
-episode	ANY	0	1	0
-equal	ANY	1	1	1
-equally	ANY	0	1	0
-equation	ANY	0	1	0
-equipment	NOUN	1	1	0
-equivalent	ANY	0	1	0
-era	ANY	0	1	0
-error	ANY	0	1	1
-escape	VERB	1	1	0
-especially	ANY	1	1	0
-essay	ANY	0	1	0
-essential	ANY	0	1	0
-establish	VERB	1	1	0
-establishment	ANY	0	1	0
-estate	ANY	0	1	0
-estimate	VERB	1	1	0
-ethnic	ANY	1	1	0
-evaluate	ANY	0	1	0
-evaluation	ANY	0	1	0
-evaporate	VERB	1	0	0
-even	ANY	1	1	1
-evening	ANY	0	1	0
-event	NOUN	1	1	1
-eventually	ANY	0	1	0
-ever	ANY	1	1	1
-every	ANY	1	1	1
-everybody	ANY	0	1	0
-everyday	ANY	0	1	0
-everyone	ANY	0	1	0
-everything	ANY	0	1	0
-everywhere	ANY	0	1	0
-evidence	NOUN	1	1	0
-evil	ANY	1	1	0
-evolution	ANY	0	1	0
-evolve	ANY	0	1	0
-exact	ANY	1	1	0
-exactly	ANY	0	1	0
-exam	ANY	0	1	0
-examination	ANY	0	1	0
-examine	VERB	1	1	0
-example	NOUN	1	1	1
-exceed	ANY	0	1	0
-excellent	ANY	1	1	0
-except	ADP	1	1	0
-exception	ANY	0	1	0
-excess	ANY	0	1	0
-exchange	VERB	1	1	1
-excite	ANY	0	1	0
-excitement	ANY	0	1	0
-exclude	ANY	0	1	0
-excuse	NOUN|VERB	1	1	0
-execute	VERB	1	0	0
-executive	ANY	0	1	0
-exercise	NOUN	1	1	0
-exhaust	ANY	0	1	0
-exhibit	ANY	0	1	0
-exhibition	ANY	0	1	0
-exile	NOUN|VERB	1	0	0
-exist	VERB	1	1	0
-existence	ANY	0	1	1
-expand	VERB	1	1	0
-expansion	ANY	0	1	1
-expect	VERB	1	1	0
-expectation	ANY	0	1	0
-expel	VERB	1	0	0
-expenditure	ANY	0	1	0
-expense	ANY	0	1	0
-expensive	ANY	0	1	0
-experience	NOUN|VERB	1	1	1
-experiment	NOUN|VERB	1	1	0
-experimental	ANY	0	1	0
-expert	NOUN	1	1	1
-explain	VERB	1	1	0
-explanation	ANY	0	1	0
-explode	VERB	1	0	0
-explore	VERB	1	1	0
-export	NOUN|VERB	1	1	0
-expose	ANY	0	1	0
-exposure	ANY	0	1	0
-express	VERB	1	1	0
-expression	ANY	0	1	0
-extend	VERB	1	1	0
-extension	ANY	0	1	0
-extensive	ANY	0	1	0
-extent	ANY	0	1	0
-external	ANY	0	1	0
-extra	ANY	1	1	0
-extract	ANY	0	1	0
-extraordinary	ANY	0	1	0
-extreme	ANY	1	1	0
-extremely	ANY	0	1	0
-extremist	NOUN	1	0	0
-eye	ANY	0	1	1
-face	NOUN|VERB	1	1	1
-facility	ANY	0	1	0
-fact	NOUN	1	1	1
-factor	ANY	0	1	0
-factory	NOUN	1	1	0
-fade	ANY	0	1	0
-fail	VERB	1	1	0
-failure	ANY	0	1	0
-fair	ANY	1	1	0
-fairly	ANY	0	1	0
-faith	ANY	0	1	0
-faithfully	ANY	0	1	0
-fall	VERB	1	1	1
-false	ANY	1	1	1
-familiar	ANY	0	1	0
-family	NOUN	1	1	1
-famous	ANY	1	1	0
-fan	ANY	0	1	0
-fancy	ANY	0	1	0
-fantastic	ANY	0	1	0
-far	ANY	1	1	1
-farm	NOUN	1	1	1
-farmer	ANY	0	1	0
-fascinate	ANY	0	1	0
-fashion	ANY	0	1	0
-fast	ANY	1	1	0
-fat	ANY	1	1	1
-father	NOUN	1	1	1
-fault	ANY	0	1	0
-favor	ANY	0	1	0
-favorite	ANY	0	1	0
-fear	NOUN|VERB	1	1	1
-feather	ANY	0	0	1
-feature	ANY	0	1	0
-february	ANY	0	1	0
-federal	ANY	1	1	0
-fee	ANY	0	1	0
-feeble	ANY	0	0	1
-feed	VERB	1	1	0
-feel	VERB	1	1	0
-feeling	ANY	0	0	1
-fellow	ANY	0	1	0
-female	ANY	1	1	1
-fence	NOUN	1	1	0
-fertile	ANY	1	0	1
-festival	ANY	0	1	0
-fetus	ANY	1	0	0
-few	ANY	1	1	0
-fiction	ANY	0	1	1
-field	NOUN	1	1	1
-fierce	ANY	1	0	0
-fifteen	ANY	0	1	0
-fifty	ANY	0	1	0
-fight	NOUN|VERB	1	1	1
-figure	ANY	0	1	0
-file	ANY	0	1	0
-fill	VERB	1	1	0
-film	NOUN|VERB	1	1	0
-filter	ANY	0	1	0
-final	ANY	1	1	0
-finally	ANY	0	1	0
-finance	ANY	0	1	0
-financial	ANY	1	1	0
-find	VERB	1	1	0
-fine	ANY	1	1	0
-finger	ANY	0	1	1
-finish	VERB	1	1	0
-fire	NOUN|VERB	1	1	1
-fireworks	NOUN	1	0	0
-firm	ANY	1	1	0
-firmly	ANY	0	1	0
-first	ANY	1	1	1
-firstly	ANY	0	1	0
-fish	NOUN	1	1	1
-fission	ANY	1	0	0
-fit	VERB	1	1	0
-five	ANY	0	1	0
-fix	VERB	1	1	0
-fixed	ANY	0	0	1
-flag	NOUN	1	1	1
-flame	ANY	0	0	1
-flash	ANY	0	1	0
-flat	ANY	1	1	1
-flee	VERB	1	0	0
-flexible	ANY	0	1	0
-flight	ANY	0	1	1
-float	VERB	1	1	0
-flood	NOUN|VERB	1	1	0
-floor	NOUN	1	1	1
-flow	VERB	1	1	0
-flower	NOUN	1	1	1
-fluid	NOUN	1	0	0
-fly	VERB	1	1	1
-focus	ANY	0	1	0
-fog	NOUN	1	0	0
-fold	ANY	0	1	1
-folk	ANY	0	1	0
-follow	VERB	1	1	0
-food	NOUN	1	1	1
-fool	NOUN|VERB	1	1	0
-foolish	ANY	0	0	1
-foot	NOUN	1	1	1
-football	ANY	0	1	0
-for	ADP	1	1	1
-force	NOUN|VERB	1	1	1
-forecast	ANY	0	1	0
-foreign	ANY	1	1	0
-forest	NOUN	1	1	0
-forever	ANY	0	1	0
-forget	VERB	1	1	0
-forgive	VERB	1	0	0
-fork	ANY	0	0	1
-form	NOUN|VERB	1	1	1
-formal	ANY	0	1	0
-format	ANY	0	1	0
-formation	ANY	0	1	0
-former	ANY	1	1	0
-formula	ANY	0	1	0
-forth	ANY	0	1	0
-fortunate	ANY	0	1	0
-fortune	ANY	0	1	0
-forty	ANY	0	1	0
-forward	ANY	1	1	1
-found	ANY	0	1	0
-foundation	ANY	0	1	0
-four	ANY	0	1	0
-fourteen	ANY	0	1	0
-fowl	ANY	0	0	1
-fragment	ANY	0	1	0
-frame	ANY	0	1	1
-framework	ANY	0	1	0
-free	ANY	1	1	1
-freedom	NOUN	1	1	0
-freeze	VERB	1	1	0
-frequency	ANY	0	1	0
-frequent	ANY	0	1	1
-frequently	ANY	0	1	0
-fresh	ANY	1	1	0
-friday	ANY	0	1	0
-friend	NOUN	1	1	1
-friendly	ANY	0	1	0
-friendship	ANY	0	1	0
-frighten	VERB	1	1	0
-from	ADP	1	1	1
-front	NOUN	1	1	1
-fruit	NOUN	1	1	1
-fuel	NOUN	1	1	0
-fulfill	ANY	0	1	0
-full	ANY	1	1	1
-fully	ANY	0	1	0
-fun	NOUN	1	1	0
-function	ANY	0	1	0
-functional	ANY	0	1	0
-fund	ANY	0	1	0
-fundamental	ANY	0	1	0
-funeral	NOUN	1	0	0
-funny	ANY	0	1	0
-furniture	ANY	0	1	0
-further	ANY	0	1	0
-furthermore	ANY	0	1	0
-fusion	ANY	1	0	0
-future	ANY	1	1	1
-gain	VERB	1	1	0
-gallery	ANY	0	1	0
-game	NOUN	1	1	0
-gap	ANY	0	1	0
-garden	ANY	0	1	1
-gas	NOUN	1	1	0
-gate	ANY	0	1	0
-gather	VERB	1	1	0
-gay	ANY	0	1	0
-gaze	ANY	0	1	0
-gear	ANY	0	1	0
-gender	ANY	0	1	0
-gene	ANY	0	1	0
-general	ANY	1	1	1
-generally	ANY	0	1	0
-generate	ANY	0	1	0
-generation	ANY	0	1	0
-genes	ANY	1	0	0
-genetic	ANY	0	1	0
-genetic engineering	ANY	1	0	0
-gentle	ANY	1	1	0
-gentleman	ANY	0	1	0
-gently	ANY	0	1	0
-genuine	ANY	0	1	0
-gesture	ANY	0	1	0
-get	VERB	1	1	1
-giant	ANY	0	1	0
-gift	NOUN	1	1	0
-girl	NOUN	1	1	1
-give	VERB	1	1	1
-glad	ANY	0	1	0
-glance	ANY	0	1	0
-glass	NOUN	1	1	1
-global	ANY	0	1	0
-glove	ANY	0	0	1
-go	VERB	1	1	1
-goal	NOUN	1	1	0
-goat	ANY	0	0	1
-god	NOUN	1	1	0
-gold	NOUN	1	1	1
-golden	ANY	0	1	0
-golf	ANY	0	1	0
-good	ANY	1	1	0
-goods	NOUN	1	0	0
-govern	VERB	1	1	0
-government	NOUN	1	1	1
-governor	ANY	0	1	0
-grab	ANY	0	1	0
-grade	ANY	0	1	0
-gradually	ANY	0	1	0
-graduate	ANY	0	1	0
-grain	NOUN	1	1	1
-grammar	ANY	0	1	0
-grand	ANY	0	1	0
-granddaughter	NOUN	1	0	0
-grandfather	NOUN	1	0	0
-grandmother	NOUN	1	1	0
-grandson	NOUN	1	0	0
-grant	ANY	0	1	0
-grass	NOUN	1	1	1
-grateful	ANY	0	1	0
-gravity	ANY	1	0	0
-gray	ANY	1	1	1
-great	ANY	1	1	1
-greatly	ANY	0	1	0
-green	ANY	1	1	1
-greet	ANY	0	1	0
-grin	ANY	0	1	0
-grind	VERB	1	0	0
-grip	ANY	0	0	1
-ground	NOUN	1	1	0
-group	NOUN	1	1	1
-grow	VERB	1	1	0
-growth	ANY	0	1	1
-guarantee	VERB	1	1	0
-guard	NOUN|VERB	1	1	0
-guerrilla	NOUN	1	0	0
-guess	ANY	0	1	0
-guest	ANY	0	1	0
-guide	NOUN|VERB	1	1	1
-guideline	ANY	0	1	0
-guilty	ANY	1	1	0
-guitar	ANY	0	1	0
-gun	NOUN	1	1	1
-guy	ANY	0	1	0
-habit	ANY	0	1	0
-hair	NOUN	1	1	1
-half	NOUN	1	1	0
-hall	ANY	0	1	0
-halt	VERB	1	0	0
-hammer	ANY	0	0	1
-hand	ANY	0	1	1
-handle	ANY	0	1	0
-hang	VERB	1	1	0
-hanging	ANY	0	0	1
-happen	VERB	1	1	0
-happiness	ANY	0	1	0
-happy	ANY	1	1	1
-harbor	ANY	0	1	1
-hard	ANY	1	1	1
-hardly	ANY	0	1	0
-harm	NOUN|VERB	1	1	0
-harmony	ANY	0	0	1
-harvest	NOUN|VERB	1	0	0
-hat	NOUN	1	1	1
-hate	VERB	1	1	1
-have	VERB	1	1	1
-he	PRON	1	1	1
-head	NOUN|VERB	1	1	1
-headquarters	NOUN	1	0	0
-heal	VERB	1	0	0
-health	NOUN	1	1	0
-healthy	ANY	0	1	1
-hear	VERB	1	1	0
-hearing	ANY	0	0	1
-heart	ANY	1	1	1
-heat	NOUN|VERB	1	1	1
-heavily	ANY	0	1	0
-heavy	ANY	1	1	0
-height	ANY	0	1	0
-helicopter	NOUN	1	0	0
-hell	ANY	0	1	0
-hello	ANY	0	1	0
-help	NOUN|VERB	1	1	1
-helpful	ANY	0	1	0
-hence	ANY	0	1	0
-her	ANY	0	1	0
-here	ANY	1	1	1
-hero	NOUN	1	1	0
-hers	ANY	0	1	0
-herself	ANY	0	1	0
-hesitate	ANY	0	1	0
-hi	ANY	0	1	0
-hide	VERB	1	1	0
-high	ANY	1	1	1
-highlight	ANY	0	1	0
-highly	ANY	0	1	0
-hijack	VERB	1	0	0
-hill	NOUN	1	1	0
-him	ANY	0	1	0
-himself	ANY	0	1	0
-hint	ANY	0	1	0
-hire	ANY	0	1	0
-his	ANY	0	1	0
-historian	ANY	0	1	0
-historic	ANY	0	1	0
-historical	ANY	0	1	0
-history	NOUN	1	1	1
-hit	VERB	1	1	0
-hold	VERB	1	1	0
-holder	ANY	0	1	0
-hole	NOUN	1	1	1
-holiday	NOUN	1	1	0
-hollow	ANY	0	0	1
-holy	ANY	1	0	0
-home	NOUN	1	1	0
-honest	ANY	1	1	0
-honor	NOUN|VERB	1	1	0
-hook	ANY	0	1	1
-hope	VERB	1	1	1
-hopefully	ANY	0	1	0
-horn	ANY	0	0	1
-horrible	ANY	1	1	0
-horse	NOUN	1	1	1
-hospital	NOUN	1	1	1
-host	ANY	0	1	0
-hostage	NOUN	1	0	0
-hostile	ANY	1	0	0
-hot	ANY	1	1	0
-hotel	NOUN	1	1	0
-hour	NOUN	1	1	1
-house	NOUN	1	1	1
-household	ANY	0	1	0
-how	ANY	1	1	1
-however	CCONJ	1	1	0
-huge	ANY	1	1	0
-human	ANY	1	1	0
-humor	NOUN	1	1	1
-hundred	ANY	0	1	0
-hunger	NOUN	1	1	0
-hunt	VERB	1	1	0
-hurry	VERB	1	1	0
-hurt	VERB	1	1	0
-husband	NOUN	1	1	0
-hypothesis	ANY	0	1	0
-i	PRON	1	1	1
-ice	NOUN	1	1	1
-idea	NOUN	1	1	1
-ideal	ANY	0	1	0
-identify	VERB	1	1	0
-identity	ANY	0	1	0
-if	CCONJ	1	1	1
-ignore	ANY	0	1	0
-ill	ANY	0	1	1
-illegal	ANY	1	1	0
-illness	ANY	0	1	0
-illustrate	ANY	0	1	0
-illustration	ANY	0	1	0
-image	ANY	1	1	0
-imagination	ANY	0	1	0
-imagine	VERB	1	1	0
-immediate	ANY	1	1	0
-immediately	ANY	0	1	0
-immigrant	NOUN	1	1	0
-immigration	ANY	0	1	0
-implement	ANY	0	1	0
-implementation	ANY	0	1	0
-implication	ANY	0	1	0
-imply	ANY	0	1	0
-import	NOUN|VERB	1	1	0
-importance	ANY	0	1	0
-important	ANY	1	1	1
-impose	ANY	0	1	0
-impossible	ANY	0	1	0
-impress	ANY	0	1	0
-impression	ANY	0	1	0
-impressive	ANY	0	1	0
-improve	VERB	1	1	0
-improvement	ANY	0	1	0
-impulse	ANY	0	0	1
-in	ADP	1	1	1
-incentive	ANY	0	1	0
-inch	ANY	0	1	0
-incident	NOUN	1	1	0
-incite	VERB	1	0	0
-include	VERB	1	1	0
-income	ANY	0	1	0
-incorporate	ANY	0	1	0
-increase	VERB	1	1	1
-increasingly	ANY	0	1	0
-indeed	ANY	0	1	0
-independence	ANY	0	1	0
-independent	ANY	1	1	0
-index	ANY	0	1	0
-indicate	ANY	0	1	0
-indication	ANY	0	1	0
-individual	NOUN	1	1	0
-industrial	ANY	0	1	0
-industry	NOUN	1	1	1
-infant	ANY	0	1	0
-infect	VERB	1	0	0
-infection	ANY	0	1	0
-inflation	NOUN	1	1	0
-influence	VERB	1	1	0
-inform	VERB	1	1	0
-information	NOUN	1	1	0
-initial	ANY	0	1	0
-initially	ANY	0	1	0
-initiative	ANY	0	1	0
-inject	VERB	1	0	0
-injure	VERB	1	1	0
-injury	ANY	0	1	0
-ink	ANY	0	0	1
-inner	ANY	0	1	0
-innocent	ANY	1	1	0
-innovation	ANY	0	1	0
-input	ANY	0	1	0
-inquiry	ANY	0	1	0
-insane	ANY	1	0	0
-insect	NOUN	1	0	1
-inside	ANY	0	1	0
-insight	ANY	0	1	0
-insist	ANY	0	1	0
-inspect	VERB	1	0	0
-inspire	ANY	0	1	0
-install	ANY	0	1	0
-instance	ANY	0	1	0
-instead	ANY	1	1	0
-institution	ANY	0	1	0
-institutional	ANY	0	1	0
-instruction	ANY	0	1	0
-instrument	NOUN	1	1	1
-insult	VERB	1	0	0
-insurance	ANY	0	1	1
-insure	ANY	0	1	0
-integrate	ANY	0	1	0
-intellectual	ANY	0	1	0
-intelligence	NOUN	1	1	0
-intelligent	ANY	1	0	0
-intend	ANY	0	1	0
-intense	ANY	1	1	0
-intention	ANY	0	1	0
-interaction	ANY	0	1	0
-interest	NOUN	1	1	1
-interfere	VERB	1	0	0
-interior	ANY	0	1	0
-internal	ANY	0	1	0
-international	ANY	1	1	0
-interpret	ANY	0	1	0
-interpretation	ANY	0	1	0
-intervene	VERB	1	0	0
-intervention	ANY	0	1	0
-interview	ANY	0	1	0
-intestines	ANY	1	0	0
-into	ANY	0	1	0
-introduce	ANY	0	1	0
-introduction	ANY	0	1	0
-invade	VERB	1	0	0
-invent	VERB	1	1	0
-invention	ANY	0	0	1
-invest	VERB	1	1	0
-investigate	VERB	1	1	0
-investigation	ANY	0	1	0
-investment	ANY	0	1	0
-investor	ANY	0	1	0
-invitation	ANY	0	1	0
-invite	VERB	1	1	0
-involve	VERB	1	1	0
-involvement	ANY	0	1	0
-iron	NOUN	1	1	1
-island	NOUN	1	1	1
-isolate	ANY	0	1	0
-issue	NOUN	1	1	0
-it	PRON	1	1	0
-item	ANY	0	1	0
-its	ANY	0	1	0
-itself	ANY	0	1	0
-jacket	ANY	0	1	0
-jail	NOUN	1	1	0
-january	ANY	0	1	0
-jelly	ANY	0	0	1
-jewel	NOUN	1	0	1
-job	NOUN	1	1	0
-join	VERB	1	1	1
-joint	ANY	1	1	0
-joke	NOUN	1	1	0
-journal	ANY	0	1	0
-journalist	ANY	0	1	0
-journey	ANY	0	1	1
-joy	ANY	0	1	0
-judge	NOUN|VERB	1	1	1
-judgment	ANY	0	1	0
-july	ANY	0	1	0
-jump	VERB	1	1	1
-june	ANY	0	1	0
-jury	NOUN	1	1	0
-just	ANY	1	1	0
-justice	ANY	0	1	0
-justify	ANY	0	1	0
-keen	ANY	0	1	0
-keep	VERB	1	1	1
-kettle	ANY	0	0	1
-key	ANY	0	1	1
-kick	VERB	1	1	1
-kid	ANY	0	1	0
-kidnap	VERB	1	0	0
-kidney	ANY	1	0	0
-kill	VERB	1	1	0
-kind	ANY	1	1	1
-king	ANY	0	1	0
-kiss	VERB	1	1	1
-kitchen	ANY	0	1	0
-knee	ANY	0	1	1
-knife	NOUN	1	1	1
-knock	ANY	0	1	0
-knot	ANY	0	0	1
-know	VERB	1	1	0
-knowledge	NOUN	1	1	1
-label	ANY	0	1	0
-labor	NOUN	1	1	0
-laboratory	NOUN	1	1	0
-lack	NOUN|VERB	1	1	0
-lady	ANY	0	1	0
-lake	NOUN	1	1	0
-land	NOUN|VERB	1	1	1
-landscape	ANY	0	1	0
-language	NOUN	1	1	1
-large	ANY	1	1	0
-largely	ANY	0	1	0
-laser	ANY	1	0	0
-last	ANY	1	1	1
-late	ANY	1	1	1
-latter	ANY	0	1	0
-laugh	VERB	1	1	1
-laughter	ANY	0	1	0
-launch	VERB	1	1	0
-law	NOUN	1	1	1
-lawyer	ANY	0	1	0
-lay	ANY	0	1	0
-layer	ANY	0	1	0
-lazy	ANY	0	1	0
-lead	VERB	1	1	1
-leader	ANY	0	1	0
-leadership	ANY	0	1	0
-leaf	ANY	0	0	1
-league	ANY	0	1	0
-leak	VERB	1	0	0
-lean	ANY	0	1	0
-leap	ANY	0	1	0
-learn	VERB	1	1	0
-learning	ANY	0	0	1
-least	ANY	0	1	1
-leather	ANY	0	1	1
-leave	VERB	1	1	0
-lecture	ANY	0	1	0
-left	ANY	1	1	1
-leg	ANY	0	1	1
-legal	ANY	1	1	0
-legislation	ANY	0	1	0
-legislature	NOUN	1	0	0
-lend	VERB	1	1	0
-length	ANY	0	1	0
-less	ANY	1	1	1
-lesson	ANY	0	1	0
-let	VERB	1	1	1
-letter	NOUN	1	1	1
-level	NOUN	1	1	1
-liability	ANY	0	1	0
-liberal	ANY	1	1	0
-library	ANY	0	1	1
-license	ANY	0	1	0
-lie	VERB	1	1	0
-life	NOUN	1	1	0
-lift	VERB	1	1	1
-light	ANY	1	1	1
-lightning	NOUN	1	0	0
-like	ANY	1	1	1
-likely	ANY	0	1	0
-limit	NOUN|VERB	1	1	1
-limitation	ANY	0	1	0
-line	NOUN	1	1	1
-linen	ANY	0	0	1
-link	NOUN|VERB	1	1	0
-lip	ANY	0	1	1
-liquid	NOUN	1	1	1
-list	NOUN|VERB	1	1	1
-listen	VERB	1	1	0
-listener	ANY	0	1	0
-literally	ANY	0	1	0
-literary	ANY	0	1	0
-literature	NOUN	1	1	0
-little	ANY	1	1	1
-live	ANY	1	1	0
-liver	ANY	1	0	0
-living	ANY	0	0	1
-load	NOUN|VERB	1	1	0
-loan	NOUN	1	1	0
-local	ANY	1	1	0
-locate	ANY	0	1	0
-location	ANY	0	1	0
-lock	ANY	0	1	1
-log	ANY	0	1	0
-logic	ANY	0	1	0
-lonely	ANY	1	0	0
-long	ANY	1	1	1
-look	VERB	1	1	1
-loose	ANY	0	1	1
-lose	VERB	1	1	0
-loss	ANY	0	1	1
-lot	ANY	0	1	0
-loud	ANY	1	1	1
-love	NOUN|VERB	1	1	1
-lovely	ANY	0	1	0
-lover	ANY	0	1	0
-low	ANY	1	1	1
-loyal	ANY	1	0	0
-luck	NOUN	1	1	0
-lucky	ANY	0	1	0
-lunch	ANY	0	1	0
-lung	ANY	1	0	0
-luxury	ANY	0	1	0
-machine	NOUN	1	1	1
-mad	ANY	0	1	0
-magazine	NOUN	1	1	0
-magic	ANY	0	1	0
-magnet	ANY	1	0	0
-mail	NOUN	1	1	0
-main	ANY	1	1	0
-mainly	ANY	0	1	0
-maintain	ANY	0	1	0
-maintenance	ANY	0	1	0
-major	ANY	1	1	0
-majority	NOUN	1	1	0
-make	VERB	1	1	1
-maker	ANY	0	1	0
-male	ANY	1	1	1
-man	NOUN	1	1	1
-manage	ANY	0	1	0
-management	ANY	0	1	0
-manager	ANY	0	1	1
-manner	ANY	0	1	0
-manufacture	VERB	1	1	0
-manufacturer	ANY	0	1	0
-many	ANY	1	1	0
-map	NOUN	1	1	1
-march	VERB	1	1	0
-margin	ANY	0	1	0
-mark	VERB	1	1	1
-market	NOUN	1	1	1
-marriage	ANY	0	1	0
-married	ANY	0	0	1
-marry	VERB	1	1	0
-mass	NOUN	1	1	1
-massive	ANY	0	1	0
-master	ANY	0	1	0
-match	ANY	0	1	1
-mate	VERB	1	1	0
-material	NOUN	1	1	1
-mathematics	NOUN	1	1	0
-matter	NOUN	1	1	0
-mature	ANY	0	1	0
-maximum	ANY	0	1	0
-may	VERB	1	1	1
-maybe	ANY	0	1	0
-mayor	NOUN	1	1	0
-me	ANY	0	1	0
-meal	NOUN	1	1	1
-mean	VERB	1	1	0
-meanwhile	ANY	0	1	0
-measure	NOUN|VERB	1	1	1
-measurement	ANY	0	1	0
-meat	NOUN	1	1	1
-mechanism	ANY	0	1	0
-media	NOUN	1	0	0
-medical	ANY	0	1	1
-medicine	NOUN	1	1	0
-medium	ANY	0	1	0
-meet	VERB	1	1	0
-meeting	ANY	0	0	1
-melt	VERB	1	0	0
-member	NOUN	1	1	0
-membership	ANY	0	1	0
-memorial	NOUN	1	0	0
-memory	NOUN	1	1	1
-mental	ANY	1	1	0
-mention	ANY	0	1	0
-menu	ANY	0	1	0
-mercy	NOUN	1	0	0
-mere	ANY	0	1	0
-merely	ANY	0	1	0
-mess	ANY	0	1	0
-message	NOUN	1	1	0
-metal	NOUN	1	1	1
-meter	ANY	0	1	0
-method	NOUN	1	1	0
-microscope	NOUN	1	0	0
-middle	ANY	1	1	1
-might	ANY	0	1	0
-mile	ANY	0	1	0
-militant	NOUN	1	0	0
-military	ANY	1	1	1
-milk	NOUN	1	1	1
-million	ANY	0	1	0
-mind	NOUN	1	1	1
-mine	NOUN|VERB	1	1	1
-mineral	NOUN	1	0	0
-minimum	ANY	0	1	0
-minister	NOUN	1	1	0
-minor	ANY	1	1	0
-minority	NOUN	1	1	0
-minute	NOUN	1	1	1
-mirror	ANY	0	1	0
-miss	VERB	1	1	0
-missile	NOUN	1	0	0
-missing	ANY	1	0	0
-mission	ANY	0	1	0
-mist	ANY	0	0	1
-mistake	NOUN	1	1	0
-mix	VERB	1	1	0
-mixed	ANY	0	0	1
-mixture	ANY	0	1	0
-mob	NOUN	1	0	0
-mobile	ANY	0	1	0
-mode	ANY	0	1	0
-model	NOUN	1	1	0
-moderate	ANY	1	1	0
-modern	ANY	1	1	0
-modify	ANY	0	1	0
-module	ANY	0	1	0
-molecule	ANY	1	0	0
-mom	ANY	0	1	0
-moment	ANY	0	1	0
-monday	ANY	0	1	0
-money	NOUN	1	1	1
-monitor	ANY	0	1	0
-monkey	ANY	0	0	1
-month	NOUN	1	1	1
-monthly	ANY	0	1	0
-mood	ANY	0	1	0
-moon	NOUN	1	1	1
-moral	ANY	1	1	0
-more	ANY	1	1	1
-moreover	ANY	0	1	0
-morning	NOUN	1	1	1
-mortgage	ANY	0	1	0
-most	ANY	1	1	1
-mostly	ANY	0	1	0
-mother	NOUN	1	1	1
-motion	NOUN	1	1	1
-motivate	ANY	0	1	0
-motivation	ANY	0	1	0
-motor	ANY	0	1	0
-mount	ANY	0	1	0
-mountain	NOUN	1	1	1
-mourn	VERB	1	0	0
-mouse	ANY	0	1	0
-mouth	ANY	0	1	1
-move	VERB	1	1	1
-movement	NOUN	1	1	0
-movie	NOUN	1	1	0
-much	ANY	1	1	1
-multiple	ANY	0	1	0
-murder	NOUN|VERB	1	1	0
-muscle	ANY	0	1	1
-museum	ANY	0	1	0
-music	NOUN	1	1	1
-musical	ANY	0	1	0
-musician	ANY	0	1	0
-must	VERB	1	1	0
-mutual	ANY	0	1	0
-my	ANY	0	1	0
-myself	ANY	0	1	0
-mystery	NOUN	1	1	0
-nail	ANY	0	0	1
-name	NOUN|VERB	1	1	1
-narrative	ANY	0	1	0
-narrow	ANY	1	1	1
-nation	NOUN	1	1	1
-national	ANY	0	1	0
-native	NOUN	1	1	0
-natural	ANY	1	1	1
-naturally	ANY	0	1	0
-nature	NOUN	1	1	0
-navy	NOUN	1	0	0
-near	ANY	1	1	1
-nearby	ANY	0	1	0
-nearly	ANY	0	1	0
-necessarily	ANY	0	1	0
-necessary	ANY	1	1	1
-neck	ANY	0	1	1
-need	VERB	1	1	1
-needle	ANY	0	0	1
-negative	ANY	0	1	0
-neglect	ANY	0	1	0
-negotiate	VERB	1	1	0
-negotiation	ANY	0	1	0
-neighbor	ANY	0	1	0
-neighborhood	ANY	0	1	0
-neither	ANY	1	1	0
-nerve	ANY	1	1	1
-nervous	ANY	0	1	0
-net	ANY	0	1	1
-network	ANY	0	1	0
-neutral	ANY	1	0	0
-never	ANY	1	1	0
-nevertheless	ANY	0	1	0
-new	ANY	1	1	1
-newly	ANY	0	1	0
-news	NOUN	1	1	1
-newspaper	ANY	0	1	0
-next	ANY	1	1	0
-nice	ANY	1	1	0
-night	NOUN	1	1	1
-nine	ANY	0	1	0
-nineteen	ANY	0	1	0
-ninety	ANY	0	1	0
-no	ANY	1	1	1
-nobody	ANY	0	1	0
-noise	NOUN	1	1	1
-nominate	VERB	1	0	0
-none	ANY	0	1	0
-noon	NOUN	1	0	0
-nor	ANY	0	1	0
-normal	ANY	1	1	1
-normally	ANY	0	1	0
-north	NOUN	1	1	1
-northern	ANY	0	1	0
-nose	ANY	0	1	1
-not	ANY	1	1	1
-note	NOUN|VERB	1	1	1
-nothing	NOUN	1	1	0
-notice	ANY	0	1	0
-notion	ANY	0	1	0
-noun	ANY	1	1	0
-novel	ANY	0	1	0
-november	ANY	0	1	0
-now	ANY	1	1	1
-nowadays	ANY	0	1	0
-nowhere	ANY	1	1	0
-nuclear	ANY	1	1	0
-nucleic acid	ANY	1	0	0
-nucleus	ANY	1	0	0
-number	NOUN	1	1	1
-numerous	ANY	0	1	0
-nurse	ANY	0	1	0
-nut	ANY	0	0	1
-nutrient	ANY	1	0	0
-obey	VERB	1	0	0
-object	NOUN|VERB	1	1	0
-objective	ANY	0	1	0
-obligation	ANY	0	1	0
-observation	ANY	0	1	1
-observe	VERB	1	1	0
-obvious	ANY	0	1	0
-obviously	ANY	0	1	0
-occasion	ANY	0	1	0
-occasionally	ANY	0	1	0
-occupy	VERB	1	1	0
-occur	ANY	0	1	0
-ocean	NOUN	1	1	0
-october	ANY	0	1	0
-odd	ANY	0	1	0
-of	ADP	1	1	1
-off	ANY	1	1	1
-offense	ANY	0	1	0
-offensive	ANY	1	0	0
-offer	NOUN|VERB	1	1	1
-office	NOUN	1	1	1
-officer	NOUN	1	1	0
-official	ANY	1	1	0
-often	ANY	1	1	0
-oil	NOUN	1	1	1
-okay	ANY	0	1	0
-old	ANY	1	1	1
-on	ADP	1	1	1
-once	ANY	1	1	0
-one	ANY	0	1	0
-online	ANY	0	1	0
-only	ANY	1	1	1
-onto	ANY	0	1	0
-open	ANY	1	1	1
-opera	ANY	0	1	0
-operate	VERB	1	1	0
-operation	ANY	0	1	1
-operator	ANY	0	1	0
-opinion	NOUN	1	1	1
-opponent	ANY	0	1	0
-opportunity	ANY	0	1	0
-oppose	VERB	1	1	0
-opposite	ANY	1	1	1
-opposition	ANY	0	1	0
-oppress	VERB	1	0	0
-option	ANY	0	1	0
-or	CCONJ	1	1	1
-orange	ANY	0	1	1
-orbit	NOUN|VERB	1	0	0
-order	NOUN|VERB	1	1	1
-ordinary	ANY	0	1	0
-organ	ANY	1	0	0
-organic	ANY	0	1	0
-organism	ANY	1	0	0
-organization	ANY	0	1	1
-organize	VERB	1	1	0
-origin	ANY	0	1	0
-original	ANY	0	1	0
-originally	ANY	0	1	0
-ornament	ANY	0	0	1
-other	ANY	1	1	1
-otherwise	ANY	0	1	0
-ought	ANY	0	1	0
-our	ANY	1	1	0
-ours	ANY	0	1	0
-ourselves	ANY	0	1	0
-oust	VERB	1	0	0
-out	ANY	1	1	1
-outcome	ANY	0	1	0
-outline	ANY	0	1	0
-output	ANY	0	1	0
-outside	ANY	0	1	0
-oven	ANY	0	0	1
-over	CCONJ	1	1	1
-overall	ANY	0	1	0
-overcome	ANY	0	1	0
-overseas	ANY	0	1	0
-overthrow	VERB	1	0	0
-owe	VERB	1	1	0
-own	VERB	1	1	0
-owner	ANY	0	1	1
-ownership	ANY	0	1	0
-pace	ANY	0	1	0
-pack	ANY	0	1	0
-package	ANY	0	1	0
-page	ANY	0	1	1
-pain	NOUN	1	1	1
-paint	NOUN|VERB	1	1	1
-pair	ANY	0	1	0
-pale	ANY	0	1	0
-pan	NOUN	1	0	0
-panel	ANY	0	1	0
-panic	ANY	0	1	0
-paper	NOUN	1	1	1
-parachute	NOUN	1	0	0
-parade	NOUN	1	0	0
-paragraph	ANY	0	1	0
-parallel	ANY	0	1	1
-parcel	ANY	0	0	1
-pardon	VERB	1	0	0
-parent	NOUN	1	1	0
-park	ANY	0	1	0
-parliament	NOUN	1	0	0
-part	NOUN	1	1	1
-participant	ANY	0	1	0
-participate	ANY	0	1	0
-participation	ANY	0	1	0
-particle	ANY	1	0	0
-particular	ANY	0	1	0
-particularly	ANY	0	1	0
-partly	ANY	0	1	0
-partner	ANY	0	1	0
-partnership	ANY	0	1	0
-party	NOUN	1	1	0
-pass	VERB	1	1	0
-pass a bill	ANY	1	0	0
-passage	ANY	0	1	0
-passenger	NOUN	1	1	0
-passion	ANY	0	1	0
-passport	NOUN	1	0	0
-past	ANY	1	1	1
-paste	ANY	0	0	1
-path	NOUN	1	1	0
-patient	NOUN	1	1	0
-pattern	ANY	0	1	0
-pause	ANY	0	1	0
-pay	VERB	1	1	0
-payment	ANY	0	1	1
-peace	NOUN	1	1	1
-peak	ANY	0	1	0
-peer	ANY	0	1	0
-pen	ANY	0	1	1
-penalty	ANY	0	1	0
-pencil	ANY	0	0	1
-pension	ANY	0	1	0
-people	NOUN	1	1	0
-per	ANY	0	1	0
-perceive	ANY	0	1	0
-percent	NOUN	1	1	0
-percentage	ANY	0	1	0
-perception	ANY	0	1	0
-perfect	ANY	1	1	0
-perfectly	ANY	0	1	0
-perform	VERB	1	1	0
-performance	ANY	0	1	0
-perhaps	ANY	0	1	0
-period	NOUN	1	1	0
-permanent	ANY	1	1	0
-permission	ANY	0	1	0
-permit	VERB	1	1	0
-person	NOUN	1	1	1
-personal	ANY	0	1	0
-personality	ANY	0	1	0
-personally	ANY	0	1	0
-personnel	ANY	0	1	0
-perspective	ANY	0	1	0
-persuade	ANY	0	1	0
-phase	ANY	0	1	0
-phenomenon	ANY	0	1	0
-philosophy	ANY	0	1	0
-phone	ANY	0	1	0
-photo	ANY	0	1	0
-photograph	ANY	0	1	0
-phrase	ANY	0	1	0
-physical	ANY	1	1	1
-physics	NOUN	1	0	0
-piano	ANY	0	1	0
-pick	ANY	0	1	0
-picture	NOUN	1	1	1
-piece	NOUN	1	1	0
-pig	NOUN	1	1	1
-pile	ANY	0	1	0
-pilot	NOUN	1	1	0
-pin	ANY	0	0	1
-pink	ANY	0	1	0
-pipe	NOUN	1	1	1
-pitch	ANY	0	1	0
-place	NOUN|VERB	1	1	1
-plain	ANY	0	1	0
-plan	NOUN|VERB	1	1	0
-plane	ANY	0	1	1
-planet	NOUN	1	1	0
-plant	NOUN|VERB	1	1	1
-plastic	NOUN	1	1	0
-plate	ANY	0	1	1
-platform	ANY	0	1	0
-play	NOUN|VERB	1	1	1
-player	ANY	0	1	0
-pleasant	ANY	0	1	0
-please	VERB	1	1	1
-pleasure	ANY	0	1	1
-plenty	NOUN	1	1	0
-plot	NOUN|VERB	1	1	0
-plow	ANY	0	0	1
-plus	ANY	0	1	0
-pocket	ANY	0	1	1
-poem	NOUN	1	1	0
-poet	ANY	0	1	0
-poetry	ANY	0	1	0
-point	NOUN|VERB	1	1	1
-poison	NOUN	1	0	1
-police	NOUN	1	1	0
-policy	NOUN	1	1	0
-polish	ANY	0	0	1
-political	ANY	0	1	1
-politician	ANY	0	1	0
-politics	NOUN	1	1	0
-poll	ANY	0	1	0
-pollute	VERB	1	0	0
-pollution	ANY	0	1	0
-pool	ANY	0	1	0
-poor	ANY	1	1	1
-pop	ANY	0	1	0
-popular	ANY	1	1	0
-population	NOUN	1	1	0
-port	NOUN	1	1	0
-porter	ANY	0	0	1
-portion	ANY	0	1	0
-portrait	ANY	0	1	0
-pose	ANY	0	1	0
-position	NOUN	1	1	1
-positive	ANY	0	1	0
-possess	VERB	1	1	0
-possession	ANY	0	1	0
-possibility	ANY	0	1	0
-possible	ANY	1	1	1
-possibly	ANY	0	1	0
-post	ANY	0	1	0
-postpone	VERB	1	0	0
-pot	ANY	0	1	1
-potato	ANY	0	1	1
-potential	ANY	0	1	0
-potentially	ANY	0	1	0
-pound	ANY	0	1	0
-pour	VERB	1	1	0
-poverty	NOUN	1	1	0
-powder	ANY	0	0	1
-power	NOUN	1	1	1
-powerful	ANY	0	1	0
-practical	ANY	0	1	0
-practice	ANY	0	1	0
-praise	VERB	1	1	0
-pray	VERB	1	1	0
-precise	ANY	0	1	0
-precisely	ANY	0	1	0
-predict	ANY	0	1	0
-prefer	ANY	0	1	0
-preference	ANY	0	1	0
-pregnancy	ANY	0	1	0
-pregnant	ANY	1	1	0
-premise	ANY	0	1	0
-preparation	ANY	0	1	0
-prepare	ANY	0	1	0
-preposition	ANY	1	0	0
-presence	ANY	0	1	0
-present	ANY	1	1	1
-presentation	ANY	0	1	0
-preserve	ANY	0	1	0
-president	NOUN	1	1	0
-presidential	ANY	0	1	0
-press	NOUN|VERB	1	1	0
-pressure	NOUN	1	1	0
-presumably	ANY	0	1	0
-pretend	ANY	0	1	0
-pretty	ANY	0	1	0
-prevent	VERB	1	1	0
-previous	ANY	0	1	0
-previously	ANY	0	1	0
-price	NOUN	1	1	1
-pride	ANY	0	1	0
-primarily	ANY	0	1	0
-primary	ANY	0	1	0
-prime	ANY	0	1	0
-principal	ANY	0	1	0
-principle	ANY	0	1	0
-print	ANY	0	1	1
-printer	ANY	0	1	0
-prior	ANY	0	1	0
-priority	ANY	0	1	0
-prison	NOUN	1	1	1
-prisoner	ANY	0	1	0
-private	ANY	1	1	1
-privilege	ANY	0	1	0
-prize	NOUN	1	1	0
-pro	ANY	0	1	0
-probability	ANY	0	1	0
-probable	ANY	0	0	1
-probably	ANY	1	1	0
-problem	NOUN	1	1	0
-procedure	ANY	0	1	0
-proceed	ANY	0	1	0
-process	NOUN	1	1	1
-produce	VERB	1	1	1
-producer	ANY	0	1	0
-product	ANY	0	1	0
-production	ANY	0	1	0
-profession	NOUN	1	1	0
-professional	ANY	0	1	0
-professor	NOUN	1	1	0
-profile	ANY	0	1	0
-profit	NOUN	1	1	1
-program	NOUN	1	1	0
-progress	NOUN	1	1	0
-project	NOUN	1	1	0
-promise	ANY	0	1	0
-promote	ANY	0	1	0
-promotion	ANY	0	1	0
-prompt	ANY	0	1	0
-pronoun	ANY	1	0	0
-proof	ANY	0	1	0
-propaganda	NOUN	1	0	0
-proper	ANY	0	1	0
-properly	ANY	0	1	0
-property	NOUN	1	1	1
-proportion	ANY	0	1	0
-proposal	ANY	0	1	0
-propose	VERB	1	1	0
-prose	ANY	0	0	1
-prospect	ANY	0	1	0
-prostate	ANY	1	0	0
-protect	VERB	1	1	0
-protection	ANY	0	1	0
-protein	ANY	0	1	0
-proteins	ANY	1	0	0
-protest	VERB	1	1	1
-proud	ANY	0	1	0
-prove	VERB	1	1	0
-provide	VERB	1	1	0
-province	ANY	0	1	0
-provision	ANY	0	1	0
-psychological	ANY	0	1	0
-pub	ANY	0	1	0
-public	ANY	1	1	1
-publication	NOUN	1	1	0
-publish	VERB	1	0	0
-publisher	ANY	0	1	0
-pull	VERB	1	1	1
-pump	VERB	1	1	1
-punish	VERB	1	0	0
-punishment	ANY	0	0	1
-pupil	ANY	0	1	0
-purchase	NOUN|VERB	1	1	0
-pure	ANY	1	1	0
-purpose	NOUN	1	1	1
-pursue	ANY	0	1	0
-push	VERB	1	1	1
-put	VERB	1	1	1
-quadrillion	ANY	0	1	0
-qualification	ANY	0	1	0
-qualify	ANY	0	1	0
-quality	NOUN	1	1	1
-quantity	ANY	0	1	0
-quarter	ANY	0	1	0
-question	NOUN|VERB	1	1	1
-quick	ANY	1	1	1
-quickly	ANY	0	1	0
-quiet	ANY	1	1	1
-quietly	ANY	0	1	0
-quintillion	ANY	0	1	0
-quite	ANY	0	1	1
-quote	ANY	0	1	0
-race	NOUN|VERB	1	1	0
-racial	ANY	0	1	0
-radar	NOUN	1	0	0
-radiation	NOUN	1	0	0
-radical	ANY	0	1	0
-radio	NOUN	1	1	0
-raid	NOUN|VERB	1	0	0
-rail	ANY	0	1	1
-railroad	NOUN	1	0	0
-rain	NOUN	1	1	1
-raise	VERB	1	1	0
-random	ANY	0	1	0
-range	ANY	0	1	1
-rank	ANY	0	1	0
-rapid	ANY	0	1	0
-rapidly	ANY	0	1	0
-rare	ANY	1	1	0
-rarely	ANY	0	1	0
-rat	ANY	0	1	1
-rate	NOUN	1	1	1
-rather	ANY	0	1	0
-ratio	ANY	0	1	0
-raw	ANY	0	1	0
-ray	ANY	0	0	1
-reach	VERB	1	1	0
-react	VERB	1	1	0
-reaction	ANY	0	1	1
-read	VERB	1	1	0
-reader	ANY	0	1	0
-reading	ANY	0	0	1
-ready	ANY	1	1	1
-real	ANY	1	1	0
-realistic	ANY	1	0	0
-reality	ANY	0	1	0
-realize	ANY	0	1	0
-really	ANY	0	1	0
-rear	ANY	0	1	0
-reason	NOUN	1	1	1
-reasonable	ANY	1	1	0
-reasonably	ANY	0	1	0
-rebel	NOUN|VERB	1	0	0
-recall	ANY	0	1	0
-receipt	ANY	0	0	1
-receive	VERB	1	1	0
-recent	ANY	1	1	0
-recently	ANY	0	1	0
-recession	NOUN	1	0	0
-reckon	ANY	0	1	0
-recognition	ANY	0	1	0
-recognize	VERB	1	1	0
-recommend	ANY	0	1	0
-recommendation	ANY	0	1	0
-record	NOUN|VERB	1	1	1
-recover	VERB	1	1	0
-recovery	ANY	0	1	0
-recruit	ANY	0	1	0
-red	ANY	1	1	1
-reduce	VERB	1	1	0
-reduction	ANY	0	1	0
-refer	ANY	0	1	0
-reference	ANY	0	1	0
-reflect	ANY	0	1	0
-reflection	ANY	0	1	0
-reform	NOUN|VERB	1	1	0
-refugee	NOUN	1	1	0
-refuse	VERB	1	1	0
-regard	ANY	0	1	0
-regardless	ANY	0	1	0
-region	ANY	0	1	0
-regional	ANY	0	1	0
-register	ANY	0	1	0
-registration	ANY	0	1	0
-regret	NOUN	1	1	1
-regular	ANY	0	1	1
-regularly	ANY	0	1	0
-regulate	ANY	0	1	0
-regulation	ANY	0	1	0
-reject	VERB	1	1	0
-relate	ANY	0	1	0
-relation	ANY	0	1	1
-relations	NOUN	1	0	0
-relationship	ANY	0	1	0
-relative	ANY	0	1	0
-relatively	ANY	0	1	0
-relax	ANY	0	1	0
-release	VERB	1	1	0
-relevant	ANY	0	1	0
-reliable	ANY	0	1	0
-relief	ANY	0	1	0
-religion	NOUN	1	1	1
-religious	ANY	0	1	0
-rely	ANY	0	1	0
-remain	VERB	1	1	0
-remains	NOUN	1	0	0
-remark	ANY	0	1	0
-remarkable	ANY	0	1	0
-remember	VERB	1	1	0
-remind	ANY	0	1	0
-remote	ANY	0	1	0
-remove	VERB	1	1	0
-rent	ANY	0	1	0
-repair	NOUN	1	1	0
-repeat	VERB	1	1	0
-replace	ANY	0	1	0
-reply	ANY	0	1	0
-report	NOUN|VERB	1	1	0
-reporter	ANY	0	1	0
-represent	VERB	1	1	0
-representation	ANY	0	1	0
-representative	ANY	0	1	1
-repress	VERB	1	0	0
-reputation	ANY	0	1	0
-request	NOUN|VERB	1	1	1
-require	VERB	1	1	0
-requirement	ANY	0	1	0
-rescue	VERB	1	1	0
-research	NOUN	1	1	0
-researcher	ANY	0	1	0
-reserve	ANY	0	1	0
-resident	ANY	0	1	0
-resign	VERB	1	1	0
-resist	VERB	1	1	0
-resistance	ANY	0	1	0
-resolution	NOUN	1	1	0
-resolve	ANY	0	1	0
-resort	ANY	0	1	0
-resource	NOUN	1	1	0
-respect	ANY	0	1	1
-respectively	ANY	0	1	0
-respond	ANY	0	1	0
-response	ANY	0	1	0
-responsibility	ANY	0	1	0
-responsible	ANY	1	1	1
-rest	NOUN|VERB	1	1	1
-restaurant	ANY	0	1	0
-restore	ANY	0	1	0
-restrain	VERB	1	0	0
-restrict	VERB	1	1	0
-restriction	ANY	0	1	0
-result	NOUN|VERB	1	1	0
-retail	ANY	0	1	0
-retain	ANY	0	1	0
-retire	VERB	1	1	0
-retirement	ANY	0	1	0
-return	VERB	1	1	0
-reveal	ANY	0	1	0
-revenue	ANY	0	1	0
-reverse	ANY	0	1	0
-review	ANY	0	1	0
-revise	ANY	0	1	0
-revolt	VERB	1	0	0
-revolution	ANY	0	1	0
-reward	ANY	0	1	1
-rhythm	ANY	0	0	1
-rice	NOUN	1	1	1
-rich	ANY	1	1	0
-rid	ANY	0	1	0
-ride	VERB	1	1	0
-right	ANY	1	1	1
-ring	ANY	0	1	1
-riot	NOUN|VERB	1	0	0
-rise	VERB	1	1	0
-risk	NOUN	1	1	0
-rival	ANY	0	1	0
-river	NOUN	1	1	1
-road	NOUN	1	1	1
-rob	VERB	1	0	0
-robot	ANY	1	0	0
-rock	NOUN	1	1	0
-rocket	NOUN	1	0	0
-rod	ANY	0	0	1
-role	ANY	0	1	0
-roll	VERB	1	1	1
-romantic	ANY	0	1	0
-roof	ANY	0	1	1
-room	NOUN	1	1	1
-root	NOUN	1	1	1
-rope	NOUN	1	0	0
-rose	ANY	0	1	0
-rough	ANY	1	1	1
-roughly	ANY	0	1	0
-round	ANY	1	1	1
-route	ANY	0	1	0
-routine	ANY	0	1	0
-row	ANY	0	1	0
-royal	ANY	0	1	0
-rub	VERB	1	0	1
-rubber	NOUN	1	0	0
-ruin	VERB	1	1	0
-rule	NOUN|VERB	1	1	1
-run	VERB	1	1	1
-rural	ANY	0	1	0
-rush	ANY	0	1	0
-sabotage	VERB	1	0	0
-sacrifice	VERB	1	0	0
-sad	ANY	1	1	1
-safe	ANY	1	1	1
-safety	ANY	0	1	0
-sail	VERB	1	1	1
-sailor	NOUN	1	0	0
-sake	ANY	0	1	0
-salary	ANY	0	1	0
-sale	ANY	0	1	0
-salt	NOUN	1	1	1
-same	ANY	1	1	1
-sample	ANY	0	1	0
-sanction	ANY	0	1	0
-sand	NOUN	1	1	1
-satellite	NOUN	1	0	0
-satisfaction	ANY	0	1	0
-satisfy	VERB	1	1	0
-saturday	ANY	0	1	0
-save	VERB	1	1	0
-say	VERB	1	1	1
-scale	ANY	0	1	1
-scan	ANY	0	1	0
-scare	ANY	0	1	0
-scene	ANY	0	1	0
-schedule	ANY	0	1	0
-scheme	ANY	0	1	0
-scholar	ANY	0	1	0
-school	NOUN	1	1	1
-science	NOUN	1	1	1
-scientific	ANY	0	1	0
-scientist	ANY	0	1	0
-scissors	ANY	0	0	1
-scope	ANY	0	1	0
-score	ANY	0	1	0
-scream	ANY	0	1	0
-screen	ANY	0	1	0
-screw	ANY	0	0	1
-sea	NOUN	1	1	1
-seal	ANY	0	1	0
-search	VERB	1	1	0
-season	NOUN	1	1	0
-seat	NOUN	1	1	1
-second	ANY	1	1	1
-secondary	ANY	0	1	0
-secondly	ANY	0	1	0
-secret	ANY	1	1	1
-secretary	ANY	0	1	1
-section	ANY	0	1	0
-sector	ANY	0	1	0
-secure	ANY	0	1	0
-security	NOUN	1	1	0
-see	VERB	1	1	1
-seed	NOUN	1	1	1
-seek	VERB	1	1	0
-seem	VERB	1	1	1
-segment	ANY	0	1	0
-seize	VERB	1	0	0
-select	ANY	0	1	0
-selection	ANY	0	1	1
-self	NOUN	1	1	1
-sell	VERB	1	1	0
-senate	NOUN	1	0	0
-send	VERB	1	1	1
-senior	ANY	0	1	0
-sense	NOUN|VERB	1	1	1
-sensitive	ANY	0	1	0
-sentence	NOUN|VERB	1	1	0
-separate	ANY	1	1	1
-september	ANY	0	1	0
-sequence	ANY	0	1	0
-series	NOUN	1	1	0
-serious	ANY	1	1	1
-seriously	ANY	0	1	0
-servant	ANY	0	1	1
-serve	VERB	1	1	0
-server	ANY	0	1	0
-service	NOUN	1	1	0
-session	ANY	0	1	0
-set	VERB	1	1	0
-settle	VERB	1	1	0
-settlement	ANY	0	1	0
-seven	ANY	0	1	0
-seventeen	ANY	0	1	0
-seventy	ANY	0	1	0
-several	ANY	1	1	0
-severe	ANY	1	1	0
-sex	NOUN	1	1	1
-sexual	ANY	0	1	0
-shade	ANY	0	1	1
-shadow	ANY	0	1	0
-shake	VERB	1	1	1
-shall	ANY	0	1	0
-shame	ANY	0	0	1
-shape	NOUN|VERB	1	1	0
-share	NOUN|VERB	1	1	0
-shareholder	ANY	0	1	0
-sharp	ANY	1	1	1
-she	PRON	1	1	0
-sheep	NOUN	1	1	1
-sheet	ANY	0	1	0
-shelf	ANY	0	1	1
-shell	NOUN|VERB	1	1	0
-shelter	NOUN|VERB	1	1	0
-shift	ANY	0	1	0
-shine	VERB	1	1	0
-ship	NOUN|VERB	1	1	1
-shirt	ANY	0	1	1
-shock	NOUN|VERB	1	1	1
-shoe	NOUN	1	1	1
-shoot	VERB	1	1	0
-shop	ANY	0	1	0
-shore	ANY	0	1	0
-short	ANY	1	1	1
-shot	ANY	0	1	0
-should	VERB	1	1	0
-shoulder	ANY	0	1	0
-shout	VERB	1	1	0
-show	NOUN|VERB	1	1	0
-shower	ANY	0	1	0
-shrink	VERB	1	0	0
-shut	ANY	0	1	1
-sick	ANY	1	1	0
-sickness	NOUN	1	0	0
-side	NOUN	1	1	1
-sigh	ANY	0	1	0
-sight	ANY	0	1	0
-sign	NOUN|VERB	1	1	1
-signal	NOUN|VERB	1	1	0
-significance	ANY	0	1	0
-significant	ANY	0	1	0
-significantly	ANY	0	1	0
-silence	NOUN|VERB	1	1	0
-silent	ANY	0	1	0
-silk	ANY	0	0	1
-silly	ANY	0	1	0
-silver	NOUN	1	1	1
-similar	ANY	1	1	0
-similarly	ANY	0	1	0
-simple	ANY	1	1	1
-simply	ANY	0	1	0
-since	ADP	1	1	0
-sing	VERB	1	1	0
-singer	ANY	0	1	0
-single	ANY	1	1	0
-sink	VERB	1	1	0
-sir	ANY	0	1	0
-sister	NOUN	1	1	1
-sit	VERB	1	1	0
-site	ANY	0	1	0
-situate	ANY	0	1	0
-situation	NOUN	1	1	0
-six	ANY	0	1	0
-sixteen	ANY	0	1	0
-sixty	ANY	0	1	0
-size	NOUN	1	1	1
-skeleton	NOUN	1	0	0
-ski	ANY	0	1	0
-skill	NOUN	1	1	0
-skin	NOUN	1	1	1
-skirt	ANY	0	1	1
-sky	NOUN	1	1	1
-slave	NOUN	1	1	0
-sleep	VERB	1	1	1
-slice	ANY	0	1	0
-slide	VERB	1	1	0
-slight	ANY	0	1	0
-slightly	ANY	0	1	0
-slip	ANY	0	1	1
-slope	ANY	0	1	1
-slow	ANY	1	1	1
-slowly	ANY	0	1	0
-small	ANY	1	1	1
-smart	ANY	0	1	0
-smash	VERB	1	0	1
-smell	NOUN|VERB	1	1	1
-smile	ANY	0	1	1
-smoke	NOUN|VERB	1	1	1
-smooth	ANY	1	1	1
-snake	ANY	0	0	1
-snap	ANY	0	1	0
-sneeze	ANY	0	0	1
-snow	NOUN	1	1	1
-so	ANY	1	1	1
-soap	ANY	0	0	1
-social	ANY	1	1	0
-society	ANY	0	1	1
-sock	ANY	0	0	1
-soft	ANY	1	1	1
-software	ANY	0	1	0
-soil	NOUN	1	1	0
-solar	ANY	0	1	0
-soldier	NOUN	1	1	0
-solid	ANY	1	1	1
-solution	ANY	0	1	0
-solve	VERB	1	1	0
-some	ANY	1	1	1
-somebody	ANY	0	1	0
-somehow	ANY	0	1	0
-someone	ANY	0	1	0
-something	ANY	0	1	0
-sometimes	ANY	0	1	0
-somewhat	ANY	0	1	0
-somewhere	ANY	0	1	0
-son	NOUN	1	1	1
-song	ANY	0	1	1
-soon	ANY	1	1	0
-sorry	ANY	0	1	0
-sort	NOUN	1	1	1
-soul	ANY	0	1	0
-sound	NOUN	1	1	1
-soup	ANY	0	0	1
-source	ANY	0	1	0
-south	NOUN	1	1	1
-southern	ANY	0	1	0
-space	NOUN	1	1	1
-spade	ANY	0	0	1
-spare	ANY	0	1	0
-speak	VERB	1	1	0
-speaker	ANY	0	1	0
-special	ANY	1	1	1
-specialist	ANY	0	1	0
-specialize	ANY	0	1	0
-species	ANY	0	1	0
-specific	ANY	0	1	0
-specifically	ANY	0	1	0
-specify	ANY	0	1	0
-speech	NOUN	1	1	0
-speed	NOUN|VERB	1	1	0
-spell	ANY	0	1	0
-spend	VERB	1	1	0
-spill	VERB	1	0	0
-spin	ANY	0	1	0
-spirit	NOUN	1	1	0
-split	VERB	1	1	0
-sponge	ANY	0	0	1
-sponsor	ANY	0	1	0
-spoon	ANY	0	0	1
-sport	NOUN	1	1	0
-spot	ANY	0	1	0
-spread	VERB	1	1	0
-spring	NOUN	1	1	1
-spy	NOUN|VERB	1	0	0
-square	NOUN	1	1	1
-stab	VERB	1	0	0
-stability	ANY	0	1	0
-stable	ANY	0	1	0
-staff	ANY	0	1	0
-stage	ANY	0	1	1
-stain	ANY	0	1	0
-stair	ANY	0	1	0
-stake	ANY	0	1	0
-stamp	ANY	0	1	1
-stand	VERB	1	1	0
-standard	ANY	0	1	0
-star	NOUN	1	1	1
-stare	ANY	0	1	0
-start	VERB	1	1	1
-starve	VERB	1	0	0
-state	NOUN|VERB	1	1	0
-statement	ANY	0	1	1
-station	NOUN	1	1	1
-statistic	ANY	0	1	0
-statue	NOUN	1	0	0
-status	ANY	0	1	0
-stay	VERB	1	1	0
-steady	ANY	0	1	0
-steal	VERB	1	1	0
-steam	NOUN	1	0	1
-steel	NOUN	1	1	1
-stem	ANY	0	1	1
-step	NOUN|VERB	1	1	1
-stick	NOUN|VERB	1	1	1
-sticky	ANY	0	0	1
-stiff	ANY	0	0	1
-still	ANY	1	1	1
-stimulate	ANY	0	1	0
-stir	ANY	0	1	0
-stitch	ANY	0	0	1
-stock	ANY	0	1	0
-stocking	ANY	0	0	1
-stomach	ANY	1	1	1
-stone	NOUN	1	1	1
-stop	VERB	1	1	1
-storage	ANY	0	1	0
-store	NOUN|VERB	1	1	1
-storm	NOUN	1	1	0
-story	NOUN	1	1	1
-stove	NOUN	1	0	0
-straight	ANY	1	1	1
-strain	ANY	0	1	0
-strange	ANY	1	1	1
-stranger	ANY	0	1	0
-strategy	ANY	0	1	0
-stream	ANY	0	1	0
-street	NOUN	1	1	1
-strength	ANY	0	1	0
-strengthen	ANY	0	1	0
-stress	ANY	0	1	0
-stretch	VERB	1	1	1
-strict	ANY	0	1	0
-strike	VERB	1	1	0
-string	ANY	0	1	0
-strip	ANY	0	1	0
-stroke	ANY	0	1	0
-strong	ANY	1	1	1
-strongly	ANY	0	1	0
-structural	ANY	0	1	0
-structure	NOUN	1	1	1
-struggle	NOUN|VERB	1	1	0
-student	ANY	0	1	0
-studio	ANY	0	1	0
-study	VERB	1	1	0
-stuff	ANY	0	1	0
-stupid	ANY	1	1	0
-style	ANY	0	1	0
-subject	NOUN	1	1	0
-submarine	NOUN	1	0	0
-submit	ANY	0	1	0
-subsequent	ANY	0	1	0
-subsequently	ANY	0	1	0
-substance	NOUN	1	1	1
-substantial	ANY	0	1	0
-substitute	NOUN|VERB	1	1	0
-subversion	NOUN	1	0	0
-succeed	VERB	1	1	0
-success	ANY	0	1	0
-successful	ANY	0	1	0
-successfully	ANY	0	1	0
-such	ANY	1	1	1
-sudden	ANY	1	1	1
-suddenly	ANY	0	1	0
-suffer	VERB	1	1	0
-sufficient	ANY	0	1	0
-sugar	NOUN	1	1	1
-suggest	VERB	1	1	0
-suggestion	ANY	0	1	1
-suit	ANY	0	1	0
-suitable	ANY	0	1	0
-sum	ANY	0	1	0
-summarize	ANY	0	1	0
-summary	ANY	0	1	0
-summer	NOUN	1	1	1
-sun	NOUN	1	1	1
-sunday	ANY	0	1	0
-supervise	VERB	1	0	0
-supplement	ANY	0	1	0
-supplier	ANY	0	1	0
-supply	NOUN|VERB	1	1	0
-support	VERB	1	1	1
-supporter	ANY	0	1	0
-suppose	VERB	1	1	0
-suppress	VERB	1	0	0
-sure	ANY	1	1	0
-surely	ANY	0	1	0
-surface	NOUN	1	1	0
-surgery	ANY	0	1	0
-surplus	NOUN	1	0	0
-surprise	NOUN|VERB	1	1	1
-surprisingly	ANY	0	1	0
-surrender	VERB	1	0	0
-surround	VERB	1	1	0
-survey	ANY	0	1	0
-survival	ANY	0	1	0
-survive	VERB	1	1	0
-suspect	NOUN|VERB	1	1	0
-suspend	VERB	1	1	0
-sustain	ANY	0	1	0
-swallow	VERB	1	0	0
-swear	ANY	0	1	0
-swear in	VERB	1	0	0
-sweep	ANY	0	1	0
-sweet	ANY	1	1	1
-swim	VERB	1	1	1
-swing	ANY	0	1	0
-switch	ANY	0	1	0
-symbol	ANY	0	1	0
-sympathy	NOUN	1	0	0
-symptom	ANY	0	1	0
-system	NOUN	1	1	1
-table	ANY	0	1	1
-tackle	ANY	0	1	0
-tail	ANY	0	1	1
-take	VERB	1	1	1
-take steps	ANY	1	0	0
-tale	ANY	0	1	0
-talent	ANY	0	1	0
-talk	NOUN|VERB	1	1	1
-tall	ANY	1	1	1
-tank	NOUN	1	1	0
-tap	ANY	0	1	0
-tape	ANY	0	1	0
-target	NOUN	1	1	0
-task	ANY	0	1	0
-taste	VERB	1	1	1
-tax	NOUN	1	1	1
-taxi	ANY	0	1	0
-tea	NOUN	1	1	0
-teach	VERB	1	1	0
-teacher	ANY	0	1	0
-teaching	ANY	0	0	1
-team	NOUN	1	1	0
-tear	VERB	1	1	0
-tears	NOUN	1	0	0
-technical	ANY	1	1	0
-technique	ANY	0	1	0
-technology	NOUN	1	1	0
-teenager	ANY	0	1	0
-telephone	NOUN	1	1	0
-telescope	NOUN	1	0	0
-television	NOUN	1	1	0
-tell	VERB	1	1	0
-temperature	NOUN	1	1	0
-temporary	ANY	1	1	0
-ten	ANY	0	1	0
-tend	ANY	0	1	0
-tendency	ANY	0	1	1
-tender	ANY	0	1	0
-tennis	ANY	0	1	0
-tense	ANY	1	0	0
-tension	ANY	0	1	0
-tent	ANY	0	1	0
-term	NOUN	1	1	0
-terrible	ANY	1	1	0
-territory	NOUN	1	1	0
-terror	NOUN	1	0	0
-terrorist	NOUN	1	1	0
-test	NOUN|VERB	1	1	1
-text	ANY	0	1	0
-than	CCONJ	1	1	1
-thank	VERB	1	1	0
-that	ANY	1	1	1
-the	PRON	1	1	1
-theater	NOUN	1	1	0
-their	ANY	0	1	0
-theirs	ANY	0	1	0
-them	PRON	1	1	0
-theme	ANY	0	1	0
-themselves	ANY	0	1	0
-then	ANY	1	1	1
-theoretical	ANY	0	1	0
-theory	NOUN	1	1	1
-therapy	ANY	0	1	0
-there	ANY	1	1	1
-therefore	ANY	0	1	0
-these	PRON	1	0	0
-they	PRON	1	1	0
-thick	ANY	1	1	1
-thin	ANY	1	1	1
-thing	NOUN	1	1	1
-think	VERB	1	1	0
-third	ANY	1	0	0
-thirst	ANY	0	1	0
-thirteen	ANY	0	1	0
-thirty	ANY	0	1	0
-this	PRON	1	1	1
-though	ANY	0	1	1
-thought	ANY	0	0	1
-thousand	ANY	0	1	0
-thread	ANY	0	0	1
-threat	ANY	0	1	0
-threaten	VERB	1	1	0
-three	ANY	0	1	0
-throat	ANY	0	1	1
-through	ADP	1	1	1
-throughout	ANY	0	1	0
-throw	VERB	1	1	0
-thumb	ANY	0	0	1
-thunder	ANY	0	0	1
-thursday	ANY	0	1	0
-thus	ANY	0	1	0
-ticket	ANY	0	1	1
-tie	NOUN|VERB	1	1	0
-tight	ANY	0	1	1
-till	ANY	0	1	1
-time	NOUN	1	1	1
-tin	ANY	0	0	1
-tiny	ANY	0	1	0
-tip	ANY	0	1	0
-tire	ANY	0	1	0
-tired	ANY	1	0	0
-tissue	ANY	1	1	0
-title	ANY	0	1	0
-to	ADP	1	1	1
-today	NOUN	1	1	0
-toe	ANY	0	0	1
-together	ANY	1	1	1
-tomorrow	NOUN	1	1	1
-tone	ANY	0	1	0
-tongue	ANY	0	1	1
-tonight	NOUN	1	1	0
-too	ANY	1	1	0
-tool	NOUN	1	1	0
-tooth	ANY	0	1	1
-top	NOUN	1	1	1
-topic	ANY	0	1	0
-torture	NOUN|VERB	1	0	0
-total	NOUN	1	1	0
-totally	ANY	0	1	0
-touch	VERB	1	1	1
-tough	ANY	0	1	0
-tour	ANY	0	1	0
-tourism	ANY	0	1	0
-tourist	ANY	0	1	0
-tournament	ANY	0	1	0
-toward	ADP	1	1	0
-tower	ANY	0	1	0
-town	NOUN	1	1	1
-toy	ANY	0	1	0
-trace	ANY	0	1	0
-track	ANY	0	1	0
-trade	NOUN|VERB	1	1	1
-tradition	NOUN	1	1	0
-traditional	ANY	0	1	0
-traffic	NOUN	1	1	0
-tragic	ANY	1	0	0
-trail	ANY	0	1	0
-train	NOUN|VERB	1	1	1
-transfer	ANY	0	1	0
-transform	ANY	0	1	0
-transition	ANY	0	1	0
-translate	ANY	0	1	0
-transport	VERB	1	1	1
-transportation	NOUN	1	1	0
-trap	NOUN|VERB	1	1	0
-travel	VERB	1	1	0
-tray	ANY	0	0	1
-treason	NOUN	1	0	0
-treasure	NOUN	1	0	0
-treat	VERB	1	1	0
-treatment	NOUN	1	1	0
-treaty	NOUN	1	0	0
-tree	NOUN	1	1	1
-trend	ANY	0	1	0
-trial	NOUN	1	1	0
-tribe	NOUN	1	0	0
-trick	VERB	1	1	1
-trigger	ANY	0	1	0
-trillion	ANY	0	1	0
-trip	NOUN	1	1	0
-troop	ANY	0	1	0
-troops	NOUN	1	0	0
-trouble	NOUN	1	1	1
-trousers	ANY	0	0	1
-truce	NOUN	1	0	0
-truck	NOUN	1	1	0
-true	ANY	1	1	1
-truly	ANY	0	1	0
-trust	VERB	1	1	0
-truth	ANY	0	1	0
-try	VERB	1	1	0
-tube	NOUN	1	1	0
-tuesday	ANY	0	1	0
-tune	ANY	0	1	0
-turn	VERB	1	1	1
-twelve	ANY	0	1	0
-twenty	ANY	0	1	0
-twice	ANY	0	1	0
-twin	ANY	0	1	0
-twist	ANY	0	1	1
-two	ANY	0	1	0
-type	ANY	0	1	0
-typical	ANY	0	1	0
-typically	ANY	0	1	0
-ugly	ANY	0	1	0
-ultimately	ANY	0	1	0
-umbrella	ANY	0	0	1
-unable	ANY	0	1	0
-uncertainty	ANY	0	1	0
-uncle	ANY	0	1	0
-unclear	ANY	0	1	0
-under	ADP	1	1	1
-undergo	ANY	0	1	0
-underlie	ANY	0	1	0
-understand	VERB	1	1	0
-undertake	ANY	0	1	0
-unemployment	ANY	0	1	0
-unfortunately	ANY	0	1	0
-uniform	ANY	0	1	0
-union	ANY	0	1	0
-unique	ANY	0	1	0
-unit	ANY	0	1	1
-unite	VERB	1	1	0
-universal	ANY	0	1	0
-universe	NOUN	1	1	0
-university	NOUN	1	1	0
-unknown	ANY	0	1	0
-unless	CCONJ	1	1	0
-unlike	ANY	0	1	0
-unlikely	ANY	0	1	0
-until	CCONJ	1	1	0
-unusual	ANY	0	1	0
-up	ANY	1	1	1
-update	ANY	0	1	0
-upon	ANY	0	1	0
-upper	ANY	0	1	0
-upset	ANY	0	1	0
-urban	ANY	0	1	0
-urge	VERB	1	1	0
-urgent	ANY	1	0	0
-us	PRON	1	1	0
-use	VERB	1	1	1
-useful	ANY	0	1	0
-user	ANY	0	1	0
-usual	ANY	1	1	0
-usually	ANY	0	1	0
-uterus	ANY	1	0	0
-valley	NOUN	1	1	0
-valuable	ANY	0	1	0
-value	NOUN	1	1	1
-van	ANY	0	1	0
-variable	ANY	0	1	0
-variation	ANY	0	1	0
-variety	ANY	0	1	0
-various	ANY	0	1	0
-vary	ANY	0	1	0
-vast	ANY	0	1	0
-vegetable	NOUN	1	1	0
-vehicle	NOUN	1	1	0
-venture	ANY	0	1	0
-verb	ANY	1	1	0
-verse	ANY	0	0	1
-version	NOUN	1	1	0
-versus	ANY	0	1	0
-very	ANY	1	1	1
-vessel	ANY	0	1	1
-veteran	ANY	0	1	0
-veto	VERB	1	0	0
-via	ANY	0	1	0
-vice	ANY	0	1	0
-vicious	ANY	1	0	0
-victim	NOUN	1	1	0
-victory	NOUN	1	1	0
-video	ANY	0	1	0
-view	ANY	0	1	1
-village	NOUN	1	1	0
-violate	VERB	1	0	0
-violence	NOUN	1	1	0
-violent	ANY	0	1	1
-virtually	ANY	0	1	0
-virus	ANY	1	1	0
-visible	ANY	0	1	0
-vision	ANY	0	1	0
-visit	VERB	1	1	0
-visitor	ANY	0	1	0
-visual	ANY	0	1	0
-vital	ANY	0	1	0
-voice	NOUN	1	1	1
-volcano	NOUN	1	0	0
-volume	ANY	0	1	0
-voluntary	ANY	0	1	0
-volunteer	ANY	0	1	0
-vote	NOUN|VERB	1	1	0
-voter	ANY	0	1	0
-wage	ANY	0	1	0
-wages	NOUN	1	0	0
-wait	VERB	1	1	0
-waiting	ANY	0	0	1
-wake	ANY	0	1	0
-walk	VERB	1	1	1
-wall	NOUN	1	1	1
-wander	ANY	0	1	0
-want	VERB	1	1	0
-war	NOUN	1	1	1
-warm	ANY	1	1	1
-warn	VERB	1	1	0
-wash	VERB	1	1	1
-waste	NOUN|VERB	1	1	1
-watch	VERB	1	1	1
-water	NOUN	1	1	1
-wave	NOUN|VERB	1	1	1
-wax	ANY	0	0	1
-way	NOUN	1	1	1
-we	PRON	1	1	0
-weak	ANY	1	1	0
-weakness	ANY	0	1	0
-wealth	NOUN	1	1	0
-wealthy	ANY	0	1	0
-weapon	NOUN	1	1	0
-wear	VERB	1	1	0
-weather	NOUN	1	1	1
-web	ANY	0	1	0
-website	ANY	0	1	0
-wed	ANY	0	1	0
-wednesday	ANY	0	1	0
-week	NOUN	1	1	1
-weekend	ANY	0	1	0
-weekly	ANY	0	1	0
-weigh	VERB	1	1	0
-weight	ANY	0	1	1
-weird	ANY	0	1	0
-welcome	VERB	1	1	0
-welfare	ANY	0	1	0
-well	ANY	1	1	1
-west	NOUN	1	1	1
-western	ANY	0	1	0
-wet	ANY	1	1	1
-what	ANY	1	1	0
-whatever	ANY	0	1	0
-wheat	NOUN	1	0	0
-wheel	NOUN	1	1	1
-when	ANY	1	1	1
-whenever	ANY	0	1	0
-where	CCONJ	1	1	1
-whereas	ANY	0	1	0
-wherever	ANY	0	1	0
-whether	ANY	0	1	0
-which	PRON	1	1	0
-while	CCONJ|NOUN	1	1	1
-whilst	ANY	0	1	0
-whip	ANY	0	0	1
-whisper	ANY	0	1	0
-whistle	ANY	0	0	1
-white	ANY	1	1	1
-who	PRON	1	1	1
-whole	ANY	1	1	0
-whom	ANY	0	1	0
-whose	ANY	0	1	0
-why	ANY	1	1	1
-wide	ANY	1	1	1
-widely	ANY	0	1	0
-wife	NOUN	1	1	0
-wild	ANY	1	1	0
-will	VERB	1	1	1
-willing	ANY	1	0	0
-win	VERB	1	1	0
-wind	NOUN	1	1	1
-window	NOUN	1	1	1
-wine	ANY	0	1	1
-wing	ANY	0	1	1
-winner	ANY	0	1	0
-winter	NOUN	1	1	1
-wipe	ANY	0	1	0
-wire	NOUN	1	1	1
-wise	ANY	1	1	1
-wish	VERB	1	1	0
-with	ADP	1	1	1
-withdraw	VERB	1	1	0
-within	ANY	0	1	0
-without	ADP	1	1	0
-witness	ANY	0	1	0
-woman	NOUN	1	1	1
-wonder	NOUN|VERB	1	1	0
-wonderful	ANY	1	1	0
-wood	NOUN	1	1	1
-wooden	ANY	0	1	0
-wool	ANY	0	0	1
-word	NOUN	1	1	1
-work	NOUN|VERB	1	1	1
-worker	ANY	0	1	0
-world	NOUN	1	1	0
-worm	ANY	0	0	1
-worry	VERB	1	1	0
-worse	ANY	1	0	0
-worth	NOUN	1	1	0
-would	ANY	0	1	0
-wound	NOUN|VERB	1	1	1
-wrap	ANY	0	1	0
-wreck	NOUN|VERB	1	0	0
-wreckage	NOUN	1	0	0
-write	VERB	1	1	0
-writer	ANY	0	1	0
-writing	ANY	0	0	1
-wrong	ANY	1	1	1
-x-rays	ANY	1	0	0
-yard	ANY	0	1	0
-yeah	ANY	0	1	0
-year	NOUN	1	1	1
-yellow	ANY	1	1	1
-yes	ANY	1	1	1
-yesterday	NOUN	1	1	1
-yet	ANY	1	1	0
-yield	ANY	0	1	0
-you	PRON	1	1	1
-young	ANY	1	1	1
-your	ANY	0	1	0
-yours	ANY	0	1	0
-yourself	ANY	0	1	0
-youth	ANY	0	1	0
-zero	NOUN	1	0	0
-zone	ANY	0	1	0
-zoo	NOUN	1	0	0
+lemma	pos	in_tier1	in_tier2
+a	DET	1	0
+abandon	VERB	1	0
+abdominal	ADJ	0	1
+ability	NOUN	1	0
+able	ADJ	1	0
+abnormal	ADJ	0	1
+aboriginal	ADJ	0	1
+about	ADP|ADV	1	0
+above	ADJ|ADP|ADV	1	0
+abroad	ADV	0	1
+absence	NOUN	1	0
+absent	ADJ	0	1
+absolute	ADJ	1	0
+absolutely	ADV	1	0
+absorb	VERB	1	0
+absorption	NOUN	0	1
+abstract	ADJ|NOUN	1	0
+abundance	NOUN	0	1
+abundant	ADJ	0	1
+abuse	NOUN|VERB	1	0
+academic	ADJ|NOUN	1	0
+accelerate	VERB	1	0
+acceleration	NOUN	0	1
+accent	NOUN	0	1
+accept	VERB	1	0
+acceptable	ADJ	1	0
+acceptance	NOUN	0	1
+access	NOUN|VERB	1	0
+accessible	ADJ	1	0
+accessory	NOUN	0	1
+accident	NOUN	1	0
+accidentally	ADV	0	1
+accommodate	VERB	1	0
+accommodation	NOUN	0	1
+accompany	VERB	1	0
+accomplish	VERB	1	0
+accord	VERB	1	0
+accordance	NOUN	0	1
+accordingly	ADV	1	0
+account	NOUN|VERB	1	0
+accounting	NOUN	0	1
+accumulate	VERB	1	0
+accumulation	NOUN	0	1
+accuracy	NOUN	1	0
+accurate	ADJ	1	0
+accurately	ADV	1	0
+accuse	VERB	1	0
+achieve	VERB	1	0
+achievement	NOUN	1	0
+acid	NOUN	1	0
+acidic	ADJ	0	1
+acknowledge	VERB	1	0
+acoustic	ADJ|NOUN	0	1
+acquire	VERB	1	0
+acquisition	NOUN	0	1
+acre	NOUN	1	0
+across	ADP	1	0
+act	NOUN|VERB	1	0
+action	NOUN	1	0
+activate	VERB	1	0
+activation	NOUN	0	1
+active	ADJ	1	0
+actively	ADV	1	0
+activist	NOUN	0	1
+activity	NOUN	1	0
+actor	NOUN	1	0
+actual	ADJ	1	0
+actually	ADV	1	0
+acute	ADJ	0	1
+ad	NOUN	0	1
+adapt	VERB	1	0
+adaptation	NOUN	0	1
+add	VERB	1	0
+addiction	NOUN	0	1
+addition	NOUN	1	0
+additional	ADJ	1	0
+additionally	ADV	1	0
+additive	NOUN	0	1
+address	NOUN|VERB	1	0
+adequate	ADJ	1	0
+adequately	ADV	0	1
+adhere	VERB	0	1
+adhesive	ADJ|NOUN	0	1
+adjacent	ADJ	1	0
+adjective	ADJ|NOUN	0	1
+adjust	VERB	1	0
+adjustment	NOUN	1	0
+administer	VERB	0	1
+administration	NOUN	1	0
+administrative	ADJ	1	0
+administrator	NOUN	0	1
+admission	NOUN	0	1
+admit	VERB	1	0
+adolescent	ADJ|NOUN	0	1
+adopt	VERB	1	0
+adoption	NOUN	0	1
+adult	NOUN	1	0
+advance	NOUN|VERB	1	0
+advanced	ADJ	1	0
+advancement	NOUN	0	1
+advantage	NOUN	1	0
+adventure	NOUN	0	1
+adverse	ADJ	0	1
+advertise	VERB	0	1
+advertisement	NOUN	0	1
+advertising	NOUN	0	1
+advice	NOUN	1	0
+advisable	ADJ	0	1
+advise	VERB	1	0
+advocate	NOUN|VERB	1	0
+aerial	ADJ|NOUN	0	1
+aerobic	ADJ	0	1
+aesthetic	ADJ|NOUN	0	1
+affair	NOUN	1	0
+affect	VERB	1	0
+affected	ADJ	0	1
+affiliate	NOUN|VERB	0	1
+afford	VERB	1	0
+affordable	ADJ	0	1
+afraid	ADJ	1	0
+african	ADJ	1	0
+after	ADP	1	0
+afternoon	NOUN	1	0
+afterwards	ADV	1	0
+again	ADV	1	0
+against	ADP	1	0
+age	NOUN|VERB	1	0
+aged	ADJ	0	1
+agency	NOUN	1	0
+agenda	NOUN	0	1
+agent	NOUN	1	0
+aggregate	ADJ|NOUN|VERB	0	1
+aggression	NOUN	0	1
+aggressive	ADJ	1	0
+aging	NOUN	0	1
+ago	ADV	1	0
+agree	VERB	1	0
+agreement	NOUN	1	0
+agricultural	ADJ	1	0
+agriculture	NOUN	1	0
+ahead	ADV	1	0
+aid	NOUN|VERB	1	0
+aim	NOUN|VERB	1	0
+air	NOUN	1	0
+aircraft	NOUN	1	0
+airline	NOUN	0	1
+airplane	NOUN	0	1
+airport	NOUN	1	0
+alarm	NOUN	0	1
+albeit	ADV|SCONJ	0	1
+album	NOUN	0	1
+alcohol	NOUN	1	0
+alcoholic	ADJ|NOUN	0	1
+alert	ADJ|NOUN|VERB	1	0
+algae	NOUN	0	1
+algorithm	NOUN	1	0
+alien	ADJ|NOUN	0	1
+align	VERB	1	0
+alignment	NOUN	0	1
+alike	ADV	0	1
+alive	ADJ	1	0
+all	ADV|DET	1	0
+allergic	ADJ	0	1
+allergy	NOUN	0	1
+alleviate	VERB	0	1
+alliance	NOUN	0	1
+allocate	VERB	0	1
+allocation	NOUN	0	1
+allow	VERB	1	0
+ally	NOUN|VERB	0	1
+almost	ADV	1	0
+alone	ADJ|ADV	1	0
+along	ADP	1	0
+alongside	ADP	1	0
+alpha	ADJ|NOUN	0	1
+alphabet	NOUN	0	1
+already	ADV	1	0
+also	ADV	1	0
+alter	VERB	1	0
+alternate	ADJ|VERB	1	0
+alternative	ADJ|NOUN	1	0
+alternatively	ADV	1	0
+although	SCONJ	1	0
+altitude	NOUN	1	0
+altogether	ADV	0	1
+aluminum	NOUN	0	1
+always	ADV	1	0
+amateur	ADJ|NOUN	0	1
+amazing	ADJ	1	0
+ambient	ADJ	0	1
+amend	VERB	0	1
+amendment	NOUN	0	1
+american	ADJ	1	0
+amino	ADJ|NOUN	1	0
+among	ADP	1	0
+amongst	ADP	1	0
+amount	NOUN	1	0
+an	DET	1	0
+analyse	VERB	0	1
+analysis	NOUN	1	0
+analyze	VERB	1	0
+ancestor	NOUN	0	1
+anchor	NOUN|VERB	0	1
+ancient	ADJ	1	0
+and	CCONJ	1	0
+angel	NOUN	0	1
+anger	NOUN|VERB	0	1
+angle	NOUN	1	0
+angry	ADJ	0	1
+animal	NOUN	1	0
+animation	NOUN	0	1
+anniversary	NOUN	0	1
+announce	VERB	1	0
+announcement	NOUN	0	1
+annoying	ADJ	0	1
+annual	ADJ	1	0
+annually	ADV	0	1
+anonymous	ADJ	0	1
+another	DET	1	0
+answer	NOUN|VERB	1	0
+ant	ADJ|NOUN	0	1
+antenna	NOUN	0	1
+anti	ADJ	1	0
+antibiotic	ADJ|NOUN	0	1
+antibody	NOUN	0	1
+anticipate	VERB	0	1
+antioxidant	ADJ|NOUN	0	1
+anxiety	NOUN	1	0
+anxious	ADJ	0	1
+any	DET	1	0
+anybody	PRON	0	1
+anymore	ADV	1	0
+anyone	PRON	1	0
+anything	PRON	1	0
+anytime	ADV	0	1
+anyway	ADV	1	0
+anywhere	ADV	1	0
+apart	ADV	1	0
+apartment	NOUN	1	0
+app	NOUN	1	0
+apparent	ADJ	1	0
+apparently	ADV	1	0
+appeal	NOUN|VERB	1	0
+appear	VERB	1	0
+appearance	NOUN	1	0
+apple	NOUN	1	0
+appliance	NOUN	0	1
+applicable	ADJ	1	0
+applicant	NOUN	0	1
+application	NOUN	1	0
+apply	VERB	1	0
+appoint	VERB	1	0
+appointment	NOUN	1	0
+appreciate	VERB	1	0
+appreciation	NOUN	0	1
+approach	NOUN|VERB	1	0
+appropriate	ADJ	1	0
+appropriately	ADV	0	1
+approval	NOUN	1	0
+approve	VERB	1	0
+approximate	ADJ|VERB	0	1
+approximately	ADV	1	0
+aquatic	ADJ	0	1
+arab	ADJ	0	1
+arbitrary	ADJ	0	1
+arc	NOUN|VERB	0	1
+arch	ADJ|NOUN|VERB	0	1
+archaeological	ADJ	0	1
+architect	NOUN	0	1
+architectural	ADJ	0	1
+architecture	NOUN	1	0
+archive	NOUN|VERB	0	1
+area	NOUN	1	0
+arguably	ADV	0	1
+argue	VERB	1	0
+argument	NOUN	1	0
+arise	VERB	1	0
+arm	NOUN	1	0
+armed	ADJ	0	1
+army	NOUN	1	0
+around	ADP|ADV	1	0
+arrange	VERB	1	0
+arrangement	NOUN	1	0
+array	NOUN	1	0
+arrest	NOUN|VERB	1	0
+arrival	NOUN	1	0
+arrive	VERB	1	0
+arrow	NOUN	0	1
+art	NOUN	1	0
+artery	NOUN	0	1
+article	NOUN	1	0
+artifact	NOUN	0	1
+artificial	ADJ	1	0
+artist	NOUN	1	0
+artistic	ADJ	0	1
+artwork	NOUN	0	1
+as	ADP|ADV	1	0
+ash	NOUN	0	1
+asian	ADJ	1	0
+aside	ADV	1	0
+ask	VERB	1	0
+asleep	ADJ	0	1
+aspect	NOUN	1	0
+assault	NOUN|VERB	0	1
+assemble	VERB	1	0
+assembly	NOUN	1	0
+assert	VERB	0	1
+assess	VERB	1	0
+assessment	NOUN	1	0
+asset	NOUN	1	0
+assign	VERB	1	0
+assignment	NOUN	1	0
+assist	NOUN|VERB	1	0
+assistance	NOUN	1	0
+assistant	ADJ|NOUN	1	0
+associate	VERB	1	0
+associated	ADJ	0	1
+association	NOUN	1	0
+assume	VERB	1	0
+assumption	NOUN	1	0
+assure	VERB	0	1
+asthma	NOUN	0	1
+at	ADP	1	0
+athlete	NOUN	1	0
+athletic	ADJ|NOUN	0	1
+atmosphere	NOUN	1	0
+atmospheric	ADJ	0	1
+atom	NOUN	1	0
+atomic	ADJ	0	1
+attach	VERB	1	0
+attachment	NOUN	0	1
+attack	NOUN|VERB	1	0
+attain	VERB	0	1
+attempt	NOUN|VERB	1	0
+attend	VERB	1	0
+attendance	NOUN	0	1
+attention	NOUN	1	0
+attitude	NOUN	1	0
+attorney	NOUN	0	1
+attract	VERB	1	0
+attraction	NOUN	0	1
+attractive	ADJ	1	0
+attribute	NOUN|VERB	1	0
+audience	NOUN	1	0
+audio	ADJ|NOUN	1	0
+australian	ADJ	1	0
+authentic	ADJ	0	1
+author	NOUN	1	0
+authority	NOUN	1	0
+authorize	VERB	0	1
+autism	NOUN	0	1
+auto	NOUN	0	1
+automate	VERB	0	1
+automatic	ADJ	1	0
+automatically	ADV	1	0
+automobile	NOUN	0	1
+autonomous	ADJ	0	1
+autonomy	NOUN	0	1
+autumn	NOUN	0	1
+availability	NOUN	1	0
+available	ADJ	1	0
+average	ADJ|NOUN	1	0
+avoid	VERB	1	0
+await	VERB	0	1
+award	NOUN|VERB	1	0
+aware	ADJ	1	0
+awareness	NOUN	1	0
+away	ADV	1	0
+awkward	ADJ	0	1
+axis	NOUN	1	0
+baby	NOUN	1	0
+back	ADV|NOUN	1	0
+background	NOUN	1	0
+backup	ADJ|NOUN	0	1
+backwards	ADV	0	1
+bacteria	NOUN	1	0
+bacterial	ADJ	0	1
+bad	ADJ	1	0
+badly	ADV	0	1
+bag	NOUN	1	0
+bake	VERB	0	1
+baking	NOUN	0	1
+balance	NOUN|VERB	1	0
+balanced	ADJ	1	0
+ball	NOUN	1	0
+balloon	NOUN	0	1
+ban	NOUN|VERB	1	0
+banana	NOUN	0	1
+band	NOUN	1	0
+bank	NOUN	1	0
+banking	NOUN	0	1
+bar	NOUN	1	0
+bare	ADJ	0	1
+barely	ADV	0	1
+bark	NOUN|VERB	0	1
+barrel	NOUN	0	1
+barrier	NOUN	1	0
+base	NOUN|VERB	1	0
+baseball	NOUN	0	1
+basement	NOUN	0	1
+basic	ADJ	1	0
+basically	ADV	1	0
+basin	NOUN	0	1
+basis	NOUN	1	0
+basket	NOUN	0	1
+basketball	NOUN	0	1
+bass	NOUN	0	1
+bat	NOUN	0	1
+batch	ADJ|NOUN	0	1
+bath	NOUN	0	1
+bathroom	NOUN	0	1
+battery	NOUN	1	0
+battle	NOUN	1	0
+bay	NOUN	0	1
+be	VERB	1	0
+beach	NOUN	1	0
+bead	NOUN	0	1
+beam	NOUN	1	0
+bean	NOUN	1	0
+bear	NOUN|VERB	1	0
+bearing	NOUN	0	1
+beat	NOUN|VERB	1	0
+beautiful	ADJ	1	0
+beauty	NOUN	1	0
+because	SCONJ	1	0
+become	VERB	1	0
+bed	NOUN	1	0
+bedroom	NOUN	0	1
+bee	NOUN	1	0
+beef	NOUN	0	1
+beer	NOUN	1	0
+beetle	NOUN	0	1
+before	ADP|ADV	1	0
+begin	VERB	1	0
+beginner	ADJ|NOUN	0	1
+beginning	NOUN	1	0
+behalf	NOUN	0	1
+behave	VERB	1	0
+behavior	NOUN	1	0
+behavioral	ADJ	0	1
+behaviour	NOUN	1	0
+behind	ADP|ADV	1	0
+being	NOUN	1	0
+belief	NOUN	1	0
+believe	VERB	1	0
+bell	NOUN	0	1
+belly	NOUN	0	1
+belong	VERB	1	0
+below	ADP|ADV	1	0
+belt	NOUN	1	0
+bench	NOUN	0	1
+bend	NOUN|VERB	1	0
+beneath	ADP	0	1
+beneficial	ADJ	1	0
+benefit	NOUN|VERB	1	0
+bent	ADJ|NOUN	0	1
+berry	NOUN	0	1
+beside	ADP	0	1
+besides	ADV|SCONJ	1	0
+best	ADJ|ADV	1	0
+bet	NOUN|VERB	0	1
+beta	ADJ|NOUN	0	1
+better	ADJ|ADV|VERB	1	0
+between	ADP	1	0
+beverage	NOUN	0	1
+beyond	ADP	1	0
+bias	NOUN	1	0
+bicycle	NOUN	1	0
+bid	NOUN|VERB	0	1
+big	ADJ	1	0
+bike	NOUN	1	0
+bill	NOUN	1	0
+bin	NOUN	0	1
+binary	ADJ|NOUN	0	1
+bind	VERB	1	0
+binding	ADJ|NOUN	0	1
+biodiversity	NOUN	0	1
+biological	ADJ	1	0
+biology	NOUN	0	1
+bird	NOUN	1	0
+birth	NOUN	1	0
+birthday	NOUN	0	1
+bishop	NOUN	0	1
+bit	NOUN	1	0
+bite	NOUN|VERB	1	0
+bitter	ADJ	0	1
+black	ADJ	1	0
+blade	NOUN	1	0
+blame	NOUN|VERB	1	0
+blank	ADJ|NOUN	0	1
+blanket	NOUN	0	1
+blast	NOUN|VERB	0	1
+bleed	NOUN|VERB	0	1
+blend	NOUN|VERB	1	0
+blind	ADJ|NOUN|VERB	1	0
+block	NOUN|VERB	1	0
+blog	NOUN	1	0
+blood	NOUN	1	0
+bloom	NOUN|VERB	0	1
+blow	NOUN|VERB	1	0
+blue	ADJ|NOUN	1	0
+board	NOUN|VERB	1	0
+boast	VERB	0	1
+boat	NOUN	1	0
+body	NOUN	1	0
+boil	NOUN|VERB	1	0
+bold	ADJ	0	1
+bolt	NOUN	0	1
+bomb	NOUN|VERB	1	0
+bond	NOUN|VERB	1	0
+bonding	NOUN	0	1
+bone	NOUN	1	0
+bonus	NOUN	0	1
+book	NOUN|VERB	1	0
+boom	NOUN|VERB	0	1
+boost	NOUN|VERB	1	0
+boot	NOUN|VERB	0	1
+border	NOUN	1	0
+boring	ADJ	0	1
+borrow	VERB	1	0
+boss	NOUN	0	1
+both	CCONJ|DET	1	0
+bother	VERB	1	0
+bottle	NOUN	1	0
+bottom	ADJ|NOUN	1	0
+bounce	VERB	0	1
+bound	NOUN|VERB	0	1
+boundary	NOUN	1	0
+bow	NOUN|VERB	0	1
+bowl	NOUN	1	0
+box	NOUN	1	0
+boy	NOUN	1	0
+brace	NOUN|VERB	0	1
+bracket	NOUN	0	1
+brain	NOUN	1	0
+brake	NOUN	1	0
+branch	NOUN	1	0
+brand	NOUN	1	0
+breach	NOUN|VERB	0	1
+bread	NOUN	1	0
+break	NOUN|VERB	1	0
+breakdown	NOUN	0	1
+breaker	NOUN	0	1
+breakfast	NOUN	0	1
+breast	NOUN	1	0
+breath	NOUN	1	0
+breathe	VERB	0	1
+breathing	NOUN	0	1
+breed	NOUN|VERB	1	0
+breeding	NOUN	0	1
+brick	NOUN	1	0
+bridge	NOUN	1	0
+brief	ADJ|NOUN	1	0
+briefly	ADV	0	1
+bright	ADJ	1	0
+brilliant	ADJ	0	1
+bring	VERB	1	0
+british	ADJ	1	0
+broad	ADJ	1	0
+broadcast	NOUN|VERB	0	1
+broadly	ADV	0	1
+broken	ADJ	0	1
+bronze	NOUN	0	1
+brother	NOUN	1	0
+brown	ADJ	1	0
+browse	VERB	0	1
+browser	NOUN	0	1
+brush	NOUN|VERB	1	0
+bubble	NOUN|VERB	1	0
+bucket	NOUN	0	1
+bud	NOUN|VERB	0	1
+budget	NOUN	1	0
+buffer	NOUN|VERB	0	1
+bug	NOUN	1	0
+build	VERB	1	0
+builder	NOUN	0	1
+building	NOUN	1	0
+bulb	NOUN	1	0
+bulk	ADJ|NOUN	1	0
+bullet	NOUN	0	1
+bully	NOUN|VERB	0	1
+bullying	NOUN	0	1
+bump	NOUN|VERB	0	1
+bunch	NOUN	0	1
+bundle	NOUN|VERB	0	1
+burden	NOUN	1	0
+burial	NOUN	0	1
+burn	NOUN|VERB	1	0
+burst	NOUN|VERB	0	1
+bury	VERB	1	0
+bus	NOUN	1	0
+business	NOUN	1	0
+busy	ADJ	1	0
+but	CCONJ	1	0
+butter	NOUN	0	1
+butterfly	NOUN	0	1
+button	NOUN	1	0
+buy	VERB	1	0
+buyer	NOUN	0	1
+by	ADP	1	0
+bypass	NOUN|VERB	0	1
+cabin	NOUN	0	1
+cabinet	NOUN	0	1
+cable	NOUN	1	0
+cage	NOUN	0	1
+cake	NOUN	0	1
+calcium	NOUN	1	0
+calculate	VERB	1	0
+calculation	NOUN	1	0
+calculator	NOUN	0	1
+calendar	NOUN	0	1
+call	NOUN|VERB	1	0
+calm	ADJ|VERB	1	0
+calorie	NOUN	1	0
+camera	NOUN	1	0
+camp	NOUN	1	0
+campaign	NOUN	1	0
+campus	NOUN	1	0
+can	VERB	1	0
+canadian	ADJ	1	0
+canal	NOUN	0	1
+cancel	VERB	1	0
+cancer	NOUN	1	0
+candidate	NOUN	1	0
+candle	NOUN	0	1
+candy	NOUN	0	1
+canvas	NOUN	0	1
+cap	NOUN|VERB	1	0
+capability	NOUN	1	0
+capable	ADJ	1	0
+capacitor	NOUN	0	1
+capacity	NOUN	1	0
+capital	NOUN	1	0
+capitalist	ADJ|NOUN	0	1
+captain	NOUN	0	1
+capture	NOUN|VERB	1	0
+car	NOUN	1	0
+carb	ADJ|NOUN	0	1
+carbohydrate	NOUN	0	1
+carbon	NOUN	1	0
+card	NOUN	1	0
+cardiac	ADJ	0	1
+cardiovascular	ADJ	0	1
+care	NOUN|VERB	1	0
+career	NOUN	1	0
+careful	ADJ	1	0
+carefully	ADV	1	0
+cargo	NOUN	0	1
+carpet	NOUN	0	1
+carrier	NOUN	1	0
+carrot	NOUN	0	1
+carry	VERB	1	0
+carve	VERB	0	1
+case	NOUN	1	0
+cash	NOUN	1	0
+cast	NOUN|VERB	1	0
+castle	NOUN	0	1
+casual	ADJ	0	1
+cat	NOUN	1	0
+catalog	NOUN|VERB	0	1
+catch	VERB	1	0
+category	NOUN	1	0
+cater	VERB	0	1
+catholic	ADJ	0	1
+cattle	NOUN	0	1
+cause	NOUN|VERB	1	0
+caution	NOUN|VERB	1	0
+cautious	ADJ	0	1
+cave	NOUN	1	0
+cavity	NOUN	0	1
+cease	VERB	0	1
+ceiling	NOUN	1	0
+celebrate	VERB	1	0
+celebration	NOUN	0	1
+cell	NOUN	1	0
+cellular	ADJ	0	1
+cement	NOUN|VERB	0	1
+cemetery	NOUN	0	1
+census	NOUN	0	1
+cent	NOUN	1	0
+center	NOUN|VERB	1	0
+central	ADJ	1	0
+centre	NOUN	1	0
+century	NOUN	1	0
+ceramic	ADJ|NOUN	0	1
+ceremony	NOUN	0	1
+certain	ADJ	1	0
+certainly	ADV	1	0
+certificate	NOUN	1	0
+certification	NOUN	0	1
+certify	VERB	0	1
+chain	NOUN	1	0
+chair	NOUN	1	0
+challenge	NOUN|VERB	1	0
+challenging	ADJ	0	1
+chamber	NOUN	1	0
+champion	NOUN|VERB	0	1
+chance	NOUN	1	0
+change	NOUN|VERB	1	0
+channel	NOUN	1	0
+chapter	NOUN	1	0
+character	NOUN	1	0
+characteristic	ADJ|NOUN	1	0
+characterize	VERB	1	0
+charge	NOUN|VERB	1	0
+charity	NOUN	0	1
+chart	NOUN	1	0
+charter	NOUN|VERB	0	1
+chase	NOUN|VERB	0	1
+chat	NOUN|VERB	0	1
+cheap	ADJ	1	0
+cheat	NOUN|VERB	0	1
+check	NOUN|VERB	1	0
+cheese	NOUN	0	1
+chemical	ADJ|NOUN	1	0
+chemistry	NOUN	1	0
+chest	NOUN	1	0
+chew	VERB	0	1
+chicken	NOUN	1	0
+chief	ADJ|NOUN	1	0
+child	NOUN	1	0
+childhood	NOUN	1	0
+chinese	ADJ	1	0
+chip	NOUN|VERB	1	0
+chocolate	NOUN	1	0
+choice	NOUN	1	0
+cholesterol	NOUN	0	1
+choose	VERB	1	0
+chop	NOUN|VERB	0	1
+chord	NOUN	0	1
+christian	ADJ	1	0
+chromosome	NOUN	0	1
+chronic	ADJ	1	0
+chunk	NOUN	0	1
+church	NOUN	1	0
+cigarette	NOUN	0	1
+circle	NOUN|VERB	1	0
+circuit	NOUN	1	0
+circular	ADJ	0	1
+circulate	VERB	0	1
+circulation	NOUN	0	1
+circumstance	NOUN	1	0
+citation	NOUN	0	1
+cite	VERB	1	0
+citizen	NOUN	1	0
+citizenship	NOUN	0	1
+city	NOUN	1	0
+civil	ADJ	1	0
+civilian	ADJ|NOUN	0	1
+civilization	NOUN	0	1
+claim	NOUN|VERB	1	0
+clarify	VERB	1	0
+clarity	NOUN	0	1
+class	NOUN	1	0
+classic	ADJ|NOUN	1	0
+classical	ADJ	1	0
+classification	NOUN	0	1
+classify	VERB	1	0
+classroom	NOUN	1	0
+clause	NOUN	0	1
+clay	NOUN	1	0
+clean	ADJ|VERB	1	0
+cleaning	NOUN	1	0
+clear	ADJ|VERB	1	0
+clearance	NOUN	0	1
+clearly	ADV	1	0
+click	VERB	1	0
+client	NOUN	1	0
+cliff	NOUN	0	1
+climate	NOUN	1	0
+climb	NOUN|VERB	1	0
+climbing	NOUN	0	1
+clinic	NOUN	0	1
+clinical	ADJ	1	0
+clip	NOUN|VERB	1	0
+clock	NOUN	1	0
+close	ADJ|ADV|VERB	1	0
+closed	ADJ	1	0
+closely	ADV	1	0
+closing	NOUN	0	1
+closure	NOUN	0	1
+cloth	NOUN	1	0
+clothe	NOUN|VERB	1	0
+clothing	NOUN	1	0
+cloud	NOUN	1	0
+club	NOUN	1	0
+cluster	NOUN|VERB	1	0
+cm	NOUN	1	0
+co	NOUN|VERB	1	0
+coach	NOUN|VERB	1	0
+coal	NOUN	1	0
+coast	NOUN	1	0
+coastal	ADJ	1	0
+coat	NOUN|VERB	1	0
+coating	NOUN	0	1
+coconut	ADJ|NOUN	0	1
+code	NOUN	1	0
+coefficient	NOUN	0	1
+coffee	NOUN	1	0
+cognitive	ADJ	1	0
+coil	NOUN	1	0
+coin	NOUN|VERB	1	0
+coincide	VERB	0	1
+cold	ADJ	1	0
+collaborate	VERB	0	1
+collaboration	NOUN	1	0
+collaborative	ADJ	0	1
+collapse	NOUN|VERB	1	0
+collar	NOUN	0	1
+colleague	NOUN	1	0
+collect	VERB	1	0
+collection	NOUN	1	0
+collective	ADJ|NOUN	0	1
+collector	NOUN	0	1
+college	NOUN	1	0
+collision	NOUN	0	1
+colonial	ADJ	1	0
+colony	NOUN	1	0
+color	NOUN	1	0
+colored	ADJ	0	1
+colour	NOUN	1	0
+column	NOUN	1	0
+combat	NOUN|VERB	1	0
+combination	NOUN	1	0
+combine	VERB	1	0
+combustion	NOUN	0	1
+come	VERB	1	0
+comfort	NOUN|VERB	1	0
+comfortable	ADJ	1	0
+command	NOUN|VERB	1	0
+commander	NOUN	0	1
+comment	NOUN|VERB	1	0
+commentary	NOUN	0	1
+commerce	NOUN	0	1
+commercial	ADJ	1	0
+commercially	ADV	0	1
+commission	NOUN|VERB	1	0
+commit	VERB	1	0
+commitment	NOUN	1	0
+committee	NOUN	1	0
+commodity	NOUN	0	1
+common	ADJ	1	0
+commonly	ADV	1	0
+communicate	VERB	1	0
+communication	NOUN	1	0
+communist	ADJ|NOUN	0	1
+community	NOUN	1	0
+compact	ADJ|VERB	0	1
+companion	NOUN	0	1
+company	NOUN	1	0
+comparable	ADJ	0	1
+compare	VERB	1	0
+comparison	NOUN	1	0
+compatible	ADJ	0	1
+compel	VERB	0	1
+compensate	VERB	0	1
+compensation	NOUN	1	0
+compete	VERB	1	0
+competent	ADJ	0	1
+competition	NOUN	1	0
+competitive	ADJ	1	0
+competitor	NOUN	0	1
+compile	VERB	0	1
+complain	VERB	1	0
+complaint	NOUN	1	0
+complement	NOUN|VERB	0	1
+complete	ADJ|VERB	1	0
+completely	ADV	1	0
+completion	NOUN	0	1
+complex	ADJ|NOUN	1	0
+complexity	NOUN	1	0
+compliance	NOUN	0	1
+complicate	VERB	0	1
+complicated	ADJ	1	0
+complication	NOUN	1	0
+comply	VERB	0	1
+component	NOUN	1	0
+compose	VERB	1	0
+composer	NOUN	0	1
+composite	ADJ|NOUN	0	1
+composition	NOUN	1	0
+compost	NOUN|VERB	0	1
+compound	NOUN	1	0
+comprehension	NOUN	0	1
+comprehensive	ADJ	1	0
+compress	VERB	0	1
+compression	NOUN	0	1
+compressor	NOUN	0	1
+comprise	VERB	1	0
+compromise	NOUN|VERB	1	0
+compute	VERB	0	1
+computer	NOUN	1	0
+computing	NOUN	0	1
+con	NOUN	0	1
+conceive	VERB	0	1
+concentrate	VERB	1	0
+concentration	NOUN	1	0
+concept	NOUN	1	0
+conception	NOUN	0	1
+concern	NOUN|VERB	1	0
+concerned	ADJ	1	0
+concert	NOUN	0	1
+conclude	VERB	1	0
+conclusion	NOUN	1	0
+concrete	ADJ|NOUN	1	0
+condemn	VERB	0	1
+condition	NOUN	1	0
+conditioning	NOUN	0	1
+conduct	NOUN|VERB	1	0
+conductor	NOUN	0	1
+cone	NOUN	0	1
+conference	NOUN	1	0
+confidence	NOUN	1	0
+confident	ADJ	1	0
+configuration	NOUN	1	0
+configure	VERB	0	1
+confine	NOUN|VERB	0	1
+confirm	VERB	1	0
+confirmation	NOUN	0	1
+conflict	NOUN	1	0
+conform	VERB	0	1
+confront	VERB	0	1
+confuse	VERB	1	0
+confused	ADJ	0	1
+confusing	ADJ	0	1
+confusion	NOUN	1	0
+conjunction	NOUN	0	1
+connect	VERB	1	0
+connection	NOUN	1	0
+conquer	VERB	0	1
+conscious	ADJ	0	1
+consciousness	NOUN	0	1
+consecutive	ADJ	0	1
+consensus	NOUN	0	1
+consent	NOUN|VERB	0	1
+consequence	NOUN	1	0
+consequently	ADV	1	0
+conservation	NOUN	1	0
+conservative	ADJ|NOUN	1	0
+conserve	VERB	0	1
+consider	VERB	1	0
+considerable	ADJ	1	0
+considerably	ADV	1	0
+consideration	NOUN	1	0
+consist	VERB	1	0
+consistency	NOUN	0	1
+consistent	ADJ	1	0
+consistently	ADV	1	0
+constant	ADJ|NOUN	1	0
+constantly	ADV	1	0
+constitute	VERB	1	0
+constitution	NOUN	0	1
+constitutional	ADJ	0	1
+constraint	NOUN	0	1
+construct	VERB	1	0
+construction	NOUN	1	0
+consult	VERB	1	0
+consultant	NOUN	0	1
+consultation	NOUN	0	1
+consume	VERB	1	0
+consumer	NOUN	1	0
+consumption	NOUN	1	0
+contact	NOUN|VERB	1	0
+contain	VERB	1	0
+container	NOUN	1	0
+contaminate	VERB	0	1
+contamination	NOUN	0	1
+contemporary	ADJ|NOUN	1	0
+content	NOUN	1	0
+contest	NOUN|VERB	0	1
+context	NOUN	1	0
+continent	NOUN	0	1
+continental	ADJ	0	1
+continually	ADV	0	1
+continue	VERB	1	0
+continuous	ADJ	1	0
+continuously	ADV	0	1
+contract	NOUN|VERB	1	0
+contraction	NOUN	0	1
+contractor	NOUN	0	1
+contrary	ADJ|NOUN	1	0
+contrast	NOUN|VERB	1	0
+contribute	VERB	1	0
+contribution	NOUN	1	0
+contributor	NOUN	0	1
+control	NOUN|VERB	1	0
+controller	NOUN	0	1
+controversial	ADJ	0	1
+controversy	NOUN	0	1
+convenience	NOUN	0	1
+convenient	ADJ	1	0
+convention	NOUN	0	1
+conventional	ADJ	1	0
+conversation	NOUN	1	0
+conversely	ADV	0	1
+conversion	NOUN	1	0
+convert	VERB	1	0
+convey	VERB	1	0
+convict	NOUN|VERB	0	1
+convince	VERB	1	0
+cook	NOUN|VERB	1	0
+cookie	NOUN	0	1
+cooking	NOUN	1	0
+cool	ADJ|VERB	1	0
+cooperation	NOUN	0	1
+cooperative	ADJ|NOUN	0	1
+coordinate	NOUN|VERB	1	0
+coordination	NOUN	0	1
+cope	VERB	1	0
+copper	NOUN	1	0
+copy	NOUN|VERB	1	0
+copyright	NOUN|VERB	0	1
+coral	ADJ|NOUN	0	1
+cord	NOUN	1	0
+core	NOUN	1	0
+corn	NOUN	1	0
+corner	NOUN	1	0
+corporate	ADJ	1	0
+corporation	NOUN	1	0
+correct	ADJ|VERB	1	0
+correction	NOUN	0	1
+correctly	ADV	1	0
+correlate	VERB	0	1
+correlation	NOUN	0	1
+correspond	VERB	1	0
+corresponding	ADJ	0	1
+corrosion	NOUN	0	1
+corrupt	ADJ|VERB	0	1
+corruption	NOUN	0	1
+cost	NOUN|VERB	1	0
+costly	ADJ	0	1
+cotton	NOUN	1	0
+cough	NOUN|VERB	0	1
+could	VERB	1	0
+council	NOUN	1	0
+count	NOUN|VERB	1	0
+counter	ADJ|NOUN|VERB	1	0
+counterpart	NOUN	0	1
+countless	ADJ	0	1
+country	NOUN	1	0
+countryside	NOUN	0	1
+county	NOUN	1	0
+couple	NOUN	1	0
+course	ADV|NOUN	1	0
+court	NOUN	1	0
+cousin	NOUN	0	1
+cover	NOUN|VERB	1	0
+coverage	NOUN	1	0
+cow	NOUN	0	1
+crab	NOUN	0	1
+crack	NOUN|VERB	1	0
+craft	NOUN|VERB	1	0
+crash	NOUN|VERB	1	0
+crawl	NOUN|VERB	0	1
+crazy	ADJ	0	1
+cream	NOUN	1	0
+create	VERB	1	0
+creation	NOUN	1	0
+creative	ADJ	1	0
+creativity	NOUN	0	1
+creator	NOUN	0	1
+creature	NOUN	1	0
+credit	NOUN|VERB	1	0
+crew	NOUN	1	0
+crime	NOUN	1	0
+criminal	ADJ|NOUN	1	0
+crisis	NOUN	1	0
+criterion	NOUN	1	0
+critic	NOUN	0	1
+critical	ADJ	1	0
+critically	ADV	0	1
+criticism	NOUN	1	0
+criticize	VERB	0	1
+critique	NOUN|VERB	0	1
+crop	NOUN	1	0
+cross	ADJ|NOUN|VERB	1	0
+crossing	NOUN	0	1
+crowd	NOUN|VERB	1	0
+crown	NOUN|VERB	1	0
+crucial	ADJ	1	0
+cruise	NOUN|VERB	0	1
+crush	NOUN|VERB	1	0
+crust	NOUN	0	1
+cry	NOUN|VERB	1	0
+crystal	NOUN	1	0
+cube	NOUN	0	1
+cue	NOUN	0	1
+cuisine	NOUN	0	1
+cultivate	VERB	0	1
+cultivation	NOUN	0	1
+cultural	ADJ	1	0
+culturally	ADV	0	1
+culture	NOUN	1	0
+cup	NOUN	1	0
+curb	NOUN|VERB	0	1
+cure	NOUN|VERB	1	0
+curiosity	NOUN	0	1
+curious	ADJ	1	0
+currency	NOUN	1	0
+current	ADJ|NOUN	1	0
+currently	ADV	1	0
+curriculum	NOUN	1	0
+curve	NOUN|VERB	1	0
+custom	NOUN	1	0
+customer	NOUN	1	0
+cut	NOUN|VERB	1	0
+cutting	NOUN	0	1
+cyber	ADJ|NOUN	0	1
+cycle	NOUN|VERB	1	0
+cycling	NOUN	0	1
+cylinder	NOUN	1	0
+dad	NOUN	0	1
+daily	ADJ|ADV	1	0
+dairy	NOUN	0	1
+dam	NOUN	0	1
+damage	NOUN|VERB	1	0
+damp	ADJ|VERB	0	1
+dance	NOUN|VERB	1	0
+danger	NOUN	1	0
+dangerous	ADJ	1	0
+dark	ADJ	1	0
+darkness	NOUN	0	1
+dash	NOUN|VERB	0	1
+data	NOUN	1	0
+database	NOUN	1	0
+dataset	NOUN	0	1
+date	NOUN|VERB	1	0
+datum	NOUN	1	0
+daughter	NOUN	1	0
+day	NOUN	1	0
+de	ADJ|ADP|NOUN|VERB	1	0
+dead	ADJ	1	0
+deadline	NOUN	0	1
+deadly	ADJ	0	1
+deal	NOUN|VERB	1	0
+dealer	NOUN	0	1
+death	NOUN	1	0
+debate	NOUN|VERB	1	0
+debris	NOUN	0	1
+debt	NOUN	1	0
+decade	NOUN	1	0
+decay	NOUN|VERB	0	1
+decent	ADJ	0	1
+decide	VERB	1	0
+decision	NOUN	1	0
+deck	NOUN	0	1
+declaration	NOUN	0	1
+declare	VERB	1	0
+decline	NOUN|VERB	1	0
+decorate	VERB	0	1
+decoration	NOUN	0	1
+decorative	ADJ	0	1
+decrease	NOUN|VERB	1	0
+dedicate	VERB	1	0
+dedicated	ADJ	0	1
+deem	VERB	0	1
+deep	ADJ|ADV	1	0
+deeply	ADV	1	0
+deer	NOUN	0	1
+default	NOUN	1	0
+defeat	NOUN|VERB	1	0
+defect	NOUN	1	0
+defence	NOUN	0	1
+defend	VERB	1	0
+defense	NOUN	1	0
+defensive	ADJ	0	1
+deficiency	NOUN	1	0
+deficit	NOUN	0	1
+define	VERB	1	0
+definite	ADJ	0	1
+definitely	ADV	1	0
+definition	NOUN	1	0
+definitive	ADJ	0	1
+degradation	NOUN	0	1
+degrade	VERB	0	1
+degree	NOUN	1	0
+delay	NOUN|VERB	1	0
+delegate	NOUN|VERB	0	1
+delete	VERB	0	1
+deliberately	ADV	0	1
+delicate	ADJ	0	1
+delicious	ADJ	0	1
+deliver	VERB	1	0
+delivery	NOUN	1	0
+demand	NOUN|VERB	1	0
+dementia	NOUN	0	1
+democracy	NOUN	1	0
+democratic	ADJ	0	1
+demographic	ADJ|NOUN	0	1
+demonstrate	VERB	1	0
+demonstration	NOUN	0	1
+denote	VERB	0	1
+dense	ADJ	1	0
+density	NOUN	1	0
+dental	ADJ	0	1
+deny	VERB	1	0
+depart	VERB	0	1
+department	NOUN	1	0
+departure	NOUN	0	1
+depend	VERB	1	0
+dependence	NOUN	0	1
+dependent	ADJ	1	0
+depict	VERB	1	0
+deploy	VERB	0	1
+deposit	NOUN|VERB	1	0
+depressed	ADJ	0	1
+depression	NOUN	1	0
+deprive	VERB	0	1
+depth	NOUN	1	0
+derivative	ADJ|NOUN	0	1
+derive	VERB	1	0
+descend	VERB	0	1
+descendant	NOUN	0	1
+descent	NOUN	0	1
+describe	VERB	1	0
+description	NOUN	1	0
+desert	NOUN	1	0
+deserve	VERB	0	1
+design	NOUN|VERB	1	0
+designate	VERB	1	0
+designer	NOUN	1	0
+desirable	ADJ	0	1
+desire	NOUN|VERB	1	0
+desk	NOUN	0	1
+desktop	NOUN	0	1
+despite	SCONJ	1	0
+destination	NOUN	1	0
+destroy	VERB	1	0
+destruction	NOUN	1	0
+destructive	ADJ	0	1
+detail	NOUN	1	0
+detailed	ADJ	1	0
+detect	VERB	1	0
+detection	NOUN	0	1
+detector	NOUN	0	1
+deteriorate	VERB	0	1
+determination	NOUN	0	1
+determine	VERB	1	0
+determined	ADJ	0	1
+detrimental	ADJ	0	1
+develop	VERB	1	0
+developer	NOUN	1	0
+development	NOUN	1	0
+developmental	ADJ	0	1
+deviation	NOUN	0	1
+device	NOUN	1	0
+devote	VERB	0	1
+diabete	NOUN	0	1
+diabetes	NOUN	1	0
+diagnose	VERB	1	0
+diagnosis	NOUN	1	0
+diagnostic	ADJ|NOUN	0	1
+diagram	NOUN	1	0
+dial	NOUN|VERB	0	1
+dialect	NOUN	0	1
+dialogue	NOUN	0	1
+diameter	NOUN	1	0
+diamond	NOUN	0	1
+diarrhea	NOUN	0	1
+dictate	VERB	0	1
+dictionary	NOUN	0	1
+die	VERB	1	0
+diesel	NOUN	0	1
+diet	NOUN	1	0
+dietary	ADJ	0	1
+differ	VERB	1	0
+difference	NOUN	1	0
+different	ADJ	1	0
+differential	ADJ|NOUN	0	1
+differentiate	VERB	0	1
+differently	ADV	1	0
+difficult	ADJ	1	0
+difficulty	NOUN	1	0
+dig	VERB	1	0
+digest	VERB	0	1
+digestive	ADJ	0	1
+digit	NOUN	0	1
+digital	ADJ	1	0
+dilute	ADJ|VERB	0	1
+dimension	NOUN	1	0
+dimensional	ADJ	0	1
+diminish	VERB	0	1
+dinner	NOUN	1	0
+dinosaur	NOUN	0	1
+dioxide	NOUN	0	1
+dip	NOUN|VERB	0	1
+diplomatic	ADJ	0	1
+direct	ADJ|VERB	1	0
+direction	NOUN	1	0
+directly	ADV	1	0
+director	NOUN	1	0
+directory	NOUN	0	1
+dirt	NOUN	1	0
+dirty	ADJ	0	1
+disability	NOUN	1	0
+disable	VERB	0	1
+disabled	ADJ	0	1
+disadvantage	NOUN	1	0
+disagree	VERB	0	1
+disappear	VERB	1	0
+disaster	NOUN	1	0
+disc	NOUN	1	0
+discard	VERB	0	1
+discharge	NOUN|VERB	1	0
+discipline	NOUN|VERB	1	0
+disclose	VERB	0	1
+discomfort	NOUN	0	1
+disconnect	NOUN|VERB	0	1
+discount	NOUN|VERB	0	1
+discourage	VERB	0	1
+discourse	NOUN	0	1
+discover	VERB	1	0
+discovery	NOUN	1	0
+discrimination	NOUN	1	0
+discuss	VERB	1	0
+discussion	NOUN	1	0
+disease	NOUN	1	0
+dish	NOUN	1	0
+disk	NOUN	1	0
+dislike	NOUN|VERB	0	1
+dismiss	VERB	0	1
+disorder	NOUN	1	0
+displace	VERB	0	1
+display	NOUN|VERB	1	0
+disposal	NOUN	0	1
+dispose	VERB	0	1
+dispute	NOUN|VERB	1	0
+disrupt	VERB	0	1
+disruption	NOUN	0	1
+dissolve	VERB	1	0
+distance	NOUN	1	0
+distant	ADJ	0	1
+distinct	ADJ	1	0
+distinction	NOUN	1	0
+distinctive	ADJ	0	1
+distinguish	VERB	1	0
+distract	VERB	0	1
+distraction	NOUN	0	1
+distress	NOUN	0	1
+distribute	VERB	1	0
+distribution	NOUN	1	0
+district	NOUN	1	0
+disturb	VERB	0	1
+disturbance	NOUN	0	1
+dive	NOUN|VERB	0	1
+diverse	ADJ	1	0
+diversity	NOUN	1	0
+divide	VERB	1	0
+dividend	NOUN	0	1
+divine	ADJ	0	1
+division	NOUN	1	0
+divorce	NOUN|VERB	0	1
+do	VERB	1	0
+doctor	NOUN	1	0
+doctrine	NOUN	0	1
+document	NOUN|VERB	1	0
+documentary	NOUN	0	1
+documentation	NOUN	1	0
+dog	NOUN	1	0
+dollar	NOUN	1	0
+domain	NOUN	1	0
+dome	NOUN	0	1
+domestic	ADJ	1	0
+dominant	ADJ	1	0
+dominate	VERB	1	0
+donate	VERB	0	1
+donation	NOUN	0	1
+donor	NOUN	0	1
+door	NOUN	1	0
+dose	NOUN	1	0
+dot	NOUN|VERB	1	0
+double	ADJ|VERB	1	0
+doubt	NOUN|VERB	1	0
+dough	NOUN	0	1
+down	ADP|ADV	1	0
+download	NOUN|VERB	1	0
+downside	NOUN	0	1
+downtown	NOUN	0	1
+downward	ADJ|ADV	0	1
+dozen	NOUN	1	0
+draft	NOUN|VERB	1	0
+drag	NOUN|VERB	1	0
+dragon	NOUN	0	1
+drain	NOUN|VERB	1	0
+drainage	NOUN	0	1
+drama	NOUN	0	1
+dramatic	ADJ	1	0
+dramatically	ADV	0	1
+drastically	ADV	0	1
+draw	VERB	1	0
+drawback	NOUN	0	1
+drawing	NOUN	1	0
+dream	NOUN|VERB	1	0
+dress	NOUN|VERB	1	0
+drift	NOUN|VERB	0	1
+drill	NOUN|VERB	1	0
+drink	NOUN|VERB	1	0
+drinking	NOUN	1	0
+drive	NOUN|VERB	1	0
+driver	NOUN	1	0
+driving	NOUN	0	1
+drop	NOUN|VERB	1	0
+drought	NOUN	0	1
+drug	NOUN	1	0
+drum	NOUN	0	1
+dry	ADJ|VERB	1	0
+dryer	NOUN	0	1
+dual	ADJ	0	1
+duck	NOUN	0	1
+duct	NOUN	0	1
+due	ADJ|ADP	1	0
+dull	ADJ	0	1
+dump	NOUN|VERB	0	1
+duplicate	ADJ|NOUN|VERB	0	1
+durable	ADJ	0	1
+duration	NOUN	1	0
+during	ADP	1	0
+dust	NOUN	1	0
+duty	NOUN	1	0
+dye	NOUN|VERB	0	1
+dynamic	ADJ|NOUN	1	0
+dynasty	NOUN	0	1
+each	DET	1	0
+ear	NOUN	1	0
+early	ADJ|ADV	1	0
+earn	VERB	1	0
+earning	NOUN	0	1
+earth	NOUN	1	0
+earthquake	NOUN	1	0
+ease	NOUN|VERB	1	0
+easily	ADV	1	0
+east	ADJ|ADV|NOUN	1	0
+eastern	ADJ	1	0
+easy	ADJ	1	0
+eat	VERB	1	0
+eating	NOUN	0	1
+echo	NOUN|VERB	0	1
+ecological	ADJ	0	1
+economic	ADJ	1	0
+economically	ADV	0	1
+economist	NOUN	0	1
+economy	NOUN	1	0
+ecosystem	NOUN	1	0
+edge	NOUN	1	0
+edible	ADJ	0	1
+edit	NOUN|VERB	1	0
+editing	NOUN	0	1
+edition	NOUN	1	0
+editor	NOUN	1	0
+educate	VERB	1	0
+education	NOUN	1	0
+educational	ADJ	1	0
+educator	NOUN	1	0
+effect	NOUN	1	0
+effective	ADJ	1	0
+effectively	ADV	1	0
+effectiveness	NOUN	1	0
+efficacy	NOUN	0	1
+efficiency	NOUN	1	0
+efficient	ADJ	1	0
+efficiently	ADV	0	1
+effort	NOUN	1	0
+eg	NOUN|VERB	0	1
+egg	NOUN	1	0
+egyptian	ADJ	0	1
+either	ADV|CCONJ|DET	1	0
+elaborate	ADJ|VERB	0	1
+elbow	NOUN	0	1
+elder	ADJ|NOUN	0	1
+elderly	ADJ	0	1
+elect	VERB	1	0
+election	NOUN	1	0
+electric	ADJ	1	0
+electrical	ADJ	1	0
+electricity	NOUN	1	0
+electrode	ADJ|NOUN	0	1
+electron	NOUN	1	0
+electronic	ADJ|NOUN	1	0
+element	NOUN	1	0
+elementary	ADJ	0	1
+elephant	NOUN	0	1
+elevate	VERB	0	1
+elevated	ADJ	0	1
+elevation	NOUN	1	0
+eligible	ADJ	0	1
+eliminate	VERB	1	0
+elite	ADJ|NOUN	0	1
+else	ADV	1	0
+elsewhere	ADV	1	0
+email	NOUN	1	0
+embed	VERB	0	1
+embrace	VERB	0	1
+emerge	VERB	1	0
+emergency	NOUN	1	0
+emission	NOUN	1	0
+emit	VERB	0	1
+emotion	NOUN	1	0
+emotional	ADJ	1	0
+emotionally	ADV	0	1
+emperor	NOUN	0	1
+emphasis	NOUN	1	0
+emphasize	VERB	1	0
+empire	NOUN	0	1
+employ	VERB	1	0
+employee	NOUN	1	0
+employer	NOUN	1	0
+employment	NOUN	1	0
+empower	VERB	0	1
+empty	ADJ|VERB	1	0
+enable	VERB	1	0
+enact	VERB	0	1
+enclose	VERB	0	1
+encode	VERB	0	1
+encompass	VERB	0	1
+encounter	NOUN|VERB	1	0
+encourage	VERB	1	0
+end	NOUN|VERB	1	0
+endanger	VERB	0	1
+endeavor	NOUN|VERB	0	1
+endless	ADJ	0	1
+endorse	VERB	0	1
+endurance	NOUN	0	1
+endure	VERB	0	1
+enemy	NOUN	1	0
+energy	NOUN	1	0
+enforce	VERB	1	0
+enforcement	NOUN	0	1
+engage	VERB	1	0
+engagement	NOUN	1	0
+engine	NOUN	1	0
+engineer	NOUN|VERB	1	0
+engineering	NOUN	1	0
+english	ADJ	1	0
+enhance	VERB	1	0
+enjoy	VERB	1	0
+enjoyable	ADJ	0	1
+enlarge	VERB	0	1
+enormous	ADJ	0	1
+enough	ADJ|ADV	1	0
+enrol	VERB	0	1
+ensure	VERB	1	0
+entail	VERB	0	1
+enter	VERB	1	0
+entertainment	NOUN	0	1
+enthusiast	NOUN	0	1
+entire	ADJ	1	0
+entirely	ADV	1	0
+entitle	VERB	1	0
+entity	NOUN	1	0
+entrance	NOUN	1	0
+entrepreneur	NOUN	0	1
+entry	NOUN	1	0
+envelope	NOUN	0	1
+environment	NOUN	1	0
+environmental	ADJ	1	0
+enzyme	NOUN	1	0
+epidemic	NOUN	0	1
+episode	NOUN	1	0
+equal	ADJ|VERB	1	0
+equality	NOUN	0	1
+equally	ADV	1	0
+equation	NOUN	1	0
+equilibrium	NOUN	0	1
+equip	VERB	1	0
+equipment	NOUN	1	0
+equity	NOUN	0	1
+equivalent	ADJ|NOUN	1	0
+era	NOUN	1	0
+erect	ADJ|VERB	0	1
+erosion	NOUN	0	1
+error	NOUN	1	0
+eruption	NOUN	0	1
+escape	NOUN|VERB	1	0
+especially	ADV	1	0
+essay	NOUN	1	0
+essence	NOUN	0	1
+essential	ADJ	1	0
+essentially	ADV	1	0
+establish	VERB	1	0
+establishment	NOUN	1	0
+estate	NOUN	1	0
+esteem	NOUN	0	1
+estimate	NOUN|VERB	1	0
+ethic	NOUN	0	1
+ethical	ADJ	1	0
+ethnic	ADJ	1	0
+european	ADJ	1	0
+evaluate	VERB	1	0
+evaluation	NOUN	1	0
+evaporate	VERB	0	1
+even	ADV	1	0
+evening	NOUN	1	0
+evenly	ADV	0	1
+event	NOUN	1	0
+eventually	ADV	1	0
+ever	ADV	1	0
+every	DET	1	0
+everybody	PRON	0	1
+everyday	ADJ|ADV	1	0
+everyone	PRON	1	0
+everything	PRON	1	0
+everywhere	ADV	1	0
+evidence	NOUN	1	0
+evident	ADJ	0	1
+evil	ADJ|NOUN	1	0
+evolution	NOUN	1	0
+evolutionary	ADJ	0	1
+evolve	VERB	1	0
+ex	NOUN	0	1
+exact	ADJ	1	0
+exactly	ADV	1	0
+exam	NOUN	1	0
+examination	NOUN	1	0
+examine	VERB	1	0
+example	NOUN	1	0
+exceed	VERB	1	0
+excellent	ADJ	1	0
+except	SCONJ	1	0
+exception	NOUN	1	0
+exceptional	ADJ	0	1
+excess	ADJ|NOUN	1	0
+excessive	ADJ	1	0
+exchange	NOUN|VERB	1	0
+excited	ADJ	0	1
+exciting	ADJ	0	1
+exclude	VERB	1	0
+exclusive	ADJ	0	1
+exclusively	ADV	0	1
+excuse	NOUN|VERB	0	1
+execute	VERB	1	0
+execution	NOUN	0	1
+executive	ADJ|NOUN	1	0
+exercise	NOUN|VERB	1	0
+exert	VERB	0	1
+exhaust	NOUN|VERB	1	0
+exhibit	NOUN|VERB	1	0
+exhibition	NOUN	0	1
+exist	VERB	1	0
+existence	NOUN	1	0
+exit	NOUN|VERB	1	0
+exotic	ADJ	0	1
+expand	VERB	1	0
+expansion	NOUN	1	0
+expect	VERB	1	0
+expectation	NOUN	1	0
+expedition	NOUN	0	1
+expenditure	NOUN	0	1
+expense	NOUN	1	0
+expensive	ADJ	1	0
+experience	NOUN|VERB	1	0
+experienced	ADJ	1	0
+experiment	NOUN|VERB	1	0
+experimental	ADJ	1	0
+expert	NOUN	1	0
+expertise	NOUN	1	0
+expire	VERB	0	1
+explain	VERB	1	0
+explanation	NOUN	1	0
+explicit	ADJ	0	1
+explicitly	ADV	1	0
+explode	VERB	0	1
+exploit	NOUN|VERB	0	1
+exploration	NOUN	0	1
+explore	VERB	1	0
+explosion	NOUN	0	1
+explosive	ADJ|NOUN	0	1
+export	NOUN|VERB	1	0
+expose	VERB	1	0
+exposure	NOUN	1	0
+express	VERB	1	0
+expression	NOUN	1	0
+extend	VERB	1	0
+extended	ADJ	1	0
+extension	NOUN	1	0
+extensive	ADJ	1	0
+extensively	ADV	0	1
+extent	NOUN	1	0
+exterior	ADJ|NOUN	0	1
+external	ADJ	1	0
+extinct	ADJ	0	1
+extinction	NOUN	0	1
+extra	ADJ	1	0
+extract	NOUN|VERB	1	0
+extraction	NOUN	0	1
+extraordinary	ADJ	0	1
+extreme	ADJ|NOUN	1	0
+extremely	ADV	1	0
+eye	NOUN	1	0
+fabric	NOUN	1	0
+face	NOUN|VERB	1	0
+facial	ADJ	0	1
+facilitate	VERB	1	0
+facility	NOUN	1	0
+fact	NOUN	1	0
+factor	NOUN	1	0
+factory	NOUN	1	0
+faculty	NOUN	0	1
+fade	VERB	0	1
+fail	VERB	1	0
+failure	NOUN	1	0
+fair	ADJ	1	0
+fairly	ADV	1	0
+faith	NOUN	1	0
+fake	ADJ|VERB	0	1
+fall	NOUN|VERB	1	0
+false	ADJ	1	0
+familiar	ADJ	1	0
+family	NOUN	1	0
+famous	ADJ	1	0
+fan	NOUN	1	0
+fancy	ADJ	0	1
+fantastic	ADJ	0	1
+far	ADV	1	0
+fare	NOUN	0	1
+farm	NOUN	1	0
+farmer	NOUN	1	0
+farming	NOUN	1	0
+fascinating	ADJ	0	1
+fashion	NOUN	1	0
+fast	ADJ|ADV	1	0
+fat	ADJ|NOUN	1	0
+fatal	ADJ	0	1
+fate	NOUN	0	1
+father	NOUN	1	0
+fatigue	NOUN	0	1
+fatty	ADJ	0	1
+fault	NOUN	1	0
+favor	NOUN|VERB	1	0
+favorable	ADJ	0	1
+favorite	ADJ|NOUN	1	0
+favour	NOUN|VERB	0	1
+favourite	ADJ|NOUN	0	1
+fear	NOUN|VERB	1	0
+feasible	ADJ	0	1
+feather	NOUN	0	1
+feature	NOUN|VERB	1	0
+federal	ADJ	1	0
+fee	NOUN	1	0
+feed	NOUN|VERB	1	0
+feedback	NOUN	1	0
+feeding	NOUN	0	1
+feel	VERB	1	0
+feeling	NOUN	1	0
+fellow	ADJ|NOUN	1	0
+female	ADJ|NOUN	1	0
+fence	NOUN	0	1
+ferment	NOUN|VERB	0	1
+ferry	NOUN	0	1
+fertilizer	NOUN	1	0
+festival	NOUN	1	0
+fever	NOUN	0	1
+few	ADJ	1	0
+fiber	NOUN	1	0
+fibre	NOUN	0	1
+fiction	NOUN	0	1
+field	NOUN	1	0
+fifth	ADJ|NOUN	1	0
+fight	NOUN|VERB	1	0
+fighter	NOUN	0	1
+fighting	NOUN	0	1
+figure	NOUN|VERB	1	0
+file	NOUN|VERB	1	0
+fill	VERB	1	0
+film	NOUN	1	0
+filter	NOUN|VERB	1	0
+fin	NOUN	0	1
+final	ADJ	1	0
+finally	ADV	1	0
+finance	NOUN|VERB	1	0
+financial	ADJ	1	0
+financially	ADV	0	1
+find	VERB	1	0
+finding	NOUN	1	0
+fine	ADJ|ADV	1	0
+finger	NOUN	1	0
+finish	NOUN|VERB	1	0
+finished	ADJ	0	1
+fire	NOUN|VERB	1	0
+firm	ADJ|NOUN	1	0
+firmly	ADV	0	1
+first	ADJ|ADV	1	0
+firstly	ADV	0	1
+fish	NOUN	1	0
+fishing	NOUN	1	0
+fit	ADJ|NOUN|VERB	1	0
+fitness	NOUN	0	1
+fitting	ADJ|NOUN	0	1
+fix	VERB	1	0
+fixture	NOUN	0	1
+flag	NOUN|VERB	1	0
+flame	NOUN	0	1
+flash	NOUN|VERB	1	0
+flat	ADJ	1	0
+flavor	NOUN	1	0
+flaw	NOUN	0	1
+flee	VERB	0	1
+fleet	NOUN	0	1
+flesh	NOUN	0	1
+flexibility	NOUN	1	0
+flexible	ADJ	1	0
+flight	NOUN	1	0
+flip	ADJ|NOUN|VERB	0	1
+float	NOUN|VERB	1	0
+flood	NOUN|VERB	1	0
+flooding	NOUN	0	1
+floor	NOUN	1	0
+flour	NOUN	0	1
+flourish	VERB	0	1
+flow	NOUN|VERB	1	0
+flower	NOUN|VERB	1	0
+flu	NOUN	0	1
+fluctuation	NOUN	0	1
+fluid	ADJ|NOUN	1	0
+flush	ADJ|VERB	0	1
+fly	NOUN|VERB	1	0
+foam	NOUN	0	1
+focus	NOUN|VERB	1	0
+focused	ADJ	0	1
+fold	ADJ|NOUN|VERB	1	0
+folder	NOUN	0	1
+folk	NOUN	1	0
+follow	VERB	1	0
+follower	NOUN	0	1
+following	ADJ|NOUN	1	0
+font	ADJ|NOUN	0	1
+food	NOUN	1	0
+fool	NOUN|VERB	0	1
+foot	NOUN	1	0
+football	NOUN	1	0
+footprint	NOUN	0	1
+for	ADP	1	0
+forbid	VERB	0	1
+force	NOUN|VERB	1	0
+forecast	NOUN|VERB	0	1
+foreign	ADJ	1	0
+foreigner	NOUN	0	1
+forest	NOUN	1	0
+forever	ADV	1	0
+forget	VERB	1	0
+forgive	VERB	0	1
+fork	NOUN	0	1
+form	NOUN|VERB	1	0
+formal	ADJ	1	0
+formally	ADV	0	1
+format	NOUN|VERB	1	0
+formation	NOUN	1	0
+former	ADJ	1	0
+formerly	ADV	0	1
+formula	NOUN	1	0
+formulate	VERB	0	1
+formulation	NOUN	0	1
+fort	NOUN	0	1
+forth	ADP|ADV	1	0
+fortunately	ADV	0	1
+fortune	NOUN	0	1
+forum	NOUN	1	0
+forward	ADV	1	0
+fossil	ADJ|NOUN	1	0
+foster	ADJ|VERB	0	1
+found	VERB	1	0
+foundation	NOUN	1	0
+founder	NOUN	0	1
+fountain	NOUN	0	1
+fourth	ADJ	1	0
+fraction	NOUN	1	0
+fracture	NOUN|VERB	0	1
+fragile	ADJ	0	1
+fragment	NOUN	0	1
+frame	NOUN|VERB	1	0
+framework	NOUN	1	0
+fraud	NOUN	0	1
+free	ADJ	1	0
+freedom	NOUN	1	0
+freely	ADV	1	0
+freeze	NOUN|VERB	1	0
+french	ADJ	1	0
+frequency	NOUN	1	0
+frequent	ADJ	1	0
+frequently	ADV	1	0
+fresh	ADJ	1	0
+friction	NOUN	0	1
+friend	NOUN	1	0
+friendly	ADJ	1	0
+friendship	NOUN	0	1
+frog	NOUN	0	1
+from	ADP	1	0
+front	ADJ|NOUN	1	0
+frontier	NOUN	0	1
+frost	NOUN	0	1
+frozen	ADJ	0	1
+fruit	NOUN	1	0
+frustration	NOUN	0	1
+fry	NOUN|VERB	0	1
+ft	NOUN	1	0
+fuel	NOUN	1	0
+fulfil	VERB	0	1
+fulfill	VERB	0	1
+full	ADJ	1	0
+fully	ADV	1	0
+fun	ADJ|NOUN	1	0
+function	NOUN|VERB	1	0
+functional	ADJ	1	0
+functionality	NOUN	0	1
+fund	NOUN|VERB	1	0
+fundamental	ADJ	1	0
+funding	NOUN	1	0
+fungus	NOUN	1	0
+funny	ADJ	0	1
+fur	NOUN	0	1
+furnace	NOUN	0	1
+furniture	NOUN	0	1
+further	ADJ	1	0
+furthermore	ADV	1	0
+fuse	NOUN|VERB	0	1
+fusion	NOUN	0	1
+future	ADJ|NOUN	1	0
+gain	NOUN|VERB	1	0
+galaxy	NOUN	0	1
+gallery	NOUN	0	1
+gallon	NOUN	0	1
+game	NOUN	1	0
+gaming	NOUN	0	1
+gang	NOUN	0	1
+gap	NOUN	1	0
+garage	NOUN	0	1
+garbage	NOUN	0	1
+garden	NOUN	1	0
+gardening	NOUN	0	1
+garlic	ADJ|NOUN	0	1
+gas	NOUN	1	0
+gasoline	NOUN	0	1
+gate	NOUN	1	0
+gather	VERB	1	0
+gathering	NOUN	0	1
+gauge	NOUN|VERB	1	0
+gay	ADJ|NOUN	0	1
+gear	NOUN	1	0
+gel	NOUN	0	1
+gender	NOUN	1	0
+gene	NOUN	1	0
+general	ADJ	1	0
+generally	ADV	1	0
+generate	VERB	1	0
+generation	NOUN	1	0
+generator	NOUN	1	0
+generic	ADJ	0	1
+generous	ADJ	0	1
+genetic	ADJ|NOUN	1	0
+genetically	ADV	0	1
+genome	NOUN	0	1
+genre	NOUN	0	1
+gentle	ADJ	0	1
+gentleman	NOUN	0	1
+gently	ADV	0	1
+genuine	ADJ	0	1
+genus	NOUN	0	1
+geographic	ADJ	0	1
+geographical	ADJ	0	1
+geography	NOUN	0	1
+geometry	NOUN	0	1
+german	ADJ	1	0
+gesture	NOUN	0	1
+get	VERB	1	0
+ghost	NOUN	0	1
+giant	ADJ|NOUN	1	0
+gift	NOUN	1	0
+girl	NOUN	1	0
+girlfriend	NOUN	0	1
+give	VERB	1	0
+glacier	NOUN	0	1
+glance	NOUN|VERB	0	1
+gland	NOUN	0	1
+glass	NOUN	1	0
+global	ADJ	1	0
+globally	ADV	0	1
+globe	NOUN	0	1
+glory	NOUN	0	1
+glove	NOUN	0	1
+glucose	NOUN	0	1
+glue	NOUN|VERB	1	0
+gluten	ADJ|NOUN	0	1
+go	VERB	1	0
+goal	NOUN	1	0
+goat	NOUN	0	1
+god	NOUN	0	1
+gold	ADJ|NOUN	1	0
+golden	ADJ	0	1
+good	ADJ	1	0
+govern	VERB	1	0
+governance	NOUN	0	1
+government	NOUN	1	0
+governmental	ADJ	0	1
+governor	NOUN	0	1
+grab	VERB	1	0
+grace	NOUN	0	1
+grade	NOUN	1	0
+gradient	NOUN	0	1
+gradual	ADJ	0	1
+gradually	ADV	1	0
+graduate	NOUN|VERB	1	0
+grain	NOUN	1	0
+gram	NOUN	0	1
+grammar	NOUN	0	1
+grand	ADJ	0	1
+grant	NOUN|VERB	1	0
+grape	NOUN	0	1
+graph	NOUN	1	0
+graphic	ADJ|NOUN	1	0
+grasp	NOUN|VERB	0	1
+grass	NOUN	1	0
+grave	ADJ|NOUN	0	1
+gravel	NOUN	0	1
+gravity	NOUN	1	0
+gray	ADJ	0	1
+great	ADJ	1	0
+greatly	ADV	1	0
+greek	ADJ	1	0
+green	ADJ|NOUN	1	0
+greenhouse	NOUN	0	1
+grey	ADJ|NOUN	0	1
+grid	NOUN	1	0
+grill	NOUN|VERB	0	1
+grind	VERB	0	1
+grip	NOUN|VERB	0	1
+grocery	NOUN	0	1
+gross	ADJ|VERB	0	1
+ground	NOUN	1	0
+group	NOUN	1	0
+grow	VERB	1	0
+growth	NOUN	1	0
+guarantee	NOUN|VERB	1	0
+guard	NOUN|VERB	1	0
+guess	NOUN|VERB	1	0
+guest	NOUN	1	0
+guidance	NOUN	1	0
+guide	NOUN|VERB	1	0
+guideline	NOUN	1	0
+guilty	ADJ	0	1
+guitar	NOUN	0	1
+gum	NOUN	0	1
+gun	NOUN	1	0
+gut	NOUN	0	1
+guy	NOUN	1	0
+gym	NOUN	0	1
+habit	NOUN	1	0
+habitat	NOUN	1	0
+hack	NOUN|VERB	0	1
+hair	NOUN	1	0
+half	ADJ|DET|NOUN	1	0
+hall	NOUN	1	0
+halt	NOUN|VERB	0	1
+hammer	NOUN|VERB	0	1
+hand	NOUN	1	0
+handful	NOUN	0	1
+handle	NOUN|VERB	1	0
+handling	NOUN	0	1
+handy	ADJ	0	1
+hang	VERB	1	0
+happen	VERB	1	0
+happiness	NOUN	0	1
+happy	ADJ	1	0
+harassment	NOUN	0	1
+harbor	NOUN|VERB	0	1
+hard	ADJ|ADV	1	0
+harden	VERB	0	1
+hardly	ADV	1	0
+hardware	NOUN	1	0
+harm	NOUN|VERB	1	0
+harmful	ADJ	1	0
+harmless	ADJ	0	1
+harmony	NOUN	0	1
+harness	NOUN|VERB	0	1
+harsh	ADJ	0	1
+harvest	NOUN|VERB	1	0
+hasten	VERB	0	1
+hat	NOUN	0	1
+hatch	NOUN|VERB	0	1
+hate	NOUN|VERB	1	0
+have	VERB	1	0
+hazard	NOUN	1	0
+hazardous	ADJ	0	1
+he	PRON	1	0
+head	NOUN|VERB	1	0
+headache	NOUN	0	1
+header	NOUN	0	1
+headquarters	NOUN	0	1
+heal	VERB	1	0
+healing	NOUN	0	1
+health	NOUN	1	0
+healthcare	NOUN	1	0
+healthy	ADJ	1	0
+hear	VERB	1	0
+hearing	NOUN	1	0
+heart	NOUN	1	0
+heat	NOUN|VERB	1	0
+heater	NOUN	0	1
+heating	NOUN	1	0
+heavily	ADV	1	0
+heavy	ADJ	1	0
+hedge	NOUN|VERB	0	1
+heel	NOUN	0	1
+height	NOUN	1	0
+hell	NOUN	0	1
+helmet	NOUN	0	1
+help	NOUN|VERB	1	0
+helpful	ADJ	1	0
+hemisphere	NOUN	0	1
+hence	ADV	1	0
+her	PRON	1	0
+herb	NOUN	0	1
+here	ADV	1	0
+heritage	NOUN	1	0
+hero	NOUN	0	1
+hers	PRON	0	1
+herself	PRON	1	0
+hesitate	VERB	0	1
+hidden	ADJ	0	1
+hide	VERB	1	0
+hierarchy	NOUN	0	1
+high	ADJ	1	0
+highlight	NOUN|VERB	1	0
+highly	ADV	1	0
+highway	NOUN	1	0
+hike	NOUN|VERB	0	1
+hill	NOUN	1	0
+him	PRON	1	0
+himself	PRON	1	0
+hinder	VERB	0	1
+hint	NOUN|VERB	0	1
+hip	NOUN	1	0
+hire	NOUN|VERB	1	0
+his	PRON	1	0
+historian	NOUN	1	0
+historic	ADJ	1	0
+historical	ADJ	1	0
+historically	ADV	1	0
+history	NOUN	1	0
+hit	NOUN|VERB	1	0
+hobby	NOUN	0	1
+hold	VERB	1	0
+holder	NOUN	0	1
+hole	NOUN	1	0
+holiday	NOUN	1	0
+hollow	ADJ|NOUN	0	1
+holy	ADJ	0	1
+home	ADV|NOUN	1	0
+homework	NOUN	0	1
+honest	ADJ	0	1
+honestly	ADV	0	1
+honey	NOUN	0	1
+honor	NOUN|VERB	1	0
+honour	NOUN|VERB	0	1
+hook	NOUN|VERB	1	0
+hop	NOUN|VERB	0	1
+hope	NOUN|VERB	1	0
+hopefully	ADV	1	0
+horizon	NOUN	0	1
+horizontal	ADJ	1	0
+hormone	NOUN	1	0
+horn	NOUN	0	1
+horse	NOUN	1	0
+hose	NOUN	0	1
+hospital	NOUN	1	0
+host	NOUN|VERB	1	0
+hostile	ADJ	0	1
+hot	ADJ	1	0
+hotel	NOUN	1	0
+hour	NOUN	1	0
+house	NOUN	1	0
+household	NOUN	1	0
+housing	NOUN	1	0
+how	SCONJ	1	0
+however	ADV	1	0
+hub	NOUN	1	0
+huge	ADJ	1	0
+human	ADJ|NOUN	1	0
+humanity	NOUN	0	1
+humid	ADJ	0	1
+humidity	NOUN	1	0
+hundred	NOUN	1	0
+hungry	ADJ	0	1
+hunt	NOUN|VERB	1	0
+hunter	NOUN	0	1
+hunting	NOUN	0	1
+hurricane	NOUN	0	1
+hurt	VERB	1	0
+husband	NOUN	1	0
+hybrid	ADJ|NOUN	1	0
+hydrogen	NOUN	1	0
+hygiene	NOUN	0	1
+hypothesis	NOUN	1	0
+i	PRON	1	0
+ice	NOUN	1	0
+icon	NOUN	0	1
+idea	NOUN	1	0
+ideal	ADJ|NOUN	1	0
+ideally	ADV	1	0
+identical	ADJ	1	0
+identification	NOUN	1	0
+identify	VERB	1	0
+identity	NOUN	1	0
+if	SCONJ	1	0
+ignore	VERB	1	0
+ill	ADJ|ADV	1	0
+illegal	ADJ	1	0
+illness	NOUN	1	0
+illustrate	VERB	1	0
+illustration	NOUN	0	1
+image	NOUN	1	0
+imagination	NOUN	0	1
+imagine	VERB	1	0
+imaging	NOUN	0	1
+imbalance	NOUN	0	1
+immediate	ADJ	1	0
+immediately	ADV	1	0
+immigrant	ADJ|NOUN	1	0
+immigration	NOUN	1	0
+immune	ADJ	1	0
+immunity	NOUN	0	1
+impact	NOUN|VERB	1	0
+impair	VERB	0	1
+impairment	NOUN	0	1
+imperial	ADJ	0	1
+implant	NOUN|VERB	0	1
+implement	VERB	1	0
+implementation	NOUN	1	0
+implication	NOUN	1	0
+imply	VERB	1	0
+import	NOUN|VERB	1	0
+importance	NOUN	1	0
+important	ADJ	1	0
+importantly	ADV	1	0
+impose	VERB	1	0
+impossible	ADJ	1	0
+impression	NOUN	1	0
+impressive	ADJ	0	1
+improve	VERB	1	0
+improved	ADJ	0	1
+improvement	NOUN	1	0
+impulse	NOUN	0	1
+in	ADP	1	0
+inability	NOUN	0	1
+inadequate	ADJ	0	1
+inappropriate	ADJ	0	1
+incentive	NOUN	0	1
+inch	NOUN	1	0
+incidence	NOUN	0	1
+incident	NOUN	1	0
+inclined	ADJ	0	1
+include	VERB	1	0
+inclusion	NOUN	0	1
+inclusive	ADJ	0	1
+income	NOUN	1	0
+incoming	ADJ	0	1
+incomplete	ADJ	0	1
+incorporate	VERB	1	0
+incorrect	ADJ	0	1
+increase	NOUN|VERB	1	0
+increasingly	ADV	1	0
+incredible	ADJ	0	1
+incredibly	ADV	1	0
+incur	VERB	0	1
+indeed	ADV	1	0
+independence	NOUN	1	0
+independent	ADJ	1	0
+independently	ADV	0	1
+index	NOUN	1	0
+indian	ADJ	1	0
+indicate	VERB	1	0
+indication	NOUN	1	0
+indicator	NOUN	1	0
+indigenous	ADJ	1	0
+indirect	ADJ	0	1
+indirectly	ADV	0	1
+individual	ADJ|NOUN	1	0
+individually	ADV	0	1
+indoor	ADJ|NOUN	1	0
+induce	VERB	1	0
+industrial	ADJ	1	0
+industry	NOUN	1	0
+inequality	NOUN	0	1
+inevitable	ADJ	0	1
+inevitably	ADV	0	1
+inexpensive	ADJ	0	1
+infant	NOUN	1	0
+infect	VERB	1	0
+infected	ADJ	0	1
+infection	NOUN	1	0
+infectious	ADJ	0	1
+inferior	ADJ	0	1
+infinite	ADJ	0	1
+inflammation	NOUN	0	1
+inflammatory	ADJ	0	1
+inflation	NOUN	1	0
+influence	NOUN|VERB	1	0
+influential	ADJ	0	1
+info	NOUN	1	0
+inform	VERB	1	0
+informal	ADJ	0	1
+information	NOUN	1	0
+informed	ADJ	0	1
+infrastructure	NOUN	1	0
+ingredient	NOUN	1	0
+inhabit	VERB	0	1
+inhabitant	NOUN	0	1
+inherent	ADJ	0	1
+inherently	ADV	0	1
+inherit	VERB	0	1
+inhibit	VERB	0	1
+initial	ADJ	1	0
+initially	ADV	1	0
+initiate	VERB	1	0
+initiative	NOUN	1	0
+inject	VERB	0	1
+injection	NOUN	0	1
+injure	VERB	1	0
+injury	NOUN	1	0
+ink	NOUN	0	1
+inland	ADJ|ADV|NOUN	0	1
+inner	ADJ	1	0
+innocent	ADJ	0	1
+innovation	NOUN	1	0
+innovative	ADJ	0	1
+input	NOUN	1	0
+inquiry	NOUN	0	1
+inscription	NOUN	0	1
+insect	NOUN	1	0
+insert	NOUN|VERB	1	0
+inside	ADP|ADV|NOUN	1	0
+insight	NOUN	1	0
+insist	VERB	1	0
+inspect	VERB	0	1
+inspection	NOUN	1	0
+inspiration	NOUN	0	1
+inspire	VERB	1	0
+instal	VERB	1	0
+install	VERB	1	0
+installation	NOUN	1	0
+instance	NOUN	1	0
+instant	ADJ|NOUN	0	1
+instantly	ADV	0	1
+instead	ADV	1	0
+institute	NOUN|VERB	0	1
+institution	NOUN	1	0
+institutional	ADJ	0	1
+instruct	VERB	0	1
+instruction	NOUN	1	0
+instructor	NOUN	0	1
+instrument	NOUN	1	0
+insufficient	ADJ	0	1
+insulate	VERB	0	1
+insulation	NOUN	0	1
+insulin	NOUN	0	1
+insurance	NOUN	1	0
+intact	ADJ	0	1
+intake	NOUN	1	0
+integer	ADJ|NOUN	0	1
+integral	ADJ	0	1
+integrate	VERB	1	0
+integrated	ADJ	0	1
+integration	NOUN	0	1
+integrity	NOUN	0	1
+intellectual	ADJ|NOUN	1	0
+intelligence	NOUN	1	0
+intelligent	ADJ	0	1
+intend	VERB	1	0
+intense	ADJ	1	0
+intensity	NOUN	1	0
+intensive	ADJ	0	1
+intent	NOUN	1	0
+intention	NOUN	1	0
+intentionally	ADV	0	1
+inter	ADJ|VERB	0	1
+interact	VERB	1	0
+interaction	NOUN	1	0
+interactive	ADJ	1	0
+interest	NOUN	1	0
+interested	ADJ	1	0
+interesting	ADJ	1	0
+interestingly	ADV	0	1
+interface	NOUN	1	0
+interfere	VERB	1	0
+interference	NOUN	0	1
+interior	ADJ|NOUN	1	0
+intermediate	ADJ|NOUN	1	0
+internal	ADJ	1	0
+internally	ADV	0	1
+international	ADJ	1	0
+internationally	ADV	0	1
+internet	NOUN	1	0
+interpret	VERB	1	0
+interpretation	NOUN	1	0
+interrupt	NOUN|VERB	0	1
+intersection	NOUN	0	1
+interval	NOUN	1	0
+intervene	VERB	0	1
+intervention	NOUN	1	0
+interview	NOUN|VERB	1	0
+intestine	NOUN	0	1
+into	ADP	1	0
+intrinsic	ADJ	0	1
+introduce	VERB	1	0
+introduction	NOUN	1	0
+invade	VERB	0	1
+invasion	NOUN	0	1
+invasive	ADJ	0	1
+invent	VERB	1	0
+invention	NOUN	0	1
+inventory	NOUN	0	1
+invest	VERB	1	0
+investigate	VERB	1	0
+investigation	NOUN	1	0
+investment	NOUN	1	0
+investor	NOUN	1	0
+invisible	ADJ	0	1
+invitation	NOUN	0	1
+invite	VERB	1	0
+involve	VERB	1	0
+involved	ADJ	0	1
+involvement	NOUN	0	1
+ion	NOUN	1	0
+irish	ADJ	0	1
+iron	NOUN	1	0
+irregular	ADJ	0	1
+irrelevant	ADJ	0	1
+irrigation	NOUN	0	1
+is	ADV	1	0
+islamic	ADJ	0	1
+island	NOUN	1	0
+isolate	VERB	1	0
+isolated	ADJ	0	1
+isolation	NOUN	0	1
+israeli	ADJ	0	1
+issue	NOUN|VERB	1	0
+it	PRON	1	0
+italian	ADJ	1	0
+item	NOUN	1	0
+its	PRON	1	0
+itself	PRON	1	0
+jacket	NOUN	0	1
+jail	NOUN|VERB	0	1
+jam	NOUN|VERB	0	1
+japanese	ADJ	1	0
+jar	NOUN	0	1
+jaw	NOUN	0	1
+jazz	NOUN	0	1
+jet	NOUN	0	1
+jewish	ADJ	1	0
+job	NOUN	1	0
+join	VERB	1	0
+joint	ADJ|NOUN	1	0
+joke	NOUN|VERB	0	1
+journal	NOUN	1	0
+journalist	NOUN	0	1
+journey	NOUN	1	0
+joy	NOUN	0	1
+judge	NOUN|VERB	1	0
+judgement	NOUN	0	1
+judgment	NOUN	1	0
+judicial	ADJ	0	1
+juice	NOUN	1	0
+jump	NOUN|VERB	1	0
+junction	NOUN	0	1
+junior	ADJ|NOUN	0	1
+jurisdiction	NOUN	0	1
+jury	NOUN	0	1
+just	ADV	1	0
+justice	NOUN	1	0
+justification	NOUN	0	1
+justify	VERB	1	0
+keen	ADJ	0	1
+keep	VERB	1	0
+kernel	NOUN	0	1
+key	ADJ|NOUN	1	0
+keyboard	NOUN	0	1
+keyword	NOUN	0	1
+kg	NOUN	1	0
+kick	NOUN|VERB	1	0
+kid	NOUN	1	0
+kidney	NOUN	1	0
+kill	VERB	1	0
+killer	NOUN	0	1
+kilometer	NOUN	0	1
+kilometre	NOUN	0	1
+kind	NOUN	1	0
+king	NOUN	1	0
+kit	NOUN	1	0
+kitchen	NOUN	1	0
+km	NOUN	1	0
+knee	NOUN	1	0
+knife	NOUN	0	1
+knock	VERB	1	0
+knot	NOUN	0	1
+know	VERB	1	0
+knowledge	NOUN	1	0
+korean	ADJ	0	1
+lab	NOUN	1	0
+label	NOUN|VERB	1	0
+labor	NOUN	1	0
+laboratory	NOUN	1	0
+labour	ADJ|NOUN	1	0
+lack	NOUN|VERB	1	0
+ladder	NOUN	0	1
+lady	NOUN	0	1
+lag	NOUN|VERB	0	1
+lake	NOUN	1	0
+lamp	NOUN	0	1
+land	NOUN|VERB	1	0
+landing	NOUN	0	1
+landmark	NOUN	0	1
+landscape	NOUN	1	0
+lane	NOUN	0	1
+language	NOUN	1	0
+laptop	NOUN	1	0
+large	ADJ	1	0
+largely	ADV	1	0
+larvae	NOUN|VERB	0	1
+laser	NOUN	1	0
+last	ADJ|VERB	1	0
+lastly	ADV	0	1
+late	ADJ|ADV	1	0
+later	ADJ|ADV	1	0
+lateral	ADJ	0	1
+latin	ADJ	0	1
+latter	ADJ|NOUN	1	0
+laugh	NOUN|VERB	0	1
+launch	NOUN|VERB	1	0
+law	NOUN	1	0
+lawn	NOUN	0	1
+lawsuit	NOUN	0	1
+lawyer	NOUN	1	0
+lay	VERB	1	0
+layer	NOUN	1	0
+layout	NOUN	0	1
+lead	NOUN|VERB	1	0
+leader	NOUN	1	0
+leadership	NOUN	1	0
+leaf	NOUN	1	0
+league	NOUN	0	1
+leak	NOUN|VERB	1	0
+lean	ADJ|VERB	1	0
+learn	VERB	1	0
+learner	NOUN	1	0
+learning	NOUN	1	0
+lease	NOUN|VERB	0	1
+least	ADJ|ADV	1	0
+leather	NOUN	0	1
+leave	NOUN|VERB	1	0
+lecture	NOUN|VERB	1	0
+left	ADJ|NOUN	1	0
+leg	NOUN	1	0
+legacy	NOUN	0	1
+legal	ADJ	1	0
+legally	ADV	0	1
+legend	NOUN	0	1
+legislation	NOUN	1	0
+legislature	NOUN	0	1
+legitimate	ADJ	0	1
+lemon	NOUN	0	1
+lend	VERB	0	1
+length	NOUN	1	0
+lengthy	ADJ	0	1
+lens	NOUN	0	1
+less	ADJ|ADV	1	0
+lesson	NOUN	1	0
+let	VERB	1	0
+letter	NOUN	1	0
+level	NOUN	1	0
+lever	NOUN	0	1
+leverage	NOUN|VERB	0	1
+liability	NOUN	0	1
+liberal	ADJ|NOUN	0	1
+liberty	NOUN	0	1
+library	NOUN	1	0
+license	NOUN|VERB	1	0
+lid	NOUN	0	1
+lie	NOUN|VERB	1	0
+life	NOUN	1	0
+lifestyle	NOUN	1	0
+lifetime	NOUN	1	0
+lift	NOUN|VERB	1	0
+light	ADJ|NOUN	1	0
+lighting	NOUN	1	0
+lightly	ADV	0	1
+lightning	NOUN	0	1
+like	ADP|VERB	1	0
+likelihood	NOUN	0	1
+likely	ADJ|ADV	1	0
+likewise	ADV	1	0
+limb	NOUN	0	1
+limestone	NOUN	0	1
+limit	NOUN|VERB	1	0
+limitation	NOUN	1	0
+limited	ADJ	1	0
+line	NOUN	1	0
+linear	ADJ	1	0
+linguistic	ADJ|NOUN	0	1
+link	NOUN|VERB	1	0
+lion	NOUN	0	1
+lip	NOUN	0	1
+liquid	ADJ|NOUN	1	0
+list	NOUN|VERB	1	0
+listen	VERB	1	0
+listener	NOUN	0	1
+listing	NOUN	0	1
+literacy	NOUN	0	1
+literally	ADV	1	0
+literary	ADJ	0	1
+literature	NOUN	1	0
+lithium	NOUN	0	1
+litter	NOUN|VERB	0	1
+little	ADJ	1	0
+live	VERB	1	0
+liver	NOUN	1	0
+livestock	NOUN	0	1
+living	NOUN	1	0
+load	NOUN|VERB	1	0
+loan	NOUN	1	0
+local	ADJ	1	0
+locality	NOUN	0	1
+locally	ADV	1	0
+locate	VERB	1	0
+location	NOUN	1	0
+lock	NOUN|VERB	1	0
+log	NOUN|VERB	1	0
+logic	NOUN	1	0
+logical	ADJ	1	0
+logo	NOUN	0	1
+long	ADJ|ADV	1	0
+look	VERB	1	0
+loop	NOUN	1	0
+loose	ADJ|VERB	1	0
+lose	VERB	1	0
+loss	NOUN	1	0
+lot	NOUN	1	0
+loud	ADJ|ADV	1	0
+love	NOUN|VERB	1	0
+lover	NOUN	0	1
+low	ADJ	1	0
+lower	ADV|VERB	1	0
+loyalty	NOUN	0	1
+luck	NOUN	1	0
+lucky	ADJ	0	1
+lumber	NOUN	0	1
+lump	NOUN|VERB	0	1
+lunch	NOUN	1	0
+lung	NOUN	1	0
+luxury	NOUN	0	1
+machine	NOUN	1	0
+machinery	NOUN	0	1
+mad	ADJ	0	1
+magazine	NOUN	1	0
+magic	ADJ|NOUN	1	0
+magnesium	NOUN	0	1
+magnet	NOUN	0	1
+magnetic	ADJ	1	0
+magnitude	NOUN	0	1
+mail	NOUN|VERB	1	0
+main	ADJ	1	0
+mainland	NOUN	0	1
+mainly	ADV	1	0
+mainstream	ADJ|NOUN	0	1
+maintain	VERB	1	0
+maintenance	NOUN	1	0
+major	ADJ	1	0
+majority	NOUN	1	0
+make	VERB	1	0
+maker	NOUN	1	0
+making	NOUN	1	0
+malaria	NOUN	0	1
+male	ADJ|NOUN	1	0
+mammal	NOUN	0	1
+man	NOUN	1	0
+manage	VERB	1	0
+management	NOUN	1	0
+manager	NOUN	1	0
+mandate	NOUN|VERB	0	1
+mandatory	ADJ	0	1
+manifest	ADJ|VERB	0	1
+manipulate	VERB	1	0
+manipulation	NOUN	0	1
+manner	NOUN	1	0
+manual	ADJ|NOUN	1	0
+manually	ADV	0	1
+manufacture	NOUN|VERB	1	0
+manufacturer	NOUN	1	0
+manufacturing	NOUN	1	0
+manuscript	NOUN	0	1
+many	ADJ	1	0
+map	NOUN|VERB	1	0
+mapping	NOUN	0	1
+march	NOUN|VERB	0	1
+margin	NOUN	1	0
+marginal	ADJ	0	1
+marine	ADJ	1	0
+mark	NOUN|VERB	1	0
+marker	NOUN	1	0
+market	NOUN	1	0
+marketing	NOUN	1	0
+marking	NOUN	0	1
+marriage	NOUN	1	0
+married	ADJ	0	1
+marry	VERB	1	0
+mask	NOUN|VERB	1	0
+mass	ADJ|NOUN	1	0
+masse	NOUN	0	1
+massive	ADJ	1	0
+master	NOUN|VERB	1	0
+mat	NOUN	0	1
+match	NOUN|VERB	1	0
+mate	NOUN|VERB	0	1
+material	NOUN	1	0
+math	NOUN	1	0
+mathematic	NOUN	1	0
+mathematical	ADJ	1	0
+matrix	NOUN	1	0
+matter	ADV|NOUN|VERB	1	0
+mature	ADJ|VERB	1	0
+maturity	NOUN	0	1
+maximize	VERB	0	1
+maximum	ADJ|NOUN	1	0
+may	VERB	1	0
+maybe	ADV	1	0
+me	PRON	1	0
+meal	NOUN	1	0
+mean	NOUN|VERB	1	0
+meaning	NOUN	1	0
+meaningful	ADJ	1	0
+means	NOUN	0	1
+meantime	NOUN	0	1
+meanwhile	ADV	1	0
+measure	NOUN|VERB	1	0
+measurement	NOUN	1	0
+meat	NOUN	1	0
+mechanic	NOUN	1	0
+mechanical	ADJ	1	0
+mechanism	NOUN	1	0
+median	ADJ|NOUN	0	1
+medical	ADJ	1	0
+medication	NOUN	1	0
+medicine	NOUN	1	0
+medieval	ADJ	0	1
+meditation	NOUN	0	1
+medium	ADJ|NOUN	1	0
+meet	VERB	1	0
+meeting	NOUN	1	0
+melt	VERB	1	0
+melting	NOUN	0	1
+member	NOUN	1	0
+membership	NOUN	0	1
+membrane	NOUN	1	0
+memory	NOUN	1	0
+mental	ADJ	1	0
+mentally	ADV	0	1
+mention	VERB	1	0
+mentor	NOUN|VERB	0	1
+menu	NOUN	1	0
+merchant	NOUN	0	1
+mere	ADJ	0	1
+merely	ADV	1	0
+merge	VERB	0	1
+merit	NOUN|VERB	0	1
+mesh	NOUN|VERB	0	1
+mess	NOUN|VERB	0	1
+message	NOUN	1	0
+metabolic	ADJ	0	1
+metabolism	NOUN	0	1
+metal	NOUN	1	0
+metallic	ADJ	0	1
+meter	NOUN	1	0
+method	NOUN	1	0
+methodology	NOUN	0	1
+metre	NOUN	1	0
+metric	ADJ|NOUN	0	1
+mexican	ADJ	0	1
+mg	ADJ|NOUN	0	1
+micro	ADJ|NOUN	0	1
+microbe	NOUN	0	1
+microwave	NOUN|VERB	0	1
+mid	ADJ|NOUN	1	0
+middle	ADJ|NOUN	1	0
+might	VERB	1	0
+migrate	VERB	0	1
+migration	NOUN	0	1
+mild	ADJ	1	0
+mile	NOUN	1	0
+military	ADJ|NOUN	1	0
+milk	NOUN	1	0
+mill	NOUN	1	0
+million	NOUN	1	0
+mimic	VERB	0	1
+min	NOUN	0	1
+mind	NOUN|VERB	1	0
+mine	NOUN|PRON	1	0
+mineral	NOUN	1	0
+mini	ADJ|NOUN	0	1
+minimal	ADJ	1	0
+minimize	VERB	1	0
+minimum	ADJ|NOUN	1	0
+mining	NOUN	1	0
+minister	NOUN	0	1
+minor	ADJ|NOUN	1	0
+minority	NOUN	1	0
+mint	NOUN|VERB	0	1
+minute	NOUN	1	0
+miracle	NOUN	0	1
+mirror	NOUN|VERB	1	0
+miss	VERB	1	0
+mission	NOUN	1	0
+mistake	NOUN	1	0
+mitigate	VERB	0	1
+mix	NOUN|VERB	1	0
+mixed	ADJ	1	0
+mixture	NOUN	1	0
+mm	NOUN	1	0
+mobile	ADJ	1	0
+mobility	NOUN	0	1
+mode	NOUN	1	0
+model	NOUN	1	0
+modeling	NOUN	0	1
+moderate	ADJ|VERB	1	0
+modern	ADJ	1	0
+modest	ADJ	0	1
+modification	NOUN	1	0
+modify	VERB	1	0
+module	NOUN	1	0
+moist	ADJ	0	1
+moisture	NOUN	1	0
+mold	NOUN|VERB	1	0
+molecular	ADJ	0	1
+molecule	NOUN	1	0
+mom	NOUN	0	1
+moment	NOUN	1	0
+momentum	NOUN	0	1
+monastery	NOUN	0	1
+monetary	ADJ	0	1
+money	NOUN	1	0
+monitor	NOUN|VERB	1	0
+monitoring	NOUN	1	0
+monk	NOUN	0	1
+monkey	NOUN	0	1
+monopoly	NOUN	0	1
+monster	NOUN	0	1
+month	NOUN	1	0
+monthly	ADJ|ADV	1	0
+monument	NOUN	0	1
+mood	NOUN	1	0
+moon	NOUN	1	0
+moral	ADJ|NOUN	1	0
+more	ADJ|ADV	1	0
+moreover	ADV	1	0
+morning	NOUN	1	0
+mortality	NOUN	0	1
+mortgage	NOUN	0	1
+mosquito	NOUN	0	1
+most	ADJ|ADV	1	0
+mostly	ADV	1	0
+mother	NOUN	1	0
+motion	NOUN	1	0
+motivate	VERB	0	1
+motivation	NOUN	1	0
+motive	NOUN	0	1
+motor	NOUN	1	0
+motorcycle	NOUN	0	1
+mount	NOUN|VERB	1	0
+mountain	NOUN	1	0
+mouse	NOUN	1	0
+mouth	NOUN	1	0
+move	NOUN|VERB	1	0
+movement	NOUN	1	0
+movie	NOUN	1	0
+mph	NOUN	0	1
+much	ADJ|ADV	1	0
+mud	NOUN	0	1
+mulch	NOUN|VERB	0	1
+multi	ADJ	1	0
+multiple	ADJ	1	0
+multiply	VERB	1	0
+municipal	ADJ	0	1
+municipality	NOUN	0	1
+murder	NOUN|VERB	1	0
+muscle	NOUN	1	0
+muscular	ADJ	0	1
+museum	NOUN	1	0
+mushroom	NOUN	0	1
+music	NOUN	1	0
+musical	ADJ	1	0
+musician	NOUN	0	1
+muslim	ADJ	0	1
+must	VERB	1	0
+mutation	NOUN	0	1
+mutual	ADJ	0	1
+my	PRON	1	0
+myself	PRON	1	0
+mysterious	ADJ	0	1
+mystery	NOUN	0	1
+myth	NOUN	0	1
+nail	NOUN|VERB	1	0
+naked	ADJ	0	1
+name	NOUN|VERB	1	0
+namely	ADV	0	1
+narrative	NOUN	1	0
+narrow	ADJ|VERB	1	0
+nation	NOUN	1	0
+national	ADJ	1	0
+native	ADJ|NOUN	1	0
+natural	ADJ	1	0
+naturally	ADV	1	0
+nature	NOUN	1	0
+naval	ADJ	0	1
+navigate	VERB	1	0
+navigation	NOUN	0	1
+near	ADJ|ADP	1	0
+nearby	ADJ|ADV	1	0
+nearly	ADV	1	0
+necessarily	ADV	1	0
+necessary	ADJ	1	0
+necessity	NOUN	0	1
+neck	NOUN	1	0
+need	NOUN|VERB	1	0
+needle	NOUN	1	0
+negative	ADJ	1	0
+negatively	ADV	0	1
+neglect	NOUN|VERB	0	1
+negotiate	VERB	0	1
+negotiation	NOUN	0	1
+neighbor	NOUN|VERB	1	0
+neighborhood	NOUN	1	0
+neighboring	NOUN	0	1
+neighbour	NOUN|VERB	0	1
+neither	CCONJ|DET	1	0
+nerve	NOUN	1	0
+nervous	ADJ	1	0
+nest	NOUN|VERB	1	0
+net	ADJ|NOUN	1	0
+network	NOUN	1	0
+networking	NOUN	0	1
+neural	ADJ	0	1
+neuron	NOUN	0	1
+neutral	ADJ	1	0
+never	ADV	1	0
+nevertheless	ADV	1	0
+new	ADJ	1	0
+newly	ADV	1	0
+news	NOUN	1	0
+newspaper	NOUN	1	0
+next	ADJ|ADV	1	0
+nice	ADJ	1	0
+nicely	ADV	0	1
+niche	NOUN	0	1
+night	NOUN	1	0
+nineteenth	ADJ	0	1
+nitrogen	NOUN	1	0
+no	ADV|DET	1	0
+noble	ADJ|NOUN	0	1
+nobody	PRON	1	0
+node	NOUN	1	0
+noise	NOUN	1	0
+non	ADJ	1	0
+none	NOUN	1	0
+nonetheless	ADV	0	1
+nor	CCONJ	1	0
+norm	NOUN	1	0
+normal	ADJ	1	0
+normally	ADV	1	0
+north	ADJ|ADV|NOUN	1	0
+northern	ADJ	1	0
+nose	NOUN	1	0
+not	PART	1	0
+notable	ADJ	1	0
+notably	ADV	0	1
+note	NOUN|VERB	1	0
+nothing	PRON	1	0
+notice	NOUN|VERB	1	0
+noticeable	ADJ	0	1
+notify	VERB	0	1
+notion	NOUN	1	0
+noun	NOUN	1	0
+novel	ADJ|NOUN	1	0
+now	ADV	1	0
+nowadays	ADV	0	1
+nowhere	ADV	0	1
+nuclear	ADJ	1	0
+nucleus	NOUN	0	1
+number	NOUN	1	0
+numerous	ADJ	1	0
+nurse	NOUN|VERB	0	1
+nursery	NOUN	0	1
+nursing	NOUN	0	1
+nut	NOUN	1	0
+nutrient	ADJ|NOUN	1	0
+nutrition	NOUN	1	0
+nutritional	ADJ	0	1
+oak	NOUN	0	1
+obese	ADJ	0	1
+obesity	NOUN	1	0
+obey	VERB	0	1
+object	NOUN	1	0
+objective	ADJ|NOUN	1	0
+obligation	NOUN	1	0
+obscure	ADJ|VERB	0	1
+observation	NOUN	1	0
+observe	VERB	1	0
+observer	NOUN	0	1
+obstacle	NOUN	0	1
+obtain	VERB	1	0
+obvious	ADJ	1	0
+obviously	ADV	1	0
+occasion	NOUN	1	0
+occasional	ADJ	0	1
+occasionally	ADV	1	0
+occupation	NOUN	0	1
+occupy	VERB	1	0
+occur	VERB	1	0
+occurrence	NOUN	0	1
+ocean	NOUN	1	0
+odd	ADJ|NOUN	1	0
+odor	NOUN	0	1
+of	ADP	1	0
+off	ADP	1	0
+offence	NOUN	0	1
+offense	NOUN	0	1
+offensive	ADJ|NOUN	0	1
+offer	NOUN|VERB	1	0
+offering	NOUN	0	1
+office	NOUN	1	0
+officer	NOUN	1	0
+official	ADJ|NOUN	1	0
+officially	ADV	1	0
+offset	ADJ|NOUN|VERB	1	0
+often	ADV	1	0
+oh	INTJ	0	1
+oil	NOUN	1	0
+ok	ADJ|INTJ	0	1
+okay	ADJ|INTJ	1	0
+old	ADJ	1	0
+olive	ADJ|NOUN	0	1
+omit	VERB	0	1
+on	ADP	1	0
+once	ADV|SCONJ	1	0
+one	NOUN|PRON	1	0
+ongoing	ADJ	1	0
+onion	NOUN	0	1
+online	ADJ|ADV	1	0
+only	ADJ|ADV	1	0
+onset	NOUN	0	1
+onto	ADP	1	0
+open	ADJ|VERB	1	0
+opening	NOUN	1	0
+openly	ADV	0	1
+operate	VERB	1	0
+operating	NOUN	1	0
+operation	NOUN	1	0
+operational	ADJ	0	1
+operator	NOUN	1	0
+opinion	NOUN	1	0
+opponent	NOUN	0	1
+opportunity	NOUN	1	0
+oppose	VERB	1	0
+opposite	ADJ|NOUN	1	0
+opposition	NOUN	1	0
+optic	ADJ|NOUN	0	1
+optical	ADJ	0	1
+optimal	ADJ	1	0
+optimize	VERB	0	1
+option	NOUN	1	0
+optional	ADJ	0	1
+or	CCONJ	1	0
+oral	ADJ	1	0
+orange	ADJ|NOUN	1	0
+orbit	NOUN|VERB	0	1
+order	NOUN|VERB	1	0
+ordinary	ADJ	1	0
+organ	NOUN	1	0
+organic	ADJ	1	0
+organisation	NOUN	1	0
+organise	VERB	0	1
+organism	NOUN	1	0
+organization	NOUN	1	0
+organizational	ADJ	0	1
+organize	VERB	1	0
+orient	VERB	1	0
+orientation	NOUN	1	0
+origin	NOUN	1	0
+original	ADJ	1	0
+originally	ADV	1	0
+originate	VERB	1	0
+other	ADJ|NOUN	1	0
+otherwise	ADV	1	0
+ought	VERB	0	1
+our	PRON	1	0
+ours	PRON	0	1
+ourselves	PRON	1	0
+out	ADP	1	0
+outbreak	NOUN	0	1
+outcome	NOUN	1	0
+outdoor	ADJ	1	0
+outdoors	ADV	0	1
+outer	ADJ	1	0
+outlet	NOUN	1	0
+outline	NOUN|VERB	1	0
+output	NOUN	1	0
+outside	ADJ|ADP|ADV|NOUN	1	0
+outstanding	ADJ	0	1
+oven	NOUN	0	1
+over	ADP	1	0
+overall	ADJ|ADV	1	0
+overcome	VERB	1	0
+overflow	NOUN|VERB	0	1
+overhead	ADJ|ADV|NOUN	0	1
+overlap	NOUN|VERB	1	0
+overload	NOUN|VERB	0	1
+overlook	VERB	0	1
+overly	ADV	0	1
+overnight	ADJ|ADV	0	1
+overseas	ADJ|ADV	0	1
+overview	NOUN	1	0
+overweight	ADJ	0	1
+overwhelming	ADJ	0	1
+owe	VERB	1	0
+own	ADJ|VERB	1	0
+owner	NOUN	1	0
+ownership	NOUN	1	0
+oxidation	ADJ|NOUN	0	1
+oxide	NOUN	0	1
+oxygen	NOUN	1	0
+oyster	NOUN	0	1
+pace	NOUN|VERB	1	0
+pack	NOUN|VERB	1	0
+package	NOUN|VERB	1	0
+packaging	NOUN	0	1
+packet	NOUN	0	1
+pad	NOUN	1	0
+page	NOUN	1	0
+pain	NOUN	1	0
+painful	ADJ	0	1
+paint	NOUN|VERB	1	0
+painter	NOUN	0	1
+painting	NOUN	1	0
+pair	NOUN|VERB	1	0
+palace	NOUN	0	1
+pale	ADJ	0	1
+palm	NOUN	1	0
+pan	NOUN	1	0
+pandemic	NOUN	1	0
+panel	NOUN	1	0
+panic	NOUN|VERB	0	1
+paper	NOUN	1	0
+paragraph	NOUN	1	0
+parallel	ADJ|NOUN	1	0
+parameter	NOUN	1	0
+parasite	NOUN	0	1
+parent	NOUN	1	0
+parish	ADJ|NOUN	0	1
+park	NOUN|VERB	1	0
+parking	NOUN	1	0
+parliament	NOUN	0	1
+part	NOUN	1	0
+partial	ADJ	1	0
+partially	ADV	1	0
+participant	NOUN	1	0
+participate	VERB	1	0
+participation	NOUN	1	0
+particle	NOUN	1	0
+particular	ADJ	1	0
+particularly	ADV	1	0
+partly	ADV	1	0
+partner	NOUN	1	0
+partnership	NOUN	1	0
+party	NOUN	1	0
+pass	NOUN|VERB	1	0
+passage	NOUN	1	0
+passenger	NOUN	1	0
+passion	NOUN	0	1
+passive	ADJ	0	1
+passport	NOUN	0	1
+password	NOUN	1	0
+past	ADJ|ADP|NOUN	1	0
+paste	NOUN|VERB	0	1
+patch	NOUN|VERB	1	0
+patent	NOUN|VERB	0	1
+path	NOUN	1	0
+pathogen	NOUN	0	1
+pathway	NOUN	1	0
+patience	NOUN	0	1
+patient	NOUN	1	0
+patrol	NOUN|VERB	0	1
+pattern	NOUN	1	0
+pause	NOUN|VERB	0	1
+pave	VERB	0	1
+pay	VERB	1	0
+payment	NOUN	1	0
+pea	NOUN	0	1
+peace	NOUN	1	0
+peaceful	ADJ	0	1
+peak	NOUN|VERB	1	0
+peanut	NOUN	0	1
+pedal	NOUN|VERB	0	1
+pedestrian	NOUN	0	1
+peel	NOUN|VERB	0	1
+peer	NOUN	1	0
+pen	NOUN	1	0
+penalty	NOUN	1	0
+pencil	NOUN	0	1
+penetrate	VERB	0	1
+people	NOUN	1	0
+pepper	NOUN	0	1
+peptide	NOUN	0	1
+per	ADP	1	0
+perceive	VERB	1	0
+percent	NOUN	1	0
+percentage	NOUN	1	0
+perception	NOUN	1	0
+perennial	ADJ|NOUN	0	1
+perfect	ADJ	1	0
+perfectly	ADV	1	0
+perform	VERB	1	0
+performance	NOUN	1	0
+perhaps	ADV	1	0
+period	NOUN	1	0
+periodic	ADJ	0	1
+periodically	ADV	0	1
+peripheral	ADJ	0	1
+permanent	ADJ	1	0
+permanently	ADV	0	1
+permission	NOUN	1	0
+permit	NOUN|VERB	1	0
+persist	VERB	0	1
+persistent	ADJ	0	1
+person	NOUN	1	0
+personal	ADJ	1	0
+personality	NOUN	1	0
+personally	ADV	1	0
+personnel	NOUN	1	0
+perspective	NOUN	1	0
+persuade	VERB	0	1
+pertain	VERB	0	1
+pest	NOUN	1	0
+pesticide	NOUN	0	1
+pet	ADJ|NOUN	1	0
+ph	NOUN	0	1
+phase	NOUN	1	0
+phd	NOUN	0	1
+phenomenon	NOUN	1	0
+philosopher	NOUN	0	1
+philosophical	ADJ	0	1
+philosophy	NOUN	1	0
+phone	NOUN	1	0
+photo	NOUN	1	0
+photograph	NOUN|VERB	1	0
+photography	NOUN	0	1
+phrase	NOUN|VERB	1	0
+physic	NOUN	0	1
+physical	ADJ	1	0
+physically	ADV	1	0
+physician	NOUN	1	0
+physics	NOUN	0	1
+physiological	ADJ	0	1
+piano	NOUN	0	1
+pick	VERB	1	0
+picture	NOUN	1	0
+piece	NOUN	1	0
+pig	NOUN	0	1
+pigment	NOUN	0	1
+pile	NOUN|VERB	1	0
+pill	NOUN	0	1
+pillar	NOUN	0	1
+pilot	NOUN	1	0
+pin	NOUN|VERB	1	0
+pine	ADJ|NOUN	0	1
+pink	ADJ|NOUN	0	1
+pioneer	NOUN|VERB	0	1
+pipe	NOUN	1	0
+pipeline	NOUN	0	1
+pit	NOUN|VERB	1	0
+pitch	NOUN|VERB	1	0
+pixel	ADJ|NOUN	0	1
+pizza	NOUN	0	1
+place	NOUN|VERB	1	0
+placement	NOUN	0	1
+plague	NOUN|VERB	0	1
+plain	ADJ|NOUN	1	0
+plan	NOUN|VERB	1	0
+plane	NOUN	1	0
+planet	NOUN	1	0
+planning	NOUN	1	0
+plant	NOUN|VERB	1	0
+plantation	NOUN	0	1
+planting	NOUN	0	1
+plaque	NOUN	0	1
+plasma	NOUN	0	1
+plastic	ADJ|NOUN	1	0
+plate	NOUN	1	0
+platform	NOUN	1	0
+play	NOUN|VERB	1	0
+player	NOUN	1	0
+playing	NOUN	0	1
+pleasant	ADJ	0	1
+please	INTJ	1	0
+pleasure	NOUN	0	1
+plenty	NOUN	1	0
+plot	NOUN|VERB	1	0
+plug	NOUN|VERB	1	0
+plus	CCONJ	1	0
+pm	NOUN	0	1
+pocket	NOUN	1	0
+poem	NOUN	1	0
+poet	NOUN	0	1
+poetry	NOUN	0	1
+point	NOUN|VERB	1	0
+pointer	NOUN	0	1
+poison	NOUN|VERB	0	1
+polar	ADJ	0	1
+pole	NOUN	1	0
+police	NOUN	1	0
+policy	NOUN	1	0
+polish	ADJ|NOUN|VERB	0	1
+polite	ADJ	0	1
+politic	NOUN	1	0
+political	ADJ	1	0
+politically	ADV	0	1
+politician	NOUN	0	1
+pollution	NOUN	1	0
+polymer	NOUN	0	1
+pond	NOUN	0	1
+pool	NOUN	1	0
+poor	ADJ	1	0
+poorly	ADV	1	0
+pop	NOUN|VERB	1	0
+popular	ADJ	1	0
+popularity	NOUN	0	1
+population	NOUN	1	0
+port	NOUN	1	0
+portable	ADJ	0	1
+portfolio	NOUN	0	1
+portion	NOUN	1	0
+portrait	NOUN	0	1
+portray	VERB	0	1
+pose	NOUN|VERB	1	0
+position	NOUN	1	0
+positive	ADJ	1	0
+positively	ADV	0	1
+possess	VERB	1	0
+possession	NOUN	1	0
+possibility	NOUN	1	0
+possible	ADJ	1	0
+possibly	ADV	1	0
+post	ADJ|NOUN|VERB	1	0
+poster	NOUN	0	1
+posture	NOUN	0	1
+pot	NOUN	1	0
+potassium	NOUN	0	1
+potato	NOUN	1	0
+potential	ADJ|NOUN	1	0
+potentially	ADV	1	0
+pound	NOUN	1	0
+pour	VERB	1	0
+poverty	NOUN	1	0
+powder	NOUN	1	0
+power	NOUN	1	0
+powerful	ADJ	1	0
+practical	ADJ	1	0
+practically	ADV	0	1
+practice	NOUN|VERB	1	0
+practise	NOUN|VERB	0	1
+practitioner	NOUN	0	1
+praise	NOUN|VERB	1	0
+pray	VERB	0	1
+prayer	NOUN	0	1
+pre	ADJ|NOUN|VERB	1	0
+precaution	NOUN	0	1
+precede	VERB	0	1
+precious	ADJ	0	1
+precipitation	NOUN	0	1
+precise	ADJ	1	0
+precisely	ADV	1	0
+precision	NOUN	0	1
+predator	NOUN	0	1
+predict	VERB	1	0
+prediction	NOUN	0	1
+predominantly	ADV	0	1
+prefer	VERB	1	0
+preferably	ADV	0	1
+preference	NOUN	1	0
+preferred	ADJ	0	1
+prefix	NOUN|VERB	0	1
+pregnancy	NOUN	1	0
+pregnant	ADJ	1	0
+preliminary	ADJ	0	1
+premise	NOUN	0	1
+premium	NOUN	0	1
+preparation	NOUN	1	0
+prepare	VERB	1	0
+prepared	ADJ	1	0
+prescribe	VERB	0	1
+prescription	NOUN	0	1
+presence	NOUN	1	0
+present	ADJ|VERB	1	0
+presentation	NOUN	1	0
+preservation	NOUN	0	1
+preserve	VERB	1	0
+president	NOUN	1	0
+presidential	ADJ	0	1
+press	NOUN|VERB	1	0
+pressure	NOUN	1	0
+presumably	ADV	0	1
+presume	VERB	0	1
+pretend	VERB	0	1
+pretty	ADV	1	0
+prevail	VERB	0	1
+prevalence	NOUN	0	1
+prevalent	ADJ	0	1
+prevent	VERB	1	0
+prevention	NOUN	1	0
+previous	ADJ	1	0
+previously	ADV	1	0
+prey	NOUN|VERB	0	1
+price	NOUN	1	0
+pricing	NOUN	0	1
+pride	NOUN	0	1
+priest	NOUN	0	1
+primarily	ADV	1	0
+primary	ADJ	1	0
+prime	ADJ|NOUN|VERB	1	0
+primitive	ADJ|NOUN	0	1
+principal	ADJ|NOUN	1	0
+principle	NOUN	1	0
+print	NOUN|VERB	1	0
+printer	NOUN	0	1
+printing	NOUN	0	1
+prior	ADJ|ADV	1	0
+prioritize	VERB	0	1
+priority	NOUN	1	0
+prison	NOUN	1	0
+prisoner	NOUN	0	1
+privacy	NOUN	1	0
+private	ADJ	1	0
+privilege	NOUN	0	1
+prize	NOUN|VERB	0	1
+pro	ADJ|NOUN	1	0
+probability	NOUN	1	0
+probable	ADJ	0	1
+probably	ADV	1	0
+probe	NOUN|VERB	0	1
+problem	NOUN	1	0
+problematic	ADJ	0	1
+procedure	NOUN	1	0
+proceed	NOUN|VERB	1	0
+proceeding	NOUN	0	1
+process	NOUN|VERB	1	0
+processing	NOUN	1	0
+processor	NOUN	0	1
+produce	VERB	1	0
+producer	NOUN	1	0
+product	NOUN	1	0
+production	NOUN	1	0
+productive	ADJ	1	0
+productivity	NOUN	0	1
+profession	NOUN	0	1
+professional	ADJ|NOUN	1	0
+professor	NOUN	1	0
+profile	NOUN	1	0
+profit	NOUN	1	0
+profitable	ADJ	0	1
+profound	ADJ	0	1
+program	NOUN	1	0
+programme	NOUN	1	0
+programmer	NOUN	0	1
+programming	NOUN	1	0
+progress	NOUN|VERB	1	0
+progression	NOUN	0	1
+progressive	ADJ	0	1
+prohibit	VERB	1	0
+project	NOUN	1	0
+projection	NOUN	0	1
+prolonged	ADJ	0	1
+prominent	ADJ	1	0
+promise	NOUN|VERB	1	0
+promote	VERB	1	0
+promotion	NOUN	1	0
+prompt	ADJ|NOUN|VERB	1	0
+promptly	ADV	0	1
+prone	ADJ	1	0
+pronounce	VERB	0	1
+pronunciation	NOUN	0	1
+proof	NOUN	1	0
+propagate	VERB	0	1
+proper	ADJ	1	0
+properly	ADV	1	0
+property	NOUN	1	0
+proportion	NOUN	1	0
+proportional	ADJ	0	1
+proposal	NOUN	1	0
+propose	VERB	1	0
+prospect	NOUN	0	1
+protect	VERB	1	0
+protection	NOUN	1	0
+protective	ADJ	1	0
+protein	NOUN	1	0
+protest	NOUN|VERB	1	0
+protocol	NOUN	1	0
+prototype	NOUN	0	1
+proud	ADJ	0	1
+prove	VERB	1	0
+provide	VERB	1	0
+provider	NOUN	1	0
+province	NOUN	1	0
+provincial	ADJ	0	1
+provision	NOUN	1	0
+proximity	NOUN	0	1
+psychological	ADJ	1	0
+psychologist	NOUN	0	1
+psychology	NOUN	0	1
+public	ADJ|NOUN	1	0
+publication	NOUN	1	0
+publicly	ADV	0	1
+publish	VERB	1	0
+publisher	NOUN	0	1
+pull	NOUN|VERB	1	0
+pulse	NOUN|VERB	0	1
+pump	NOUN|VERB	1	0
+punch	NOUN|VERB	0	1
+punish	VERB	0	1
+punishment	NOUN	1	0
+pupil	NOUN	0	1
+purchase	NOUN|VERB	1	0
+pure	ADJ	1	0
+purely	ADV	0	1
+purple	ADJ|NOUN	0	1
+purpose	NOUN	1	0
+pursue	VERB	1	0
+pursuit	NOUN	0	1
+push	NOUN|VERB	1	0
+put	VERB	1	0
+puzzle	NOUN|VERB	0	1
+pyramid	NOUN	0	1
+qualification	NOUN	0	1
+qualified	ADJ	1	0
+qualify	VERB	0	1
+quality	NOUN	1	0
+quantitative	ADJ	0	1
+quantity	NOUN	1	0
+quantum	ADJ|NOUN	1	0
+quarter	NOUN	1	0
+queen	NOUN	0	1
+query	NOUN|VERB	0	1
+question	NOUN	1	0
+quick	ADJ	1	0
+quickly	ADV	1	0
+quiet	ADJ	1	0
+quit	VERB	1	0
+quite	ADV|DET	1	0
+quote	NOUN|VERB	1	0
+rabbit	NOUN	0	1
+race	NOUN	1	0
+racism	NOUN	0	1
+rack	NOUN|VERB	0	1
+radar	NOUN	0	1
+radiation	NOUN	1	0
+radical	ADJ|NOUN	0	1
+radio	NOUN	1	0
+radius	NOUN	0	1
+rage	NOUN|VERB	0	1
+raid	NOUN|VERB	0	1
+rail	NOUN	1	0
+railroad	NOUN	0	1
+railway	NOUN	1	0
+rain	NOUN|VERB	1	0
+rainfall	NOUN	0	1
+raise	VERB	1	0
+ramp	NOUN|VERB	0	1
+random	ADJ	1	0
+randomly	ADV	0	1
+range	NOUN|VERB	1	0
+rank	NOUN|VERB	1	0
+rape	NOUN|VERB	0	1
+rapid	ADJ	1	0
+rapidly	ADV	1	0
+rare	ADJ	1	0
+rarely	ADV	1	0
+rat	NOUN	0	1
+rate	NOUN	1	0
+rather	ADV	1	0
+rating	NOUN	1	0
+ratio	NOUN	1	0
+rational	ADJ	0	1
+raw	ADJ	1	0
+ray	NOUN	1	0
+re	NOUN|VERB	1	0
+reach	VERB	1	0
+react	VERB	1	0
+reaction	NOUN	1	0
+reactor	NOUN	0	1
+read	VERB	1	0
+reader	NOUN	1	0
+readily	ADV	1	0
+reading	NOUN	1	0
+ready	ADJ	1	0
+real	ADJ	1	0
+realise	VERB	0	1
+realistic	ADJ	0	1
+reality	NOUN	1	0
+realize	VERB	1	0
+really	ADV	1	0
+realm	NOUN	0	1
+rear	ADJ|NOUN	1	0
+reason	NOUN	1	0
+reasonable	ADJ	1	0
+reasonably	ADV	0	1
+reasoning	NOUN	1	0
+rebel	ADJ|NOUN|VERB	0	1
+rebuild	VERB	0	1
+recall	NOUN|VERB	1	0
+receipt	NOUN	0	1
+receive	VERB	1	0
+receiver	NOUN	0	1
+recent	ADJ	1	0
+recently	ADV	1	0
+reception	NOUN	0	1
+receptor	NOUN	0	1
+recipe	NOUN	1	0
+recipient	NOUN	0	1
+recognise	VERB	1	0
+recognition	NOUN	1	0
+recognize	VERB	1	0
+recommend	VERB	1	0
+recommendation	NOUN	1	0
+reconstruction	NOUN	0	1
+record	NOUN|VERB	1	0
+recording	NOUN	1	0
+recover	VERB	1	0
+recovery	NOUN	1	0
+recreational	ADJ	0	1
+recruit	NOUN|VERB	0	1
+rectangular	ADJ	0	1
+recur	VERB	0	1
+recycle	VERB	0	1
+recycling	NOUN	0	1
+red	ADJ	1	0
+reduce	VERB	1	0
+reduction	NOUN	1	0
+reef	NOUN	0	1
+refer	VERB	1	0
+reference	NOUN|VERB	1	0
+refine	VERB	0	1
+reflect	VERB	1	0
+reflection	NOUN	1	0
+reform	NOUN|VERB	1	0
+refugee	NOUN	0	1
+refuse	VERB	1	0
+regain	VERB	0	1
+regard	NOUN|VERB	1	0
+regardless	ADV	1	0
+regime	NOUN	1	0
+region	NOUN	1	0
+regional	ADJ	1	0
+register	NOUN|VERB	1	0
+registration	NOUN	0	1
+regression	NOUN	0	1
+regret	NOUN|VERB	0	1
+regular	ADJ	1	0
+regularly	ADV	1	0
+regulate	VERB	1	0
+regulation	NOUN	1	0
+regulator	NOUN	0	1
+regulatory	ADJ	0	1
+reign	NOUN|VERB	0	1
+reinforce	VERB	1	0
+reinforcement	NOUN	0	1
+reject	VERB	1	0
+rejection	NOUN	0	1
+relate	VERB	1	0
+related	ADJ	1	0
+relation	NOUN	1	0
+relationship	NOUN	1	0
+relative	ADJ|NOUN	1	0
+relatively	ADV	1	0
+relax	VERB	1	0
+relaxed	ADJ	0	1
+relay	NOUN|VERB	0	1
+release	NOUN|VERB	1	0
+relevant	ADJ	1	0
+reliability	NOUN	0	1
+reliable	ADJ	1	0
+relief	NOUN	1	0
+relieve	VERB	0	1
+religion	NOUN	1	0
+religious	ADJ	1	0
+relocate	VERB	0	1
+reluctant	ADJ	0	1
+rely	VERB	1	0
+remain	VERB	1	0
+remainder	NOUN	0	1
+remark	NOUN|VERB	0	1
+remarkable	ADJ	0	1
+remedy	NOUN|VERB	0	1
+remember	VERB	1	0
+remind	VERB	1	0
+reminder	NOUN	0	1
+remote	ADJ	1	0
+remotely	ADV	0	1
+removal	NOUN	1	0
+remove	VERB	1	0
+render	VERB	1	0
+renew	VERB	0	1
+renewable	ADJ|NOUN	0	1
+rent	NOUN|VERB	1	0
+rental	ADJ|NOUN	0	1
+repair	NOUN|VERB	1	0
+repeat	VERB	1	0
+repeatedly	ADV	1	0
+repetition	NOUN	0	1
+replace	VERB	1	0
+replacement	NOUN	1	0
+replicate	VERB	0	1
+reply	NOUN|VERB	1	0
+report	NOUN|VERB	1	0
+reportedly	ADV	0	1
+reporting	NOUN	0	1
+represent	VERB	1	0
+representation	NOUN	1	0
+representative	ADJ|NOUN	1	0
+reproduce	VERB	0	1
+reproduction	NOUN	0	1
+reproductive	ADJ	0	1
+reputation	NOUN	1	0
+request	NOUN|VERB	1	0
+require	VERB	1	0
+requirement	NOUN	1	0
+rescue	NOUN|VERB	1	0
+research	NOUN	1	0
+researcher	NOUN	1	0
+resemble	VERB	1	0
+reservation	NOUN	0	1
+reserve	NOUN|VERB	1	0
+reservoir	NOUN	0	1
+reset	NOUN|VERB	0	1
+reside	VERB	0	1
+residence	NOUN	1	0
+resident	ADJ|NOUN	1	0
+residential	ADJ	1	0
+residue	NOUN	0	1
+resilience	NOUN	0	1
+resin	NOUN	0	1
+resist	VERB	1	0
+resistance	NOUN	1	0
+resistant	ADJ	1	0
+resolution	NOUN	1	0
+resolve	VERB	1	0
+resort	NOUN|VERB	1	0
+resource	NOUN	1	0
+respect	NOUN|VERB	1	0
+respective	ADJ	0	1
+respectively	ADV	1	0
+respiratory	ADJ	0	1
+respond	VERB	1	0
+response	NOUN	1	0
+responsibility	NOUN	1	0
+responsible	ADJ	1	0
+rest	NOUN|VERB	1	0
+restaurant	NOUN	1	0
+restoration	NOUN	0	1
+restore	VERB	1	0
+restrict	VERB	1	0
+restriction	NOUN	1	0
+result	NOUN|VERB	1	0
+resume	NOUN|VERB	0	1
+retail	ADJ|NOUN	0	1
+retailer	NOUN	0	1
+retain	VERB	1	0
+retention	NOUN	0	1
+retire	VERB	0	1
+retirement	NOUN	0	1
+retreat	NOUN|VERB	0	1
+retrieve	VERB	0	1
+return	NOUN|VERB	1	0
+reuse	NOUN|VERB	0	1
+reveal	VERB	1	0
+revenue	NOUN	1	0
+reverse	ADJ|NOUN|VERB	1	0
+review	NOUN|VERB	1	0
+revise	VERB	0	1
+revive	VERB	0	1
+revolution	NOUN	1	0
+revolutionary	ADJ|NOUN	0	1
+revolve	VERB	0	1
+reward	NOUN|VERB	1	0
+rhythm	NOUN	0	1
+rib	NOUN	0	1
+rice	NOUN	1	0
+rich	ADJ	1	0
+rid	ADJ|VERB	1	0
+ride	NOUN|VERB	1	0
+rider	NOUN	0	1
+ridge	NOUN	0	1
+right	ADJ|ADV|NOUN	1	0
+rigid	ADJ	0	1
+rim	NOUN	0	1
+ring	NOUN|VERB	1	0
+rinse	NOUN|VERB	0	1
+rip	VERB	0	1
+rise	NOUN|VERB	1	0
+risk	NOUN	1	0
+risky	ADJ	0	1
+ritual	ADJ|NOUN	0	1
+rival	ADJ|NOUN|VERB	0	1
+river	NOUN	1	0
+road	NOUN	1	0
+robot	NOUN	1	0
+robust	ADJ	0	1
+rock	NOUN	1	0
+rocket	NOUN	0	1
+rocky	ADJ	0	1
+rod	NOUN	0	1
+role	NOUN	1	0
+roll	NOUN|VERB	1	0
+roman	ADJ	1	0
+romantic	ADJ	0	1
+roof	NOUN	1	0
+room	NOUN	1	0
+root	NOUN	1	0
+rope	NOUN	0	1
+rose	NOUN	0	1
+rot	NOUN|VERB	0	1
+rotate	VERB	1	0
+rotation	NOUN	1	0
+rotor	NOUN	0	1
+rough	ADJ	1	0
+roughly	ADV	1	0
+round	ADJ|ADV|NOUN|VERB	1	0
+rounded	ADJ	0	1
+route	NOUN	1	0
+router	NOUN	0	1
+routine	ADJ|NOUN	1	0
+routinely	ADV	0	1
+row	NOUN	1	0
+royal	ADJ	0	1
+rub	VERB	0	1
+rubber	NOUN	1	0
+ruin	NOUN|VERB	1	0
+rule	NOUN|VERB	1	0
+ruler	NOUN	1	0
+run	NOUN|VERB	1	0
+runner	NOUN	0	1
+rural	ADJ	1	0
+rush	NOUN|VERB	1	0
+russian	ADJ	1	0
+rust	NOUN|VERB	0	1
+sacred	ADJ	0	1
+sacrifice	NOUN|VERB	1	0
+sad	ADJ	0	1
+sadly	ADV	0	1
+safe	ADJ	1	0
+safeguard	NOUN|VERB	0	1
+safely	ADV	1	0
+safety	NOUN	1	0
+sail	NOUN|VERB	0	1
+saint	NOUN	0	1
+sake	NOUN	0	1
+salad	NOUN	0	1
+salary	NOUN	1	0
+sale	NOUN	1	0
+salmon	NOUN	0	1
+salt	NOUN	1	0
+same	ADJ	1	0
+sample	NOUN|VERB	1	0
+sand	NOUN|VERB	1	0
+sandwich	NOUN|VERB	0	1
+sandy	ADJ	0	1
+satellite	NOUN	1	0
+satisfaction	NOUN	0	1
+satisfied	ADJ	0	1
+satisfy	VERB	1	0
+sauce	NOUN	0	1
+save	VERB	1	0
+saving	NOUN	1	0
+saw	NOUN|VERB	0	1
+say	VERB	1	0
+scale	NOUN|VERB	1	0
+scan	NOUN|VERB	1	0
+scatter	VERB	0	1
+scenario	NOUN	1	0
+scene	NOUN	1	0
+schedule	NOUN|VERB	1	0
+scheme	NOUN	1	0
+scholar	NOUN	1	0
+scholarship	NOUN	0	1
+school	NOUN	1	0
+science	NOUN	1	0
+scientific	ADJ	1	0
+scientist	NOUN	1	0
+scope	NOUN	1	0
+score	NOUN|VERB	1	0
+scrap	NOUN|VERB	0	1
+scrape	NOUN|VERB	0	1
+scratch	NOUN|VERB	1	0
+screen	NOUN|VERB	1	0
+screening	NOUN	0	1
+screw	NOUN|VERB	1	0
+script	NOUN	1	0
+sculpture	NOUN	0	1
+sea	NOUN	1	0
+seal	NOUN|VERB	1	0
+search	NOUN|VERB	1	0
+season	NOUN	1	0
+seasonal	ADJ	0	1
+seat	NOUN|VERB	1	0
+second	ADJ|NOUN	1	0
+secondary	ADJ	1	0
+secondly	ADV	0	1
+secret	ADJ|NOUN	1	0
+secretary	NOUN	0	1
+section	NOUN	1	0
+sector	NOUN	1	0
+secure	ADJ|VERB	1	0
+security	NOUN	1	0
+sediment	NOUN	0	1
+see	VERB	1	0
+seed	NOUN	1	0
+seedling	NOUN	0	1
+seek	VERB	1	0
+seem	VERB	1	0
+seemingly	ADV	0	1
+segment	NOUN	1	0
+seize	VERB	0	1
+seizure	NOUN	0	1
+seldom	ADV	0	1
+select	VERB	1	0
+selection	NOUN	1	0
+self	NOUN	1	0
+sell	VERB	1	0
+seller	NOUN	0	1
+semi	ADJ|NOUN	1	0
+send	VERB	1	0
+senior	ADJ|NOUN	1	0
+sensation	NOUN	0	1
+sense	NOUN	1	0
+sensible	ADJ	0	1
+sensitive	ADJ	1	0
+sensitivity	NOUN	0	1
+sensor	NOUN	1	0
+sensory	ADJ	0	1
+sentence	NOUN|VERB	1	0
+separate	ADJ|VERB	1	0
+separately	ADV	1	0
+separation	NOUN	1	0
+sequence	NOUN	1	0
+serial	ADJ|NOUN	0	1
+series	NOUN	1	0
+serious	ADJ	1	0
+seriously	ADV	1	0
+servant	NOUN	0	1
+serve	VERB	1	0
+server	NOUN	1	0
+service	NOUN	1	0
+session	NOUN	1	0
+set	NOUN|VERB	1	0
+setting	NOUN	1	0
+settle	VERB	1	0
+settlement	NOUN	1	0
+settler	NOUN	0	1
+setup	NOUN	1	0
+several	ADJ	1	0
+severe	ADJ	1	0
+severely	ADV	0	1
+severity	NOUN	0	1
+sex	NOUN	1	0
+sexual	ADJ	1	0
+sexually	ADV	0	1
+shade	NOUN|VERB	1	0
+shadow	NOUN	0	1
+shaft	NOUN	0	1
+shake	NOUN|VERB	1	0
+shall	VERB	1	0
+shallow	ADJ	1	0
+shame	NOUN|VERB	0	1
+shape	NOUN|VERB	1	0
+share	NOUN|VERB	1	0
+shareholder	NOUN	0	1
+sharing	NOUN	0	1
+shark	NOUN	0	1
+sharp	ADJ	1	0
+she	PRON	1	0
+shed	NOUN|VERB	1	0
+sheep	NOUN	0	1
+sheet	NOUN	1	0
+shelf	NOUN	1	0
+shell	NOUN	1	0
+shelter	NOUN|VERB	1	0
+shield	NOUN|VERB	1	0
+shift	NOUN|VERB	1	0
+shine	NOUN|VERB	0	1
+ship	NOUN|VERB	1	0
+shipping	NOUN	0	1
+shirt	NOUN	0	1
+shock	NOUN|VERB	1	0
+shoe	NOUN	1	0
+shoot	NOUN|VERB	1	0
+shop	NOUN|VERB	1	0
+shopping	NOUN	1	0
+shore	NOUN	0	1
+short	ADJ	1	0
+shortage	NOUN	0	1
+shorten	VERB	0	1
+shortly	ADV	1	0
+shot	NOUN	1	0
+should	VERB	1	0
+shoulder	NOUN	1	0
+shout	NOUN|VERB	0	1
+show	NOUN|VERB	1	0
+showcase	NOUN|VERB	0	1
+shower	NOUN|VERB	1	0
+shrink	VERB	0	1
+shrub	NOUN	0	1
+shut	VERB	1	0
+shuttle	NOUN	0	1
+shy	ADJ|VERB	0	1
+sibling	NOUN	0	1
+sick	ADJ	1	0
+side	NOUN	1	0
+sight	NOUN	1	0
+sign	NOUN|VERB	1	0
+signal	NOUN|VERB	1	0
+signature	NOUN	1	0
+significance	NOUN	1	0
+significant	ADJ	1	0
+significantly	ADV	1	0
+silence	NOUN|VERB	0	1
+silent	ADJ	0	1
+silicon	NOUN	0	1
+silver	ADJ|NOUN	1	0
+similar	ADJ	1	0
+similarity	NOUN	0	1
+similarly	ADV	1	0
+simple	ADJ	1	0
+simplify	VERB	0	1
+simply	ADV	1	0
+simulate	VERB	0	1
+simulation	NOUN	0	1
+simultaneously	ADV	1	0
+sin	NOUN	1	0
+since	SCONJ	1	0
+sing	VERB	1	0
+singer	NOUN	0	1
+singing	NOUN	0	1
+single	ADJ	1	0
+singular	ADJ	0	1
+sink	NOUN|VERB	1	0
+sister	NOUN	1	0
+sit	VERB	1	0
+site	NOUN	1	0
+situate	VERB	0	1
+situation	NOUN	1	0
+sixth	ADJ|ADV	0	1
+size	NOUN	1	0
+sized	ADJ	1	0
+sketch	NOUN|VERB	0	1
+skill	NOUN	1	0
+skilled	ADJ	0	1
+skin	NOUN	1	0
+skip	VERB	1	0
+skull	NOUN	0	1
+sky	NOUN	1	0
+slave	NOUN	1	0
+slavery	NOUN	0	1
+sleep	NOUN|VERB	1	0
+slice	NOUN|VERB	0	1
+slide	NOUN|VERB	1	0
+slight	ADJ	1	0
+slightly	ADV	1	0
+slip	NOUN|VERB	1	0
+slope	NOUN|VERB	1	0
+slot	NOUN	0	1
+slow	ADJ|VERB	1	0
+slowly	ADV	1	0
+small	ADJ	1	0
+smart	ADJ	1	0
+smartphone	NOUN	0	1
+smell	NOUN|VERB	1	0
+smile	NOUN|VERB	0	1
+smoke	NOUN|VERB	1	0
+smoking	NOUN	1	0
+smooth	ADJ|VERB	1	0
+smoothly	ADV	0	1
+snack	NOUN	0	1
+snail	NOUN	0	1
+snake	NOUN	1	0
+snap	ADJ|NOUN|VERB	0	1
+snow	NOUN	1	0
+so	ADV|SCONJ	1	0
+soak	VERB	0	1
+soap	NOUN	0	1
+social	ADJ	1	0
+socially	ADV	0	1
+society	NOUN	1	0
+socket	NOUN	0	1
+soda	NOUN	0	1
+sodium	NOUN	0	1
+soft	ADJ	1	0
+software	NOUN	1	0
+soil	NOUN	1	0
+solar	ADJ	1	0
+soldier	NOUN	1	0
+sole	ADJ|NOUN	0	1
+solely	ADV	0	1
+solid	ADJ|NOUN	1	0
+solo	ADJ|NOUN	0	1
+soluble	ADJ	0	1
+solution	NOUN	1	0
+solve	VERB	1	0
+solvent	NOUN	0	1
+some	DET	1	0
+somebody	PRON	0	1
+somehow	ADV	1	0
+someone	PRON	1	0
+something	PRON	1	0
+sometime	ADV	0	1
+sometimes	ADV	1	0
+somewhat	ADV	1	0
+somewhere	ADV	1	0
+son	NOUN	1	0
+song	NOUN	1	0
+soon	ADV	1	0
+sophisticated	ADJ	0	1
+sore	ADJ|NOUN	0	1
+sorry	ADJ|INTJ	1	0
+sort	ADV|NOUN|VERB	1	0
+soul	NOUN	1	0
+sound	ADJ|NOUN|VERB	1	0
+soup	NOUN	0	1
+source	NOUN	1	0
+south	ADJ|ADV|NOUN	1	0
+southeast	ADJ|ADV|NOUN	0	1
+southern	ADJ	1	0
+soviet	ADJ	0	1
+soy	NOUN	0	1
+space	NOUN	1	0
+spacecraft	NOUN	0	1
+span	NOUN|VERB	1	0
+spanish	ADJ	1	0
+spare	ADJ|NOUN|VERB	1	0
+spark	NOUN|VERB	1	0
+spatial	ADJ	0	1
+speak	VERB	1	0
+speaker	NOUN	1	0
+special	ADJ	1	0
+specialist	ADJ|NOUN	1	0
+specialize	VERB	0	1
+specialized	ADJ	1	0
+specially	ADV	0	1
+specialty	NOUN	0	1
+specie	NOUN	1	0
+species	NOUN	0	1
+specific	ADJ	1	0
+specifically	ADV	1	0
+specification	NOUN	0	1
+specify	VERB	1	0
+specimen	NOUN	0	1
+spectacular	ADJ	0	1
+spectrum	NOUN	1	0
+speculate	VERB	0	1
+speech	NOUN	1	0
+speed	NOUN	1	0
+spell	NOUN|VERB	1	0
+spelling	NOUN	0	1
+spend	VERB	1	0
+spending	NOUN	0	1
+sphere	NOUN	0	1
+spice	NOUN	0	1
+spider	NOUN	1	0
+spike	NOUN|VERB	0	1
+spill	NOUN|VERB	0	1
+spin	NOUN|VERB	1	0
+spinal	ADJ|NOUN	0	1
+spine	ADJ|NOUN	0	1
+spiral	ADJ|NOUN|VERB	0	1
+spirit	NOUN	1	0
+spiritual	ADJ	1	0
+spite	NOUN	0	1
+split	NOUN|VERB	1	0
+sponge	NOUN	0	1
+sponsor	NOUN|VERB	1	0
+sport	NOUN	1	0
+spot	NOUN|VERB	1	0
+spouse	NOUN	0	1
+spray	NOUN|VERB	1	0
+spread	NOUN|VERB	1	0
+spring	NOUN	1	0
+sprout	NOUN|VERB	0	1
+square	ADJ|NOUN	1	0
+squeeze	NOUN|VERB	0	1
+stability	NOUN	1	0
+stabilize	VERB	0	1
+stable	ADJ	1	0
+stack	NOUN|VERB	1	0
+staff	NOUN	1	0
+stage	NOUN	1	0
+stain	NOUN|VERB	0	1
+stair	NOUN	0	1
+stake	NOUN|VERB	0	1
+stakeholder	NOUN	0	1
+stalk	NOUN|VERB	0	1
+stall	NOUN|VERB	0	1
+stamp	NOUN|VERB	1	0
+stance	NOUN	0	1
+stand	NOUN|VERB	1	0
+standard	ADJ|NOUN	1	0
+standing	ADJ|NOUN	0	1
+staple	ADJ|NOUN|VERB	0	1
+star	NOUN	1	0
+starch	NOUN	0	1
+start	VERB	1	0
+starter	ADJ|NOUN	0	1
+starting	NOUN	1	0
+startup	NOUN	0	1
+state	NOUN|VERB	1	0
+statement	NOUN	1	0
+static	ADJ	0	1
+station	NOUN	1	0
+statistic	NOUN	1	0
+statistical	ADJ	0	1
+statue	NOUN	0	1
+status	NOUN	1	0
+statute	NOUN	0	1
+stay	NOUN|VERB	1	0
+steadily	ADV	0	1
+steady	ADJ	0	1
+steal	VERB	1	0
+steam	NOUN|VERB	1	0
+steel	NOUN	1	0
+steep	ADJ|VERB	0	1
+steer	VERB	0	1
+stem	NOUN|VERB	1	0
+step	NOUN|VERB	1	0
+stereotype	NOUN	0	1
+stick	NOUN|VERB	1	0
+sticky	ADJ	0	1
+stiff	ADJ	0	1
+still	ADV	1	0
+stimulate	VERB	1	0
+stimulus	NOUN	0	1
+stir	NOUN|VERB	0	1
+stitch	NOUN|VERB	0	1
+stock	NOUN	1	0
+stomach	NOUN	1	0
+stone	NOUN	1	0
+stop	NOUN|VERB	1	0
+storage	NOUN	1	0
+store	NOUN|VERB	1	0
+storm	NOUN	1	0
+story	NOUN	1	0
+stove	NOUN	0	1
+straight	ADJ|ADV	1	0
+straightforward	ADJ	0	1
+strain	NOUN|VERB	1	0
+strand	NOUN|VERB	1	0
+strange	ADJ	1	0
+stranger	NOUN	0	1
+strategic	ADJ	1	0
+strategy	NOUN	1	0
+straw	NOUN	0	1
+strawberry	NOUN	0	1
+stream	NOUN	1	0
+street	NOUN	1	0
+strength	NOUN	1	0
+strengthen	VERB	1	0
+stress	NOUN|VERB	1	0
+stressful	ADJ	0	1
+stretch	NOUN|VERB	1	0
+strict	ADJ	1	0
+strictly	ADV	1	0
+strike	NOUN|VERB	1	0
+string	NOUN	1	0
+strip	NOUN|VERB	1	0
+stripe	NOUN|VERB	0	1
+strive	VERB	0	1
+stroke	NOUN	1	0
+strong	ADJ	1	0
+strongly	ADV	1	0
+structural	ADJ	1	0
+structure	NOUN	1	0
+struggle	NOUN|VERB	1	0
+student	NOUN	1	0
+studio	NOUN	0	1
+study	NOUN|VERB	1	0
+stuff	NOUN	1	0
+style	NOUN	1	0
+sub	ADJ|NOUN	1	0
+subject	ADJ|NOUN	1	0
+subjective	ADJ	0	1
+submit	VERB	1	0
+subscription	NOUN	0	1
+subsequent	ADJ	1	0
+subsequently	ADV	1	0
+substance	NOUN	1	0
+substantial	ADJ	1	0
+substantially	ADV	0	1
+substitute	NOUN|VERB	1	0
+substrate	NOUN	0	1
+subtle	ADJ	0	1
+suburb	NOUN	0	1
+succeed	VERB	1	0
+success	NOUN	1	0
+successful	ADJ	1	0
+successfully	ADV	1	0
+successor	NOUN	0	1
+such	ADJ|DET	1	0
+suck	VERB	0	1
+sudden	ADJ	1	0
+suddenly	ADV	1	0
+suffer	VERB	1	0
+suffering	NOUN	0	1
+sufficient	ADJ	1	0
+sufficiently	ADV	0	1
+sugar	NOUN	1	0
+suggest	VERB	1	0
+suggestion	NOUN	1	0
+suicide	NOUN	0	1
+suit	NOUN|VERB	1	0
+suitable	ADJ	1	0
+sum	NOUN|VERB	1	0
+summarize	VERB	0	1
+summary	NOUN	1	0
+summer	NOUN	1	0
+summit	NOUN	0	1
+sun	NOUN	1	0
+sunlight	NOUN	1	0
+sunny	ADJ	0	1
+super	ADJ|ADV	1	0
+superior	ADJ|NOUN	1	0
+supermarket	NOUN	0	1
+supervision	NOUN	0	1
+supervisor	NOUN	0	1
+supplement	NOUN|VERB	1	0
+supplier	NOUN	0	1
+supply	NOUN|VERB	1	0
+support	NOUN|VERB	1	0
+supporter	NOUN	0	1
+supportive	ADJ	0	1
+suppose	VERB	1	0
+supposedly	ADV	0	1
+suppress	VERB	0	1
+sure	ADJ	1	0
+surely	ADV	0	1
+surface	NOUN	1	0
+surge	NOUN|VERB	0	1
+surgeon	NOUN	0	1
+surgery	NOUN	1	0
+surgical	ADJ	0	1
+surname	NOUN	0	1
+surplus	ADJ|NOUN	0	1
+surprise	NOUN|VERB	1	0
+surprised	ADJ	1	0
+surprising	ADJ	0	1
+surprisingly	ADV	0	1
+surrender	NOUN|VERB	0	1
+surround	VERB	1	0
+surrounding	NOUN	0	1
+surveillance	NOUN	0	1
+survey	NOUN|VERB	1	0
+survival	NOUN	1	0
+survive	VERB	1	0
+survivor	NOUN	0	1
+susceptible	ADJ	0	1
+suspect	NOUN|VERB	1	0
+suspend	VERB	0	1
+suspension	NOUN	0	1
+suspicion	NOUN	0	1
+suspicious	ADJ	0	1
+sustain	VERB	1	0
+sustainability	NOUN	0	1
+sustainable	ADJ	1	0
+swallow	NOUN|VERB	0	1
+swamp	NOUN|VERB	0	1
+swap	NOUN|VERB	0	1
+sweat	NOUN|VERB	0	1
+swedish	ADJ	0	1
+sweep	NOUN|VERB	0	1
+sweet	ADJ|NOUN	1	0
+swell	NOUN|VERB	0	1
+swim	NOUN|VERB	0	1
+swimming	NOUN	0	1
+swing	NOUN|VERB	0	1
+switch	NOUN|VERB	1	0
+sword	NOUN	0	1
+syllable	NOUN	0	1
+symbol	NOUN	1	0
+symbolic	ADJ	0	1
+symptom	NOUN	1	0
+syndrome	NOUN	1	0
+synthesis	NOUN	0	1
+synthetic	ADJ	0	1
+system	NOUN	1	0
+systematic	ADJ	0	1
+systemic	ADJ	0	1
+tab	NOUN	0	1
+table	NOUN	1	0
+tablet	NOUN	0	1
+tackle	NOUN|VERB	1	0
+tactic	NOUN	0	1
+tag	NOUN|VERB	1	0
+tail	NOUN	1	0
+tailor	NOUN|VERB	0	1
+take	VERB	1	0
+tale	NOUN	0	1
+talent	NOUN	0	1
+talk	NOUN|VERB	1	0
+tall	ADJ	1	0
+tank	NOUN	1	0
+tap	NOUN|VERB	1	0
+tape	NOUN|VERB	1	0
+target	NOUN|VERB	1	0
+task	NOUN	1	0
+taste	NOUN|VERB	1	0
+tax	NOUN	1	0
+taxi	NOUN	0	1
+taxis	NOUN	1	0
+tea	NOUN	1	0
+teach	VERB	1	0
+teacher	NOUN	1	0
+teaching	NOUN	1	0
+team	NOUN	1	0
+tear	NOUN|VERB	1	0
+tech	NOUN	1	0
+technical	ADJ	1	0
+technically	ADV	0	1
+technician	NOUN	0	1
+technique	NOUN	1	0
+technological	ADJ	0	1
+technology	NOUN	1	0
+teen	NOUN	1	0
+teenager	NOUN	0	1
+telephone	NOUN	0	1
+telescope	NOUN	0	1
+television	NOUN	1	0
+tell	VERB	1	0
+temperature	NOUN	1	0
+template	NOUN	0	1
+temple	NOUN	1	0
+temporarily	ADV	0	1
+temporary	ADJ	1	0
+ten	NOUN	0	1
+tenant	NOUN	0	1
+tend	VERB	1	0
+tendency	NOUN	1	0
+tender	ADJ|NOUN|VERB	0	1
+tense	ADJ|NOUN	0	1
+tension	NOUN	1	0
+tent	NOUN	0	1
+term	NOUN	1	0
+terminal	ADJ|NOUN	1	0
+terminate	VERB	0	1
+terminology	NOUN	0	1
+terrain	NOUN	0	1
+terrible	ADJ	0	1
+territory	NOUN	1	0
+terrorist	ADJ|NOUN	0	1
+test	NOUN|VERB	1	0
+testimony	NOUN	0	1
+testing	NOUN	1	0
+text	NOUN	1	0
+textbook	NOUN	0	1
+texture	NOUN	1	0
+than	ADP	1	0
+thank	NOUN|VERB	1	0
+that	DET|PRON|SCONJ	1	0
+the	DET	1	0
+theater	NOUN	0	1
+theatre	NOUN	0	1
+theft	NOUN	0	1
+their	PRON	1	0
+theirs	PRON	0	1
+them	PRON	1	0
+theme	NOUN	1	0
+themselves	PRON	1	0
+then	ADV	1	0
+theoretical	ADJ	0	1
+theoretically	ADV	0	1
+theory	NOUN	1	0
+therapeutic	ADJ	0	1
+therapist	NOUN	0	1
+therapy	NOUN	1	0
+there	ADV|PRON	1	0
+thereafter	ADV	0	1
+thereby	ADV	1	0
+therefore	ADV	1	0
+thermal	ADJ	1	0
+these	DET	1	0
+thesis	NOUN	0	1
+they	PRON	1	0
+thick	ADJ	1	0
+thickness	NOUN	0	1
+thin	ADJ	1	0
+thing	NOUN	1	0
+think	VERB	1	0
+thinking	NOUN	1	0
+third	ADJ|NOUN	1	0
+this	DET	1	0
+thorough	ADJ	0	1
+thoroughly	ADV	1	0
+those	DET	1	0
+though	ADV|SCONJ	1	0
+thought	NOUN	1	0
+thousand	NOUN	1	0
+thread	NOUN|VERB	1	0
+threat	NOUN	1	0
+threaten	VERB	1	0
+threshold	NOUN	1	0
+thrive	VERB	0	1
+throat	NOUN	0	1
+throne	NOUN	0	1
+through	ADP	1	0
+throughout	ADP	1	0
+throw	VERB	1	0
+thumb	NOUN	1	0
+thus	ADV	1	0
+thyroid	NOUN	0	1
+tick	NOUN|VERB	0	1
+ticket	NOUN	1	0
+tide	NOUN	0	1
+tie	NOUN|VERB	1	0
+tier	NOUN	0	1
+tight	ADJ|ADV	1	0
+tighten	VERB	0	1
+tightly	ADV	0	1
+tile	NOUN	0	1
+till	SCONJ	1	0
+tilt	NOUN|VERB	0	1
+timber	NOUN	0	1
+time	NOUN	1	0
+timeline	NOUN	0	1
+timely	ADJ|ADV	0	1
+timer	NOUN	0	1
+timing	NOUN	1	0
+tin	NOUN	0	1
+tiny	ADJ	1	0
+tip	NOUN	1	0
+tire	NOUN	1	0
+tired	ADJ	0	1
+tissue	NOUN	1	0
+title	NOUN|VERB	1	0
+to	ADP|PART	1	0
+tobacco	NOUN	0	1
+today	NOUN	1	0
+toddler	NOUN	0	1
+toe	NOUN	0	1
+together	ADV	1	0
+toilet	NOUN	1	0
+token	ADJ|NOUN	0	1
+tolerance	NOUN	1	0
+toll	NOUN	0	1
+tomato	NOUN	1	0
+tomb	NOUN	0	1
+tomorrow	NOUN	0	1
+ton	NOUN	1	0
+tone	NOUN	1	0
+tongue	NOUN	1	0
+too	ADV	1	0
+tool	NOUN	1	0
+tooth	NOUN	1	0
+top	ADJ|NOUN	1	0
+topic	NOUN	1	0
+torque	NOUN|VERB	0	1
+torture	NOUN|VERB	0	1
+toss	VERB	0	1
+total	ADJ|NOUN	1	0
+totally	ADV	1	0
+touch	NOUN|VERB	1	0
+tough	ADJ	1	0
+tour	NOUN|VERB	1	0
+tourism	NOUN	0	1
+tourist	NOUN	1	0
+toward	ADP	1	0
+towards	ADP	1	0
+towel	NOUN	0	1
+tower	NOUN	1	0
+town	NOUN	1	0
+toxic	ADJ	1	0
+toxicity	NOUN	0	1
+toxin	NOUN	0	1
+toy	NOUN	1	0
+trace	NOUN|VERB	1	0
+track	NOUN|VERB	1	0
+tracking	NOUN	0	1
+tract	NOUN	0	1
+trade	NOUN|VERB	1	0
+trader	NOUN	0	1
+tradition	NOUN	1	0
+traditional	ADJ	1	0
+traditionally	ADV	1	0
+traffic	NOUN	1	0
+trail	NOUN	1	0
+train	NOUN|VERB	1	0
+trainer	NOUN	0	1
+training	NOUN	1	0
+trait	NOUN	1	0
+trans	ADJ|NOUN	0	1
+transaction	NOUN	1	0
+transfer	NOUN|VERB	1	0
+transform	VERB	1	0
+transformation	NOUN	0	1
+transformer	NOUN	0	1
+transit	NOUN|VERB	1	0
+transition	NOUN|VERB	1	0
+translate	VERB	1	0
+translation	NOUN	1	0
+transmission	NOUN	1	0
+transmit	VERB	1	0
+transmitter	NOUN	0	1
+transparency	NOUN	0	1
+transparent	ADJ	0	1
+transplant	NOUN|VERB	0	1
+transport	NOUN|VERB	1	0
+transportation	NOUN	1	0
+trap	NOUN|VERB	1	0
+trash	NOUN|VERB	0	1
+trauma	NOUN	0	1
+travel	NOUN|VERB	1	0
+traveler	NOUN	0	1
+tray	NOUN	0	1
+treasure	NOUN	0	1
+treat	VERB	1	0
+treatment	NOUN	1	0
+treaty	NOUN	0	1
+tree	NOUN	1	0
+tremendous	ADJ	0	1
+trend	NOUN	1	0
+trial	NOUN	1	0
+triangle	NOUN	0	1
+tribe	NOUN	1	0
+trick	NOUN|VERB	1	0
+tricky	ADJ	0	1
+trigger	NOUN|VERB	1	0
+trim	NOUN|VERB	0	1
+trip	NOUN	1	0
+triple	ADJ|NOUN|VERB	0	1
+troop	NOUN	1	0
+tropical	ADJ	1	0
+trouble	NOUN	1	0
+truck	NOUN	1	0
+true	ADJ	1	0
+truly	ADV	1	0
+trunk	NOUN	0	1
+trust	NOUN|VERB	1	0
+truth	NOUN	1	0
+try	VERB	1	0
+tube	NOUN	1	0
+tumor	NOUN	1	0
+tune	NOUN|VERB	1	0
+tunnel	NOUN	1	0
+turbine	NOUN	0	1
+turkish	ADJ	0	1
+turn	NOUN|VERB	1	0
+turtle	NOUN	0	1
+tutorial	NOUN	0	1
+twice	ADV|DET	1	0
+twin	ADJ|NOUN	0	1
+twist	NOUN|VERB	0	1
+type	NOUN	1	0
+typical	ADJ	1	0
+typically	ADV	1	0
+ultimate	ADJ	0	1
+ultimately	ADV	1	0
+ultra	ADJ	0	1
+unable	ADJ	1	0
+unaware	ADJ	0	1
+uncertain	ADJ	0	1
+uncertainty	NOUN	0	1
+unclear	ADJ	0	1
+uncomfortable	ADJ	0	1
+uncommon	ADJ	0	1
+uncover	VERB	0	1
+under	ADP	1	0
+undergo	VERB	1	0
+undergraduate	ADJ|NOUN	0	1
+underground	ADJ|ADV	1	0
+underlie	VERB	1	0
+underlying	ADJ|NOUN	0	1
+undermine	VERB	0	1
+underneath	ADP|ADV	0	1
+understand	VERB	1	0
+understanding	NOUN	1	0
+undertake	VERB	1	0
+underwater	ADJ|NOUN	0	1
+unemployment	NOUN	0	1
+uneven	ADJ	0	1
+unexpected	ADJ	0	1
+unfamiliar	ADJ	0	1
+unfortunate	ADJ	0	1
+unfortunately	ADV	1	0
+unhealthy	ADJ	0	1
+uniform	ADJ|NOUN	1	0
+union	NOUN	1	0
+unique	ADJ	1	0
+unit	NOUN	1	0
+unite	VERB	0	1
+unity	NOUN	0	1
+universal	ADJ	1	0
+universe	NOUN	1	0
+university	NOUN	1	0
+unknown	ADJ	1	0
+unless	SCONJ	1	0
+unlike	ADP	1	0
+unlikely	ADJ	1	0
+unlimited	ADJ	0	1
+unlock	VERB	0	1
+unnecessary	ADJ	0	1
+unpleasant	ADJ	0	1
+unrelated	ADJ	0	1
+unsafe	ADJ	0	1
+unstable	ADJ	0	1
+unsure	ADJ	0	1
+until	ADP	1	0
+unusual	ADJ	1	0
+unwanted	ADJ	0	1
+up	ADP	1	0
+upcoming	ADJ	0	1
+update	NOUN|VERB	1	0
+upgrade	NOUN|VERB	1	0
+upload	VERB	0	1
+upon	SCONJ	1	0
+upper	ADJ	1	0
+upright	ADJ|ADV	0	1
+upset	ADJ|VERB	0	1
+upside	ADV|NOUN	0	1
+upward	ADJ|ADV	0	1
+upwards	ADV	0	1
+urban	ADJ	1	0
+urge	NOUN|VERB	0	1
+urgent	ADJ	0	1
+urine	NOUN	0	1
+us	PRON	1	0
+usable	ADJ	0	1
+usage	NOUN	1	0
+use	NOUN|VERB	1	0
+useful	ADJ	1	0
+useless	ADJ	0	1
+user	NOUN	1	0
+usual	ADJ	1	0
+usually	ADV	1	0
+utility	NOUN	1	0
+utilize	VERB	1	0
+vacation	NOUN	0	1
+vaccination	NOUN	0	1
+vaccine	NOUN	1	0
+vacuum	NOUN	0	1
+vague	ADJ	0	1
+valid	ADJ	1	0
+validate	VERB	0	1
+validity	NOUN	0	1
+valley	NOUN	1	0
+valuable	ADJ	1	0
+value	NOUN	1	0
+valve	NOUN	1	0
+vapor	NOUN	0	1
+variable	ADJ|NOUN	1	0
+variant	NOUN	1	0
+variation	NOUN	1	0
+varied	ADJ	0	1
+variety	NOUN	1	0
+various	ADJ	1	0
+vary	VERB	1	0
+vast	ADJ	1	0
+vector	NOUN	1	0
+vegetable	ADJ|NOUN	1	0
+vegetarian	ADJ|NOUN	0	1
+vegetation	NOUN	0	1
+vehicle	NOUN	1	0
+vein	NOUN	0	1
+velocity	NOUN	1	0
+vendor	NOUN	0	1
+vent	NOUN|VERB	0	1
+ventilation	NOUN	0	1
+venture	NOUN|VERB	1	0
+venue	NOUN	0	1
+verb	NOUN	1	0
+verbal	ADJ	0	1
+verify	VERB	1	0
+versa	ADV	0	1
+verse	NOUN	0	1
+version	NOUN	1	0
+versus	ADP	1	0
+vertical	ADJ	1	0
+very	ADV	1	0
+vessel	NOUN	1	0
+veteran	NOUN	0	1
+via	ADP	1	0
+viable	ADJ	0	1
+vibration	NOUN	0	1
+vice	ADV|NOUN	1	0
+victim	NOUN	1	0
+victory	NOUN	1	0
+video	NOUN	1	0
+view	NOUN|VERB	1	0
+viewer	NOUN	0	1
+viewpoint	NOUN	0	1
+village	NOUN	1	0
+vine	NOUN	0	1
+vinegar	NOUN	0	1
+violate	VERB	1	0
+violation	NOUN	1	0
+violence	NOUN	1	0
+violent	ADJ	1	0
+viral	ADJ	0	1
+virtual	ADJ	1	0
+virtually	ADV	1	0
+virtue	NOUN	0	1
+virus	NOUN	1	0
+visa	NOUN	1	0
+visibility	NOUN	0	1
+visible	ADJ	1	0
+vision	NOUN	1	0
+visit	NOUN|VERB	1	0
+visitor	NOUN	1	0
+visual	ADJ	1	0
+visually	ADV	0	1
+vital	ADJ	1	0
+vitamin	NOUN	1	0
+vocabulary	NOUN	0	1
+vocal	ADJ|NOUN	0	1
+voice	NOUN	1	0
+void	ADJ|NOUN|VERB	0	1
+volatile	ADJ	0	1
+volcanic	ADJ	0	1
+volcano	NOUN	0	1
+voltage	NOUN	1	0
+volume	NOUN	1	0
+voluntary	ADJ	0	1
+volunteer	NOUN|VERB	1	0
+vote	NOUN|VERB	1	0
+voter	NOUN	0	1
+voting	NOUN	0	1
+vowel	ADJ|NOUN	0	1
+vs	ADP	0	1
+vulnerability	NOUN	0	1
+vulnerable	ADJ	1	0
+wage	NOUN	1	0
+wait	VERB	1	0
+wake	NOUN|VERB	1	0
+walk	NOUN|VERB	1	0
+walking	NOUN	0	1
+wall	NOUN	1	0
+wander	VERB	0	1
+want	VERB	1	0
+war	NOUN	1	0
+warehouse	NOUN	0	1
+warm	ADJ|VERB	1	0
+warming	NOUN	0	1
+warn	VERB	1	0
+warning	NOUN	1	0
+warrant	NOUN|VERB	0	1
+warrior	NOUN	0	1
+wash	NOUN|VERB	1	0
+washing	NOUN	0	1
+waste	NOUN|VERB	1	0
+watch	NOUN|VERB	1	0
+water	NOUN	1	0
+watering	NOUN	0	1
+watt	NOUN	0	1
+wave	NOUN	1	0
+wavelength	NOUN	0	1
+wax	NOUN|VERB	0	1
+way	NOUN	1	0
+we	PRON	1	0
+weak	ADJ	1	0
+weaken	VERB	0	1
+weakness	NOUN	1	0
+wealth	NOUN	1	0
+wealthy	ADJ	0	1
+weapon	NOUN	1	0
+wear	NOUN|VERB	1	0
+weather	NOUN	1	0
+weave	NOUN|VERB	0	1
+web	NOUN	1	0
+website	NOUN	1	0
+wedding	NOUN	0	1
+weed	NOUN	1	0
+week	NOUN	1	0
+weekend	NOUN	1	0
+weekly	ADJ|ADV	1	0
+weigh	VERB	1	0
+weight	NOUN	1	0
+weird	ADJ	0	1
+welcome	ADJ|VERB	1	0
+welfare	NOUN	0	1
+well	ADJ|ADV	1	0
+west	ADJ|ADV|NOUN	1	0
+western	ADJ	1	0
+wet	ADJ	1	0
+wetland	NOUN	0	1
+whale	NOUN	0	1
+what	PRON	1	0
+whatever	DET|PRON	1	0
+wheat	NOUN	1	0
+wheel	NOUN	1	0
+when	SCONJ	1	0
+whenever	SCONJ	1	0
+where	SCONJ	1	0
+whereas	SCONJ	1	0
+wherever	SCONJ	0	1
+whether	SCONJ	1	0
+which	DET	1	0
+while	SCONJ	1	0
+whilst	SCONJ	1	0
+white	ADJ	1	0
+who	PRON	1	0
+whoever	PRON	0	1
+whole	ADJ|NOUN	1	0
+whom	PRON	1	0
+whose	DET	1	0
+why	SCONJ	1	0
+wide	ADJ	1	0
+widely	ADV	1	0
+widespread	ADJ	1	0
+width	NOUN	1	0
+wife	NOUN	1	0
+wild	ADJ|NOUN	1	0
+wilderness	NOUN	0	1
+wildlife	NOUN	1	0
+will	VERB	1	0
+willing	ADJ	1	0
+win	NOUN|VERB	1	0
+wind	NOUN|VERB	1	0
+window	NOUN	1	0
+wine	NOUN	1	0
+wing	NOUN	1	0
+winner	NOUN	0	1
+winter	NOUN	1	0
+wipe	NOUN|VERB	0	1
+wire	NOUN	1	0
+wireless	ADJ|NOUN	0	1
+wiring	NOUN	0	1
+wisdom	NOUN	0	1
+wise	ADJ	1	0
+wish	NOUN|VERB	1	0
+with	ADP	1	0
+withdraw	VERB	1	0
+withdrawal	NOUN	0	1
+within	ADP	1	0
+without	ADP	1	0
+withstand	VERB	0	1
+witness	NOUN|VERB	1	0
+wolf	NOUN	0	1
+woman	NOUN	1	0
+wonder	NOUN|VERB	1	0
+wonderful	ADJ	1	0
+wood	NOUN	1	0
+wooden	ADJ	1	0
+wool	NOUN	0	1
+word	NOUN	1	0
+work	NOUN|VERB	1	0
+workable	ADJ	0	1
+worker	NOUN	1	0
+workforce	NOUN	0	1
+working	NOUN	1	0
+workout	NOUN	0	1
+workplace	ADJ|NOUN	1	0
+worksheet	NOUN	0	1
+workshop	NOUN	1	0
+world	NOUN	1	0
+worldwide	ADJ|ADV	1	0
+worm	NOUN	0	1
+worried	ADJ	1	0
+worry	NOUN|VERB	1	0
+worse	ADJ|ADV	1	0
+worsen	VERB	0	1
+worship	NOUN|VERB	0	1
+worst	ADJ|ADV	1	0
+worth	ADJ	1	0
+worthwhile	ADJ	0	1
+worthy	ADJ	0	1
+would	VERB	1	0
+wound	NOUN|VERB	1	0
+wrap	NOUN|VERB	1	0
+wreck	NOUN|VERB	0	1
+wrist	NOUN	0	1
+write	VERB	1	0
+writer	NOUN	1	0
+writing	NOUN	1	0
+wrong	ADJ	1	0
+yard	NOUN	1	0
+year	NOUN	1	0
+yearly	ADJ|ADV	0	1
+yeast	NOUN	0	1
+yellow	ADJ	1	0
+yes	INTJ	1	0
+yesterday	NOUN	0	1
+yet	ADV|CCONJ	1	0
+yield	NOUN|VERB	1	0
+yoga	NOUN	0	1
+you	PRON	1	0
+young	ADJ	1	0
+your	PRON	1	0
+yours	PRON	0	1
+yourself	PRON	1	0
+yourselves	PRON	1	0
+youth	NOUN	1	0
+zinc	NOUN	0	1
+zone	NOUN	1	0
+zoom	NOUN|VERB	0	1
