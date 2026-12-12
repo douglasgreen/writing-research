@@ -39,6 +39,8 @@ Rules implemented (plan Step 9):
   their folding target instead of their residual lemma counts, logged
   in the swaps file: e.g. build-lemma "better" tokens are mostly verbs,
   but the surface form is adjectival/adverbial (runtime lemma "well").
+  One Step 10-contingency widening (POS_WIDENING_OVERRIDES, Step 13):
+  "water" also gets VERB (sm held-out share 6.6% >= 5% criterion).
 - Closed-class audit: every checklist form must land in tier 1 or 2;
   missing forms are swapped in for the lowest-ranked lemma of the
   tier they belong to (folded forms: their target lemma's tier; pool
@@ -143,6 +145,20 @@ FOLDED_CLOSED = {
     "best": ("good", "ADJ|ADV"),
     "worse": ("bad", "ADJ|ADV"),
     "worst": ("bad", "ADJ|ADV"),
+}
+
+# Step 10 contingency / Step 13 homograph widening (POS columns only;
+# ranks and tiers unchanged). "water" VERB use is everyday imperative
+# English ("Water the plant") but its build share is 2,852/58,660 =
+# 4.86% (count >> 50, share under both the 10% rule and a 5% build
+# rule), while the runtime sm model assigns VERB to 89/1,348 = 6.6% of
+# held-out water occurrences, meeting the plan Step 10 criterion
+# (>=5% sm share). A global widening was rejected: build-share >=5%
+# would change 325 gated lemmas and still miss water; global sm>=5%
+# would add a POS to 432 tier-1/2 lemmas, many on a handful of held-out
+# tokens. This single-lemma override is the proportionate fix.
+POS_WIDENING_OVERRIDES = {
+    "water": "NOUN|VERB",
 }
 
 # replacements.tsv "say" targets swapped in (Step 9 audit decisions):
@@ -345,6 +361,15 @@ def build_ranking(merged, replacements_path):
 
     def add_note(lemma, text):
         notes[lemma] = (notes.get(lemma, "") + "|" + text).strip("|")
+
+    # Step 10 contingency widening (see POS_WIDENING_OVERRIDES): POS
+    # columns only, no rank/tier change.
+    for lemma, pos in POS_WIDENING_OVERRIDES.items():
+        assert lemma in pos_of, lemma
+        if pos_of[lemma] != pos:
+            pos_of[lemma] = pos
+            pos_fallback.discard(lemma)
+            add_note(lemma, "pos:widened-step10-contingency")
 
     swapped_in = set()
 

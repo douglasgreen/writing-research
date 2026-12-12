@@ -992,7 +992,7 @@ rewrites them) — 83 tests, 2 errors in both fallback and spaCy modes.
 
 ### Step 13 — Tests and end-to-end checks
 
-- [ ] Update `tests/test_check.py`: replace `TestVocabData` profile tests
+- [x] Update `tests/test_check.py`: replace `TestVocabData` profile tests
       with tier invariants — `core` loads exactly 3,000 lemmas, `general`
       exactly 5,000, tiers disjoint, no `ANY`, all lemmas lowercase and
       sorted in the file; `test_profile_none_disables_vocab` unchanged;
@@ -1002,12 +1002,29 @@ rewrites them) — 83 tests, 2 errors in both fallback and spaCy modes.
       `tier3.tsv` exists, is disjoint from tiers 1–2, sorted/lowercase,
       and loading `general` still yields exactly 5,000 lemmas with
       tier 3 present in `data/sources/` (i.e. the merge ignored it).
-- [ ] Add a test that an old profile name (`union`) is rejected with exit
+      Done 2026-12-12: `TestVocabData` now asserts exact 3,000/5,000
+      loads (core ⊂ general, +2,000), file header
+      `lemma<TAB>pos<TAB>in_tier1<TAB>in_tier2`, sorted/unique/lowercase
+      lemmas, flag counts 3,000 + 2,000 with no row in both/neither,
+      no `ANY`; tier-3 invariants as specified (12,639 rows, disjoint,
+      `general` still 5,000 with tier 3 present). SpaCy POS test uses
+      *door* (NOUN-only tier-1 entry): "Please door the car now."
+      flags `pos_restriction`. `test_profile_none_disables_vocab`
+      untouched.
+- [x] Add a test that an old profile name (`union`) is rejected with exit
       code 2 and an error naming `general`.
-- [ ] Run `python3 -m unittest discover -s tests` (fallback mode) — all pass.
-- [ ] Run `./scripts/setup.sh` if needed, then the full suite again so
+      Done: `test_old_profile_name_rejected` (config `profile =
+      "union"` → exit 2, `config_error` naming `general`).
+- [x] Run `python3 -m unittest discover -s tests` (fallback mode) — all pass.
+      Done: 85 tests OK under system `python3` (7 spaCy tests skipped,
+      as designed without spaCy there).
+- [x] Run `./scripts/setup.sh` if needed, then the full suite again so
       spaCy-mode tests run (not skipped).
-- [ ] Manual end-to-end drafts (both profiles, both modes where possible):
+      Done: `.venv` was already set up (spaCy 3.8.21,
+      `en_core_web_sm` loads), so `setup.sh` was not needed;
+      `.venv/bin/python -m unittest discover -s tests` → 85 tests OK,
+      no skips.
+- [x] Manual end-to-end drafts (both profiles, both modes where possible):
       1. a short instruction paragraph — every word passes `general`;
          at least one word fails `core` but passes `general`;
       2. imperative homographs: "File the edge. Water the plant. Check
@@ -1015,13 +1032,41 @@ rewrites them) — 83 tests, 2 errors in both fallback and spaCy modes.
       3. a deliberate jargon sentence — `utilize` still warns from
          `replacements.tsv` even if it is in the vocabulary;
       4. `scripts/check.sh --profile none` still disables vocabulary checks.
-- [ ] Run the checker over this repository's own `README.md` and
+      Done in both spaCy (`check.sh`) and fallback (`--no-spacy`)
+      modes. Prerequisite POS widening (draft 2): *water* was
+      NOUN-only (build VERB 2,852/58,660 = 4.86%; sm held-out VERB
+      89/1,348 = 6.6%), so draft 2 flagged `pos_restriction`. Applied
+      the Step 10 contingency narrowly — `POS_WIDENING_OVERRIDES`
+      (*water* → `NOUN|VERB`) in `rank_lemmas.py`, reran
+      `--write-sources` + `build_vocab.py`: exactly one line changed
+      in `tier1.tsv`/`vocab.tsv`, tier 2/3 byte-identical, ranks/tiers
+      unchanged, deterministic on rerun (vocab SHA-256 `a1504159…`).
+      (Rejected globals, measured: build-share ≥5% changes 325 gated
+      lemmas and still misses *water*; sm ≥5% would touch 432 tier-1/2
+      lemmas, many on handfuls of held-out tokens.) Draft results:
+      (1) "Open the file. Add garlic to the sauce. Close the browser
+      window." — clean under `general` (0 issues); under `core`,
+      *garlic*/*sauce*/*browser* (tier 2) are out-of-vocab errors.
+      (2) Homograph draft — clean, no `pos_restriction`, both modes.
+      (3) "Please utilize the form." — no OOV (*utilize* is tier-1
+      VERB), one `jargon` warning suggesting *use*. (4) OOV sentence
+      under `--profile none` — no `out_of_vocab` issues (only
+      unrelated long-word/readability warnings), both modes.
+- [x] Run the checker over this repository's own `README.md` and
       `SKILL.md` in spaCy mode and record the OOV count before/after
       (the "after" number is for the Step 14 report, not a pass gate —
       docs legitimately contain product names).
+      Done (spaCy mode, current docs; "before" = old checker + old
+      vocab at `c242157` run in a temp mirror, "after" = new checker,
+      profile `general`): README OOV 119 → **80**, SKILL.md OOV
+      41 → **25** (total 160 → 105; total errors fell by exactly the
+      OOV drop, 194 → 139, so no new error class appeared).
 
 **Done when:** full test suite passes in both modes and the four manual
 drafts behave as listed.
+All true 2026-12-12: fallback 85 OK (7 skipped) and spaCy-mode 85 OK
+(no skips); all four manual drafts behaved as listed in both modes
+(draft 2 after the narrow *water* POS widening above).
 
 ### Step 14 — Comparison report and acceptance
 
@@ -1101,4 +1146,4 @@ suite and checks a sample draft cleanly under both new profiles.
 | Step 12 migration (2026-12-12) | Checker profiles now `core` (3,000) / `general` (5,000, default) / `none`; `PROFILE_COLUMNS = {"core": "in_tier1"}`, general = either flag (`parts[2:4]`), ≥4-column rows; old `union` config exits 2 naming the new profiles. `writing-skill.toml.example`, `SKILL.md`, `README.md` (profiles table, POS note, migration note, Layout incl. tier3 reference tail) migrated; `NOTICE` rewritten (FineWeb-Edu ODC-By §4.3 notice, Wikimedia + Stack Exchange CC BY-SA 4.0 with Step 1 blurb, generated lists incl. tier3 CC BY-SA 4.0, code MIT, ASD-STE100 + no-NC/ND "Not included" kept, old lists in git history). `research.md` untouched (SHA-256 `9fdb1f7b…`). Done-when grep: only README migration note (+ *basically* substring false positives; NOTICE History line). Smoke: core 3,000 / general 5,000 / none 0; *garlic* (tier 2) passes general, fails core. Suite 83 tests: only 2 old-profile `TestVocabData` errors remain for Step 13 |
 | Overlap with old `union` list (kept / dropped / added) | |
 | `replacements.tsv` swaps made in Step 9 | 4 swapped into tier 2: *compel, hasten, promptly, workable* (displacing *latitude, legislative, loading, automation* to tier 3); 18 targets covered by in-vocab lemmas, 44 left with reasons. Plus 11 closed-class swaps (see Step 9). Full log: `.build/reports/step9-swaps.tsv` |
-| Manual end-to-end checks (Step 13) | |
+| Manual end-to-end checks (Step 13) | Suite: 85 tests OK fallback (7 spaCy skips, system python3) and 85 OK spaCy mode (no skips, `.venv`; setup.sh not needed — venv already present). Drafts (both modes): (1) instruction paragraph clean under `general`, tier-2 *garlic*/*sauce*/*browser* fail `core`; (2) homographs *File/Water/Check…* clean after narrow Step 10-contingency widening *water* → `NOUN|VERB` in `rank_lemmas.py` (build VERB 4.86%, sm held-out 6.6%; one-line tier1/vocab change, tier2/3 identical, vocab SHA-256 `a1504159…` superseding Step 11's `81b28226…`); (3) *utilize* in-vocab but jargon-warns → *use*; (4) `--profile none` emits no `out_of_vocab`. README/SKILL OOV spaCy before→after (old checker+vocab `c242157` vs new `general`, current docs): README 119→80, SKILL.md 41→25 (total 160→105) — after-numbers for Step 14, not a gate |

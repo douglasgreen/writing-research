@@ -165,20 +165,78 @@ class TestFallbackIntegration(unittest.TestCase):
         self.assertIsNotNone(result["summary"]["flesch_kincaid_grade"])
 
 
-class TestVocabData(unittest.TestCase):
-    def test_profiles_load(self):
-        union, _ = check.load_vocab("union")
-        voa, _ = check.load_vocab("voa")
-        basic, _ = check.load_vocab("basic")
-        self.assertGreater(len(union), 3000)
-        self.assertGreater(len(voa), 1000)
-        self.assertGreater(len(basic), 800)
-        self.assertLess(len(basic), len(union))
+def _lemma_pos_rows(path):
+    rows = []
+    for line in Path(path).read_text(encoding="utf-8").splitlines():
+        if line:
+            lemma, _, pos = line.partition("\t")
+            rows.append((lemma, pos))
+    return rows
 
-    def test_voa_pos_restriction_data(self):
-        voa, _ = check.load_vocab("voa")
-        self.assertEqual(voa.get("accident"), "NOUN")
-        self.assertEqual(voa.get("run"), "VERB")
+
+class TestVocabData(unittest.TestCase):
+    def test_profiles_load_exact_tier_sizes(self):
+        core, _ = check.load_vocab("core")
+        general, _ = check.load_vocab("general")
+        self.assertEqual(len(core), 3000)
+        self.assertEqual(len(general), 5000)
+        # general is tier 1 + tier 2: the core tier is a strict subset.
+        self.assertTrue(set(core) <= set(general))
+        self.assertEqual(len(set(general) - set(core)), 2000)
+        # Corpus POS facts the spaCy-mode tests rely on.
+        self.assertEqual(general.get("door"), "NOUN")
+        self.assertEqual(general.get("run"), "NOUN|VERB")
+        # Step 10-contingency widening for imperative use (Step 13).
+        self.assertEqual(general.get("water"), "NOUN|VERB")
+
+    def test_vocab_file_invariants(self):
+        lines = (ROOT / "data" / "vocab.tsv").read_text(
+            encoding="utf-8").splitlines()
+        self.assertEqual(lines[0], "lemma\tpos\tin_tier1\tin_tier2")
+        rows = [line.split("\t") for line in lines[1:]]
+        self.assertEqual(len(rows), 5000)
+        lemmas = [lemma for lemma, *_rest in rows]
+        self.assertEqual(lemmas, sorted(lemmas))
+        self.assertEqual(len(set(lemmas)), len(lemmas))
+        for lemma, pos, in_tier1, in_tier2 in rows:
+            self.assertEqual(lemma, lemma.lower())
+            self.assertTrue(pos)
+            self.assertNotIn("ANY", pos.split("|"))
+            self.assertIn(in_tier1, ("0", "1"))
+            self.assertIn(in_tier2, ("0", "1"))
+        self.assertEqual(sum(r[2] == "1" for r in rows), 3000)
+        self.assertEqual(
+            sum(r[3] == "1" and r[2] == "0" for r in rows), 2000)
+        self.assertFalse(any(r[2] == "1" and r[3] == "1" for r in rows))
+        self.assertFalse(any(r[2] == "0" and r[3] == "0" for r in rows))
+
+    def test_tier3_reference_tail_invariants(self):
+        tier3_path = ROOT / "data" / "sources" / "tier3.tsv"
+        self.assertTrue(tier3_path.is_file())
+        tier3 = _lemma_pos_rows(tier3_path)
+        tier3_lemmas = [lemma for lemma, _pos in tier3]
+        self.assertEqual(tier3_lemmas, sorted(tier3_lemmas))
+        self.assertEqual(len(set(tier3_lemmas)), len(tier3_lemmas))
+        for lemma, pos in tier3:
+            self.assertEqual(lemma, lemma.lower())
+            self.assertNotIn("ANY", pos.split("|"))
+        tier1 = {lemma for lemma, _pos in _lemma_pos_rows(
+            ROOT / "data" / "sources" / "tier1.tsv")}
+        tier2 = {lemma for lemma, _pos in _lemma_pos_rows(
+            ROOT / "data" / "sources" / "tier2.tsv")}
+        self.assertFalse(set(tier3_lemmas) & tier1)
+        self.assertFalse(set(tier3_lemmas) & tier2)
+        self.assertFalse(tier1 & tier2)
+        # tier3 present in data/sources must not leak into the merge.
+        general, _ = check.load_vocab("general")
+        self.assertEqual(len(general), 5000)
+        self.assertFalse(set(tier3_lemmas) & set(general))
+
+    def test_old_profile_name_rejected(self):
+        code, result = run_checker(
+            "Open the file.", config_text='profile = "union"\n')
+        self.assertEqual(code, 2, result)
+        self.assertIn("general", result.get("config_error", ""))
 
 
 def _spacy_available():
@@ -210,7 +268,8 @@ class TestSpacyMode(unittest.TestCase):
         self.assertNotIn("'s", oov, result)
 
     def test_function_words_do_not_trigger_pos_errors(self):
-        # "the" is DET for spaCy but PRON in VOA; "should"/"be" are AUX.
+        # Function tags are exempt from POS restriction; "should" is
+        # AUX for spaCy and counts as a verb.
         code, result = self.run_spacy(
             "Open the file. Save your work. "
             "You should save the file before you close the window.")
@@ -241,12 +300,10 @@ class TestSpacyMode(unittest.TestCase):
                       [i["rule"] for i in result["issues"]])
 
     def test_pos_restriction(self):
-        # "accident" is a NOUN-only entry in VOA profile.
-        code, result = self.run_spacy("Please accident the car now.",
-                                      )
+        # "door" is a NOUN-only corpus-tagged entry (tier 1).
+        code, result = self.run_spacy("Please door the car now.")
         rules = [i["rule"] for i in result["issues"]]
-        self.assertTrue("pos_restriction" in rules or
-                        "out_of_vocab" in rules, result)
+        self.assertIn("pos_restriction", rules, result)
 
     def test_procedural_band_is_error(self):
         # 22 words, imperative root, no subject -> error in 21..25 band.
