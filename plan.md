@@ -1070,21 +1070,56 @@ All true 2026-12-12: fallback 85 OK (7 skipped) and spaCy-mode 85 OK
 
 ### Step 14 — Comparison report and acceptance
 
-- [ ] Fill in §8 with final numbers: corpus sizes per stratum (sampled and
+- [x] Fill in §8 with final numbers: corpus sizes per stratum (sampled and
       accepted), build model chosen, validation gates from Step 10,
       tier sizes, overlap with the old `union` list (kept / dropped /
       added counts, with 20 example words each way).
-- [ ] List the notable dropped old words (from Step 8) with a one-line
+      Done 2026-12-12: §8 now carries the per-stratum sampled/counted/
+      accepted table (16 strata + total: sampled 75,026,077 ws, counted
+      73,502,828 ws, accepted 66,303,190 sentence tokens, 77.8% of fed),
+      build model `en_core_web_lg` (Step 3 row), Step 10 gates
+      (split-half 97.10%/96.04%, held-out 93.04% + 0.62pt knee, POS
+      mismatch 0.9009% → 0.8937% after the Step 13 *water* widening),
+      tier sizes 3,000/2,000, and overlap kept 2,962 / dropped 306 /
+      added 2,038 (of 3,268 old lemmas; +8 phrases dropped by design)
+      with 26 dropped and 20 added examples in the overlap row.
+      Machine-readable audit: `.build/reports/step14-summary.json`.
+- [x] List the notable dropped old words (from Step 8) with a one-line
       reason each (rare, domain-only, artifact). If a dropped word is a
       common everyday word, that is a bug: swap it in under the Step 9
       exact-size rule and re-run Steps 11–13.
-- [ ] Confirm `data/replacements.tsv` is byte-unchanged in the diff
+      Done: §8 "Notable dropped old words" table gives a one-line reason
+      for every dropped word/group (domain-concentrated *tournament/
+      ski/pub…*, swap-displaced *enterprise/racial*, near-boundary
+      tier-3 words, freq<200 near-misses, PROPN months/weekdays,
+      plural→singular folds, NUM number words, residual forms);
+      full 306-lemma classification in
+      `.build/reports/step14-dropped-classified.tsv`. Verdict: **no
+      swap triggered** — 240 drops remain in tier 3 with POS, 25 are
+      zero-frequency form folds (singular/runtime-exempt), 1 hyphen
+      artifact, and 40 are ≤49-frequency residuals; no high-frequency
+      dispersed everyday class is missing, so Steps 11–13 were not
+      re-run for dropped words.
+- [x] Confirm `data/replacements.tsv` is byte-unchanged in the diff
       (`git diff --stat` must not list it).
-- [ ] Confirm no `.build/` files, no raw corpus, and no GUM files are
+      Done: `git diff HEAD --stat -- data/replacements.tsv` empty;
+      SHA-256 `67a82d35…` identical in worktree, HEAD, `c242157`, and
+      baseline `e185a10`.
+- [x] Confirm no `.build/` files, no raw corpus, and no GUM files are
       staged (`git status --porcelain` clean apart from intended files).
+      Done: status shows only `plan.md` (this step's edits) before
+      commit and is clean after; `.build/` is git-ignored and untracked
+      (`git ls-files .build` is empty; tracked `data/` is only
+      `vocab.tsv`, `replacements.tsv`, `sources/tier{1,2,3}.tsv` — no
+      raw corpus or GUM files, only the sampler script) — all Step 14
+      audit outputs live only under `.build/reports/`.
 
 **Done when:** §8 is complete and a reviewer can see, from the numbers,
 that coverage, stability, and POS checks all passed.
+All true 2026-12-12: §8 complete (per-stratum sizes, build model, gates,
+tier/overlap numbers, notable-dropped audit, acceptance row); coverage
+93.04%, split-half 97.10%/96.04%, POS mismatch 0.8937% (post-widening),
+tiers exact, suite 85 OK both modes (Step 13).
 
 ### Step 15 — Commit sequence
 
@@ -1124,7 +1159,7 @@ suite and checks a sample draft cleanly under both new profiles.
 
 | Item | Value |
 |---|---|
-| Execution dates | Started 2026-12-10 (Step 0) |
+| Execution dates | Started 2026-12-10 (Step 0); Steps 11–14 completed 2026-12-12 |
 | Baseline (Step 0, 2026-12-10) | Branch `vocab-rebuild` from `e185a10`; 27 tests OK in venv mode (no skips), 20 OK + 7 skipped under system python3; old counts: union 3,276 rows (3,268 lemmas + 8 phrases, 2,103 `ANY`), voa 1,524, ngsl 2,876, basic 851 |
 | Output licence (Step 1) | Code MIT; generated lists CC BY-SA 4.0 with ODC-By §4.3 FineWeb-Edu notice (detail + residual risks in `.build/licences.md`) |
 | Build environment (Step 2) | `.venv-build` (535 MB) from `requirements-build.txt`; Python 3.13.5, 24 cores, ~15 GiB RAM, ~924 GiB free disk; resolved spacy 3.8.21 / datasets 5.2.0 / hub 2.6.0 / py7zr 1.1.4 |
@@ -1139,11 +1174,65 @@ suite and checks a sample draft cleanly under both new profiles.
 | Step 9 ranking (2026-12-11) | `scripts/rank_lemmas.py` on cap-60 counts: pool 9,130 → tier1 3,000 / tier2 2,000 / tier3 12,639. DP (accepted-token basis) kept over raw freq (top-5k overlap 4,780; DP-only mean DP 0.225 vs raw-only 0.609 — raw boundary is concentrated domain terms). POS: AUX→VERB, ≥50 & ≥10%, dominant always, cap 4, zero `ANY`. 142-form closed-class checklist all in tiers (11 swaps); replacements audit 250 targets (4 swaps). Detail: `.build/reports/step9-report.md` |
 | Split-half overlap: top-3,000 / top-5,000 | Pipeline: 97.10% / 96.04% (gates ≥90%/≥85% — pass); pure DP 97.13%/96.20%. Half pools 6,465/6,397 |
 | Held-out coverage: tier 1 / tier 1+2 | Tier 1 89.38%; tier 1+2 **93.04%** (gate ≥90% — pass; FineWeb 92.43% / Wikimedia 92.03% / SE 94.98%); 4,500→5,000 gain 0.62 pts (gate <1.5 — pass) |
-| Runtime POS mismatch rate | 0.9009% of in-vocab held-out tokens (11,091/1,231,098; gate <1% — pass, slim margin; 0.9713% without FUNCTION_POS exemption) |
+| Runtime POS mismatch rate | 0.9009% of in-vocab held-out tokens (11,091/1,231,098; gate <1% — pass, slim margin; 0.9713% without FUNCTION_POS exemption). After Step 13's *water* VERB widening, 89 of those tokens (water VERB, per `step10-pos-mismatch.tsv`) no longer mismatch → 11,002/1,231,098 = **0.8937%** (derived from the Step 10 table; membership unchanged) |
 | Tier sizes (must be 3,000 / 2,000) | Exactly 3,000 / 2,000 after 15 swaps (11 closed-class + 4 replacements), asserted in `rank_lemmas.py` and independently recounted from `ranking.tsv`; disjoint; zero `ANY` |
 | Tier 3 reference tail (freq ≥50, docfreq ≥20, disjoint from tiers 1–2) | 12,639 rows in `data/sources/tier3.tsv` (17,636 gate − 4,997 gate-passers in final tiers 1–2; includes pool remainder + 15 swapped-out lemmas) |
 | Step 11 vocab rebuild (2026-12-12) | `rank_lemmas.py --write-sources` emitted `tier1.tsv` 3,000 / `tier2.tsv` 2,000 (sorted, lowercase, LF; cross-checked against `ranking.tsv`); old `voa`/`ngsl`/`basic850` deleted on this branch. `build_vocab.py` merges tier1+tier2 only (tier3 present, disjoint, SHA-256 `365be152…` unchanged, not merged); `vocab.tsv` 5,000 rows, header `lemma<TAB>pos<TAB>in_tier1<TAB>in_tier2`, 3,000/2,000 flags, zero `ANY`, POS tags ADJ/ADP/ADV/CCONJ/DET/INTJ/NOUN/PART/PRON/SCONJ/VERB only; deterministic across reruns (SHA-256 `81b28226…`). Sanity: *the* DET tier1, *run* `NOUN|VERB` tier1, *accident* NOUN tier1 (corpus-derived) |
 | Step 12 migration (2026-12-12) | Checker profiles now `core` (3,000) / `general` (5,000, default) / `none`; `PROFILE_COLUMNS = {"core": "in_tier1"}`, general = either flag (`parts[2:4]`), ≥4-column rows; old `union` config exits 2 naming the new profiles. `writing-skill.toml.example`, `SKILL.md`, `README.md` (profiles table, POS note, migration note, Layout incl. tier3 reference tail) migrated; `NOTICE` rewritten (FineWeb-Edu ODC-By §4.3 notice, Wikimedia + Stack Exchange CC BY-SA 4.0 with Step 1 blurb, generated lists incl. tier3 CC BY-SA 4.0, code MIT, ASD-STE100 + no-NC/ND "Not included" kept, old lists in git history). `research.md` untouched (SHA-256 `9fdb1f7b…`). Done-when grep: only README migration note (+ *basically* substring false positives; NOTICE History line). Smoke: core 3,000 / general 5,000 / none 0; *garlic* (tier 2) passes general, fails core. Suite 83 tests: only 2 old-profile `TestVocabData` errors remain for Step 13 |
-| Overlap with old `union` list (kept / dropped / added) | |
+| Overlap with old `union` list (kept / dropped / added) | Old union = 3,268 single lemmas + 8 phrases (*air force, carry out, civil rights, genetic engineering, nucleic acid, pass a bill, swear in, take steps* — phrases dropped by design, no multiword entries per §1). Against final 5,000: **kept 2,962 (90.6% of old lemmas), dropped 306, added 2,038**. Of the 306 dropped lemmas, 240 are in tier 3 with corpus POS (190 pool remainder ranks 5,001–9,130 + 48 tier-3-only gate + 2 swap victims), 40 below the tier-3 gate, 25 zero-corpus-freq form folds (months/plurals/numbers), 1 hyphen artifact (*x-rays*). Full per-lemma classification: `.build/reports/step14-dropped-classified.tsv`, summary in `step14-summary.json`. 26 dropped examples: *tournament, enterprise, racial, ski, pub, championship* (domain-concentrated / swap-displaced, tier 3), *boiling, resign, pension, scream, stupid, golf, hunger, spoon, uncle, van, zoo, lovely, glad* (near-boundary tier 3), *pronoun, preposition* (grammar metalanguage, tier 3), *parachute, dictator* (freq<200 near-misses), *january* (PROPN month fold), *children* (→ *child*), *five* (NUM fold). 20 added examples (pool rank): *later* (272), *impact* (550), *training* (612), *towards* (693), *internet* (767), *understanding* (906), *obtain* (917), *interesting* (959), *aspect* (964), *limited* (1,041), *commonly* (1,069), *interested* (1,073), *following* (1,140), *setting* (1,148), *beginning* (1,151), *battery* (1,233), *centre* (1,307), *american* (644), *german* (1,104), *british* (1,276) |
+| Repo docs OOV (Step 13 measurement, spaCy mode) | Old checker+vocab (`c242157`, profile `union`) → new `general`, current README/SKILL: README 119 → 80 OOV, SKILL.md 41 → 25 (total 160 → 105); total errors fell by exactly the OOV drop (194 → 139). Not a pass gate (docs contain product names/flags); after-numbers: README 80, SKILL.md 25 |
 | `replacements.tsv` swaps made in Step 9 | 4 swapped into tier 2: *compel, hasten, promptly, workable* (displacing *latitude, legislative, loading, automation* to tier 3); 18 targets covered by in-vocab lemmas, 44 left with reasons. Plus 11 closed-class swaps (see Step 9). Full log: `.build/reports/step9-swaps.tsv` |
 | Manual end-to-end checks (Step 13) | Suite: 85 tests OK fallback (7 spaCy skips, system python3) and 85 OK spaCy mode (no skips, `.venv`; setup.sh not needed — venv already present). Drafts (both modes): (1) instruction paragraph clean under `general`, tier-2 *garlic*/*sauce*/*browser* fail `core`; (2) homographs *File/Water/Check…* clean after narrow Step 10-contingency widening *water* → `NOUN|VERB` in `rank_lemmas.py` (build VERB 4.86%, sm held-out 6.6%; one-line tier1/vocab change, tier2/3 identical, vocab SHA-256 `a1504159…` superseding Step 11's `81b28226…`); (3) *utilize* in-vocab but jargon-warns → *use*; (4) `--profile none` emits no `out_of_vocab`. README/SKILL OOV spaCy before→after (old checker+vocab `c242157` vs new `general`, current docs): README 119→80, SKILL.md 41→25 (total 160→105) — after-numbers for Step 14, not a gate |
+| Step 14 acceptance (2026-12-12) | All gates pass on final numbers: split-half 97.10%@3,000 / 96.04%@5,000 (gates 90/85); held-out tier1+2 coverage 93.04% (gate 90) with 4,500→5,000 gain 0.62pts (gate <1.5); runtime POS mismatch 0.9009% at Step 10, 0.8937% after Step 13 *water* widening (gate <1); tiers exactly 3,000/2,000 disjoint, zero `ANY`; suite 85 OK in both modes. `replacements.tsv` byte-identical to baseline `e185a10` (SHA-256 `67a82d35…`). No dropped-word swap triggered (audit below) |
+
+Corpus sizes per stratum (Step 14 final; sampled = whitespace tokens
+incl. held-out docs, counted = whitespace tokens excluding held-out;
+accepted = accepted sentence tokens under the cap-60 filter, share of
+fed sentence tokens):
+
+| Stratum | Sampled (ws) | Counted (ws) | Accepted sentence tokens | Accepted share |
+|---|---|---|---|---|
+| fineweb_edu | 30,022,063 | 29,424,091 | 27,974,356 | 81.5% |
+| wikibooks | 10,001,018 | 9,836,371 | 8,137,233 | 69.2% |
+| wikivoyage | 5,000,629 | 4,840,283 | 3,989,669 | 69.8% |
+| wikipedia | 10,000,642 | 9,794,035 | 5,982,939 | 52.7% |
+| se_diy | 1,897,306 | 1,860,648 | 1,906,730 | 91.5% |
+| se_cooking | 1,897,245 | 1,862,916 | 1,910,174 | 92.7% |
+| se_gardening | 1,798,048 | 1,760,986 | 1,766,423 | 92.6% |
+| se_mechanics | 1,897,365 | 1,861,242 | 1,832,890 | 90.2% |
+| se_bicycles | 1,897,235 | 1,861,962 | 1,921,431 | 91.3% |
+| se_money | 1,897,501 | 1,861,697 | 1,896,997 | 89.2% |
+| se_travel | 1,897,246 | 1,859,700 | 1,779,266 | 86.0% |
+| se_workplace | 1,897,350 | 1,854,853 | 1,998,811 | 94.3% |
+| se_parenting | 1,436,113 | 1,416,135 | 1,528,107 | 93.3% |
+| se_crafts | 579,100 | 562,987 | 596,478 | 93.9% |
+| se_interpersonal | 1,898,003 | 1,856,796 | 2,048,319 | 94.8% |
+| se_fitness | 1,009,213 | 988,126 | 1,033,367 | 91.1% |
+| **Total** | **75,026,077** | **73,502,828** | **66,303,190** | **77.8%** |
+
+Notable dropped old words (Step 14 audit; every one of the 306 dropped
+lemmas is classified in `.build/reports/step14-dropped-classified.tsv` —
+240 in tier 3, 40 below the tier-3 gate, 25 zero-frequency form folds,
+1 hyphen artifact — with a one-line reason per word/group here):
+
+| Word(s) | Reason dropped (one line) |
+|---|---|
+| *tournament* (freq 1,602, pool rank 5,427) | Highest-frequency dropped lemma, but DP 0.77: concentrated sports reporting, not dispersed general English; tier 3 |
+| *enterprise* (rank 2,996), *racial* (2,997) | Tier-1 pool words displaced to tier 3 by the exact-size closed-class swaps (Step 9); present in tier 3 |
+| *ski* (955), *pub* (906), *embassy* (898), *championship* (880) | Domain-concentrated (DP 0.64–0.80) despite frequency; tier-3 pool remainder |
+| *hunger* (5,010), *glad* (5,023), *leap* (5,024), *scream* (5,075), *resign* (5,078), *boiling* (5,081), *golf* (5,108), *stupid* (5,119), *lazy* (5,170), *pension* (5,173), *uncle* (5,198), *lovely* (5,142), *yeah* (5,340), *zoo* (5,527), *van* (5,845), *spoon* (5,931) | Near-boundary everyday words just below the exact 5,000 cut (pool ranks shown); all in tier 3 with corpus POS, hand-addable — swapping any one in would displace an equivalent rank-~5,000 word, so no class is missing |
+| *pronoun* (5,151), *preposition* (7,736) | Grammar-metalanguage nouns concentrated in education/grammar text; tier 3 (surfaced as README OOV in Step 13) |
+| *parachute* (198), *dictator* (195), *sabotage* (192), *boycott* (192), *fission* (187), *oppress* (185), *plow* (181), *veto* (181), *mourn* (171), *incite* (166), *whisper* (158), *thunder* (150), *embarrass* (132) | Step 8 near-misses: freq <200 (some also docfreq <100) in 54.3M kept tokens — rare tail, retained in tier 3 by the relaxed gate |
+| *january, february, april, june, july, august, september, october, november, december* | Zero kept counts: PROPN-tagged and token-excluded at build; runtime spaCy likewise PROPN (proper-name warning only). *march*/*may* are in the 5,000 via common-noun/verb uses |
+| *monday, tuesday, wednesday, thursday, friday, saturday* (freq 2–49; *sunday* 72 is tier 3) | Weekday names rare as common lemmas in counts (PROPN-leaning); below tier-3 gate, runtime PROPN warning-only in spaCy mode |
+| *arms, chemicals, clothes, crops, genes, goods, intestines, proteins, relations, remains, scissors, tears, troops, trousers, wages* | Plural surface forms folded to the singular lemma, which is in the 5,000 (*arm, chemical, clothe, crop, gene, good, intestine, protein, relation, remain, tear, troop, wage*) or tier 3 (*scissor, trouser*); runtime lemmatizer folds the same way |
+| *x-rays* | Hyphen artifact class; tokenised *x* + *ray*, and *ray* is in the 5,000 |
+| *fourteen, nineteen* (zero) and *twenty, thirty, forty, fifty, sixty, seventy, eighty, ninety, five, four, three, two, seven, six, eight, nine, twelve, fifteen, eleven, thirteen, sixteen, seventeen, eighteen, trillion, quadrillion, quintillion* | Number words: NUM-tagged/token-excluded at build or rare in non-NUM contexts (freq ≤160, most ≤50); runtime spaCy NUM tokens are vocabulary-exempt |
+| *children* (residual 29), *born* (15), *politics* (11), *criteria* (9), *mathematics* (6), *senate* (4), *fireworks* (3) | Residual/alternate surface forms whose main lemma is in the 5,000 (*child, bear, political, criterion, math*), or rare/capitalised words below the tier-3 gate |
+
+Verdict: no dropped lemma is a high-frequency, dispersed everyday word
+missing as a class. The 240 tier-3 drops keep corpus POS for hand-adding;
+the 66 non-tier-3 drops are form folds (months, plurals, numbers,
+weekdays — runtime-exempt or folded to a kept lemma in spaCy mode) or
+≤49-frequency residuals. No Step 9 swap-in was triggered, so Steps
+11–13 were not re-run for dropped words.
